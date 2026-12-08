@@ -44,3 +44,28 @@ dotnet run --project src/recipes/Chapter02/StartupProbe -c Release --no-build
 ```
 
 Both projects default to `net10.0`. For the .NET 11 checks, retarget copies to `net11.0` and select the .NET 11 SDK on your command path. Compare runs with the same workload and record the effective runtime reported by each executable.
+
+## Chapter 3. Follow C# From Source to Machine Code
+
+`IlAndMetadata` reads the IL of a small generic array access, resolves its element type token, and checks the result with both value and reference types.
+
+```sh
+dotnet run --project src/recipes/Chapter03/IlAndMetadata -c Release
+```
+
+`TieringAudit` checks the sum of a deterministic batch of payload sizes. `loop` makes one long call so you can look for on-stack replacement. `calls` makes repeated short calls so you can compare the code versions produced during that process lifetime.
+
+Run this capture in a fresh PowerShell session from the repository root. Keep the emitted headers with the logs.
+
+```powershell
+$project = 'src/recipes/Chapter03/TieringAudit'
+dotnet build $project -c Release
+$env:DOTNET_JitDisasm = 'PacketAccounting:SumPayloadBytes'
+dotnet run --project $project -c Release --no-build -- loop > tiered.log
+dotnet run --project $project -c Release --no-build -- calls > calls.log
+$env:DOTNET_TieredCompilation = '0'
+dotnet run --project $project -c Release --no-build -- loop > fullopts.log
+Remove-Item Env:DOTNET_JitDisasm, Env:DOTNET_TieredCompilation
+```
+
+The projects target `net10.0` by default. To build with .NET 11 and its default C# 15 language version, use the .NET 11 SDK and retarget copies to `net11.0`. The example checks the result independently of code generation. Tier and profile labels can vary with the runtime and the platform.

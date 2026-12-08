@@ -9,4 +9,8 @@
     <Project Path="src/recipes/Chapter02/FieldParsingBenchmarks/FieldParsingBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter02/StartupProbe/StartupProbe.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter03/">
+    <Project Path="src/recipes/Chapter03/IlAndMetadata/IlAndMetadata.csproj" />
+    <Project Path="src/recipes/Chapter03/TieringAudit/TieringAudit.csproj" />
+  </Folder>
 </Solution>
