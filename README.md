@@ -69,3 +69,26 @@ Remove-Item Env:DOTNET_JitDisasm, Env:DOTNET_TieredCompilation
 ```
 
 The projects target `net10.0` by default. To build with .NET 11 and its default C# 15 language version, use the .NET 11 SDK and retarget copies to `net11.0`. The example checks the result independently of code generation. Tier and profile labels can vary with the runtime and the platform.
+
+## Chapter 4. Revisit the Cost of Abstraction
+
+`AbstractionBenchmarks` checks and measures array iteration across receiver types, boxed and constrained value calls, readonly receivers, and a local versus retained reference. Each benchmark checks its expected result during setup.
+
+```powershell
+$project = 'src/recipes/Chapter04/AbstractionBenchmarks'
+dotnet run --project $project -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
+dotnet run --project $project -c Release -- --inspect
+```
+
+The project defaults to `net10.0`. To repeat the .NET 11 lane, retarget a copy to `net11.0` and select the .NET 11 SDK. Keep the job settings and the original CSV and HTML reports when comparing runs.
+
+To reproduce the separate heap investigation, run `dotnet run --project $project -c Release -- --retain-boxes` and leave the sample waiting. Install Microsoft’s `dotnet-dump` and use the process ID printed by the sample. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```powershell
+$samplePid = Read-Host 'Enter the PID printed by the sample'
+dotnet-dump collect -p $samplePid --type Heap -o chapter04.dmp
+dotnet-dump analyze chapter04.dmp
+```
+
+Enter `dumpheap -stat -type Chapter04Reading` and `dumpheap -short -type Chapter04Reading` at the analyzer prompt. Run `gcroot` with an address from the second command. Exit the analyzer, then press Enter in the waiting sample.

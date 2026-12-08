@@ -13,4 +13,7 @@
     <Project Path="src/recipes/Chapter03/IlAndMetadata/IlAndMetadata.csproj" />
     <Project Path="src/recipes/Chapter03/TieringAudit/TieringAudit.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter04/">
+    <Project Path="src/recipes/Chapter04/AbstractionBenchmarks/AbstractionBenchmarks.csproj" />
+  </Folder>
 </Solution>
