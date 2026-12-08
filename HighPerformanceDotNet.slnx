@@ -24,4 +24,8 @@
     <Project Path="src/recipes/Chapter06/DeploymentWorker/DeploymentWorker.csproj" />
     <Project Path="src/recipes/Chapter06/DeploymentBenchmarks/DeploymentBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter07/">
+    <Project Path="src/recipes/Chapter07/PinningBenchmarks/PinningBenchmarks.csproj" />
+    <Project Path="src/recipes/Chapter07/PinningTraceReader/PinningTraceReader.csproj" />
+  </Folder>
 </Solution>

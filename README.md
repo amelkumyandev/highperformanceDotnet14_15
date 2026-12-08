@@ -142,3 +142,28 @@ dotnet run --project $bench -c Release -- 8 "$destination/benchmark.csv" `
 ```
 
 For a separate managed heap capture, start the `scd` or `r2r` worker executable and enter `FIRST` after `READY`. Enter `HOLD` after `FIRST 528`. In a second terminal, use the printed PID with `dotnet-dump collect -p PID --type Heap -o deployment.dmp`, substituting the actual numeric PID. In `dotnet-dump analyze deployment.dmp`, run `name2ee DeploymentWorker.dll DeploymentWorker`, then `dumpclass` with its reported method-table address. Use the address in the `latest` field with `dumpobj` and `gcroot` to check the four-item array. Enter `EXIT` in the worker after the capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 7. Explain Where Memory Goes
+
+`PinningBenchmarks` compares an ordinary allocation pinned during a synchronous native call with a directly pinned allocation. Both cases allocate, copy, and compare the same number of bytes. The native comparator is Windows x64 Universal CRT `memcmp`, so run the worker on Windows x64. The projects default to `net10.0`. Use the .NET 11 SDK and retarget copies to `net11.0` for the second lane.
+
+```powershell
+$sample = 'src/recipes/Chapter07/PinningBenchmarks'
+$reader = 'src/recipes/Chapter07/PinningTraceReader'
+dotnet run --project $sample -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
+```
+
+For the separate collection trace, install Microsoft `dotnet-trace`. Build the sample and point the trace collector at the built worker. The trace reader displays only the interval between the sample’s markers. [Microsoft’s dotnet-trace guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace)
+
+```powershell
+dotnet build $sample -c Release
+$worker = "$sample/bin/Release/net10.0/PinningBenchmarks.dll"
+$capture = Join-Path $env:TEMP 'chapter07-pinning.nettrace'
+dotnet-trace collect --output $capture --show-child-io `
+  --providers 'Microsoft-Windows-DotNETRuntime:0x3:5,Chapter07-Pinning:0xFFFFFFFFFFFFFFFF:4' `
+  -- dotnet $worker --trace
+dotnet run --project $reader -c Release -- $capture
+```
+
+For a separate managed heap capture, run `dotnet run --project $sample -c Release -- --hold` and leave the worker waiting. Collect the heap with `dotnet-dump collect -p PID --type Heap -o pinning.dmp` using the printed PID. In the analyzer, run `name2ee PinningBenchmarks.dll PinningProbe` and pass the reported method table to `dumpclass`. Run `dumpobj` and `gcwhere` on the array addresses in the four static fields. Press Enter in the sample when the capture is complete. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
