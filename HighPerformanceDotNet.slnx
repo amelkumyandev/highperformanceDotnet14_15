@@ -16,4 +16,8 @@
   <Folder Name="/src/recipes/Chapter04/">
     <Project Path="src/recipes/Chapter04/AbstractionBenchmarks/AbstractionBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter05/">
+    <Project Path="src/recipes/Chapter05/SpanMigration/SpanMigration.csproj" />
+    <Project Path="src/recipes/Chapter05/DataOwnership/DataOwnership.csproj" />
+  </Folder>
 </Solution>

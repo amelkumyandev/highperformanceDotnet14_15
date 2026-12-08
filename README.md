@@ -2,7 +2,7 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build it with the .NET 10 SDK.
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. Projects targeting `net10.0` can also be run individually with the .NET 10 SDK.
 
 ```sh
 dotnet build HighPerformanceDotNet.slnx -c Release
@@ -92,3 +92,31 @@ dotnet-dump analyze chapter04.dmp
 ```
 
 Enter `dumpheap -stat -type Chapter04Reading` and `dumpheap -short -type Chapter04Reading` at the analyzer prompt. Run `gcroot` with an address from the second command. Exit the analyzer, then press Enter in the waiting sample.
+
+## Chapter 5. Design APIs for Data, References, and Ownership
+
+`SpanMigration` compares the same source and runtime with C# 13 and C# 14. The inspection mode prints the IL and resolves the calls. Remove `--inspect` and supply the benchmark arguments to run the measured comparison.
+
+```powershell
+$span = 'src/recipes/Chapter05/SpanMigration'
+dotnet run --project $span -c Release -p:LangVersion=13.0 -- --inspect
+dotnet run --project $span -c Release -p:LangVersion=14.0 -- --inspect
+```
+
+`DataOwnership` targets .NET 11 and uses C# 15 collection expression arguments and unions. Its setup validates set membership, comparers and result checksums. The inspection mode also prints the capacities actually used by the sets.
+
+```powershell
+$ownership = 'src/recipes/Chapter05/DataOwnership'
+dotnet run --project $ownership -c Release -- --inspect
+dotnet run --project $ownership -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
+```
+
+For the separate heap comparison, run each mode and leave the process waiting while you collect its dump. Use the printed PID and a separate filename for each dump. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```powershell
+dotnet run --project $ownership -c Release -- --retain borrow
+dotnet run --project $ownership -c Release -- --retain copy
+```
+
+In a second terminal, run `dotnet-dump collect -p <PID> --type Heap -o <file>` with the PID and filename filled in. Use `dotnet-dump analyze <file>`, then `dumpheap -stat -type Chapter05Cell[]` and `dumpheap -short -type Chapter05Cell[]`. Use `gcroot` with a listed object address. Exit the analyzer, then press Enter in the sample.
