@@ -28,4 +28,8 @@
     <Project Path="src/recipes/Chapter07/PinningBenchmarks/PinningBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter07/PinningTraceReader/PinningTraceReader.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter08/">
+    <Project Path="src/recipes/Chapter08/PoolingBenchmarks/PoolingBenchmarks.csproj" />
+    <Project Path="src/recipes/Chapter08/MemoryPressureLab/MemoryPressureLab.csproj" />
+  </Folder>
 </Solution>

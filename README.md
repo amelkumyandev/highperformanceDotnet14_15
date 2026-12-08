@@ -167,3 +167,48 @@ dotnet run --project $reader -c Release -- $capture
 ```
 
 For a separate managed heap capture, run `dotnet run --project $sample -c Release -- --hold` and leave the worker waiting. Collect the heap with `dotnet-dump collect -p PID --type Heap -o pinning.dmp` using the printed PID. In the analyzer, run `name2ee PinningBenchmarks.dll PinningProbe` and pass the reported method table to `dumpclass`. Run `dumpobj` and `gcwhere` on the array addresses in the four static fields. Press Enter in the sample when the capture is complete. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 8. Diagnose GC and Memory Pressure
+
+`MemoryPressureLab` runs an allocation burst against a fixed-size ring and compares the cost of stores to an older reference array with the time of a separate collection. Both projects default to `net10.0`. For the .NET 11 comparison, use the matching SDK and retarget copies to `net11.0`.
+
+Run the following in a dedicated PowerShell terminal. Start a fresh sample process for each limit. The capped workload can report a partial result with an allocation failure by design. The limit applies to the managed GC heap rather than the process working set. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit)
+
+```powershell
+$lab = 'src/recipes/Chapter08/MemoryPressureLab'
+dotnet build $lab -c Release
+$app = "$lab/bin/Release/net10.0/MemoryPressureLab.dll"
+Remove-Item Env:DOTNET_GCHeapHardLimit -ErrorAction SilentlyContinue
+dotnet $app --ceiling
+try {
+    $env:DOTNET_GCHeapHardLimit = '0x4000000'
+    dotnet $app --ceiling
+    $env:DOTNET_GCHeapHardLimit = '0x1800000'
+    dotnet $app --ceiling
+}
+finally {
+    Remove-Item Env:DOTNET_GCHeapHardLimit -ErrorAction SilentlyContinue
+}
+dotnet $app --stores old
+dotnet $app --stores young
+```
+
+For the separate collection trace, install Microsoft `dotnet-trace`. The reader pairs suspension and restart events inside the sample's phase markers. [Microsoft’s dotnet-trace guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace)
+
+```powershell
+$trace = Join-Path $env:TEMP 'chapter08-stores.nettrace'
+dotnet-trace collect --output $trace --show-child-io `
+  --providers 'Microsoft-Windows-DotNETRuntime:0x1:5,Chapter08-Memory:0xFFFFFFFFFFFFFFFF:4' `
+  -- dotnet $app --stores young
+dotnet $app --read-trace $trace
+```
+
+`PoolingBenchmarks` compares owned, pooled, and cleared pooled arrays. Setup validates that all three return the same checksum. Keep the original BenchmarkDotNet reports with your results.
+
+```powershell
+$bench = 'src/recipes/Chapter08/PoolingBenchmarks'
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
+```
+
+To inspect retained arrays, run `dotnet run --project $bench -c Release -- --hold owned` and then repeat with `--hold pooled`. For each waiting sample, use its printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the actual PID and a different filename for each mode. In `dotnet-dump analyze FILE`, use `dumpheap -stat -type Chapter08Cell[]` and select the exact `Chapter08Cell[]` method table if similarly named types appear. Use `dumpheap -short -mt METHOD_TABLE` to get the object addresses, then `gcroot -nostacks OBJECT_ADDRESS` to inspect the pool root. Press Enter in the sample to exit after capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
