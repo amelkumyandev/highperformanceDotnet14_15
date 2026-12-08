@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/recipes/" />
+  <Folder Name="/src/recipes/Chapter01/">
+    <Project Path="src/recipes/Chapter01/QueueModel/QueueModel.csproj" />
+  </Folder>
+</Solution>
