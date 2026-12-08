@@ -5,4 +5,8 @@
     <Project Path="src/recipes/Chapter01/OperatingBudget/OperatingBudget.csproj" />
     <Project Path="src/recipes/Chapter01/QueueModel/QueueModel.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter02/">
+    <Project Path="src/recipes/Chapter02/FieldParsingBenchmarks/FieldParsingBenchmarks.csproj" />
+    <Project Path="src/recipes/Chapter02/StartupProbe/StartupProbe.csproj" />
+  </Folder>
 </Solution>

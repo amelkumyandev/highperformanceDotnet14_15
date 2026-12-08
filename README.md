@@ -25,3 +25,22 @@ dotnet run --project src/recipes/Chapter01/QueueModel -c Release
 Change the fixed arrival interval from 10 to 15 milliseconds in `QueueModel/Program.cs` and rerun the model to see what happens when arrivals match the worker’s capacity.
 
 The projects target `net10.0` by default. To reproduce the .NET 11 check, use the .NET 11 SDK and change the target framework in copies of the two project files to `net11.0`. The examples use the default C# version for each target. [Microsoft’s C# language versioning guide](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning).
+
+## Chapter 2. Build Experiments That Survive Repetition
+
+`FieldParsingBenchmarks` compares substring and span parsing of the same fixed-width field. It checks correctness in setup and reports time and managed allocation per batch. The package version is pinned to the prerelease used by the [.NET team’s .NET 11 performance article](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/).
+
+```sh
+dotnet run --project src/recipes/Chapter02/FieldParsingBenchmarks -c Release -- --filter "*" --job short
+```
+
+Remove `--job short` for the default benchmark job. Keep the report and log under `BenchmarkDotNet.Artifacts` with the results.
+
+`StartupProbe` measures five fresh processes up to a readiness marker, then measures a loop in the warmed parent process. The operating-system caches are left as they are.
+
+```sh
+dotnet build src/recipes/Chapter02/StartupProbe -c Release
+dotnet run --project src/recipes/Chapter02/StartupProbe -c Release --no-build
+```
+
+Both projects default to `net10.0`. For the .NET 11 checks, retarget copies to `net11.0` and select the .NET 11 SDK on your command path. Compare runs with the same workload and record the effective runtime reported by each executable.
