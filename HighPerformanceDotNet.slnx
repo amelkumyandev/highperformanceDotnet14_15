@@ -20,4 +20,8 @@
     <Project Path="src/recipes/Chapter05/SpanMigration/SpanMigration.csproj" />
     <Project Path="src/recipes/Chapter05/DataOwnership/DataOwnership.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter06/">
+    <Project Path="src/recipes/Chapter06/DeploymentWorker/DeploymentWorker.csproj" />
+    <Project Path="src/recipes/Chapter06/DeploymentBenchmarks/DeploymentBenchmarks.csproj" />
+  </Folder>
 </Solution>

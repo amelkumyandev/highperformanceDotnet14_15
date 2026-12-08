@@ -120,3 +120,25 @@ dotnet run --project $ownership -c Release -- --retain copy
 ```
 
 In a second terminal, run `dotnet-dump collect -p <PID> --type Heap -o <file>` with the PID and filename filled in. Use `dotnet-dump analyze <file>`, then `dumpheap -stat -type Chapter05Cell[]` and `dumpheap -short -type Chapter05Cell[]`. Use `gcroot` with a listed object address. Exit the analyzer, then press Enter in the sample.
+
+## Chapter 6. Choose JIT, ReadyToRun, or Native AOT
+
+`DeploymentWorker` deserializes and totals a small source-generated JSON batch. `DeploymentBenchmarks` starts the actual published executables, checks their results, rotates the run order and exports per-launch observations to CSV.
+
+On Windows x64, run the following from the repository root. Native AOT requires the supported Visual Studio C++ workload and Windows SDK. Select the SDK and installed runtime for the target framework. The projects default to `net10.0`. To repeat the .NET 11 measurements, retarget copies to `net11.0`. [Microsoft’s Native AOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
+
+```powershell
+$worker = 'src/recipes/Chapter06/DeploymentWorker'
+$bench = 'src/recipes/Chapter06/DeploymentBenchmarks'
+$destination = Join-Path $env:TEMP 'hpnet-deployment'
+dotnet publish $worker -c Release -r win-x64 --self-contained false -o "$destination/fdd"
+dotnet publish $worker -c Release -r win-x64 --self-contained true -o "$destination/scd"
+dotnet publish $worker -c Release -r win-x64 --self-contained true `
+  -p:PublishReadyToRun=true -o "$destination/r2r"
+dotnet publish $worker -c Release -r win-x64 -p:PublishAot=true -o "$destination/aot"
+dotnet run --project $bench -c Release -- 8 "$destination/benchmark.csv" `
+  "FDD-JIT=$destination/fdd/DeploymentWorker.exe" "SCD-JIT=$destination/scd/DeploymentWorker.exe" `
+  "SCD-R2R=$destination/r2r/DeploymentWorker.exe" "NativeAOT=$destination/aot/DeploymentWorker.exe"
+```
+
+For a separate managed heap capture, start the `scd` or `r2r` worker executable and enter `FIRST` after `READY`. Enter `HOLD` after `FIRST 528`. In a second terminal, use the printed PID with `dotnet-dump collect -p PID --type Heap -o deployment.dmp`, substituting the actual numeric PID. In `dotnet-dump analyze deployment.dmp`, run `name2ee DeploymentWorker.dll DeploymentWorker`, then `dumpclass` with its reported method-table address. Use the address in the `latest` field with `dumpobj` and `gcroot` to check the four-item array. Enter `EXIT` in the worker after the capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
