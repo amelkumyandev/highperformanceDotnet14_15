@@ -46,4 +46,7 @@
     <Project Path="src/recipes/Chapter12/AsyncBenchmarks.Net11/AsyncBenchmarks.Net11.csproj" />
     <Project Path="src/recipes/Chapter12/RuntimeAsyncBenchmarks/RuntimeAsyncBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter13/">
+    <Project Path="src/recipes/Chapter13/ParallelBenchmarks/ParallelBenchmarks.csproj" />
+  </Folder>
 </Solution>

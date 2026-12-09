@@ -318,3 +318,24 @@ dotnet-trace collect --output $trace --providers 'Chapter12-Async:0xFFFFFFFFFFFF
   -- dotnet $worker --verify
 dotnet $worker --read-trace $trace
 ```
+
+## Chapter 13. Make CPU Parallelism Pay for Itself
+
+`ParallelBenchmarks` compares a sequential checksum with bounded parallel reductions using 64-, 1,024-, and 8,192-item ranges. Both the evenly distributed and front-loaded workloads use the same checksum in all their variants. A second benchmark compares packed and spaced counters written by the same four dedicated workers. The verifier checks range coverage, cancellation, exceptions, and each worker’s final counter value. The project targets `net10.0`. Retarget a copy to `net11.0` and use the matching SDK for the second runtime.
+
+```powershell
+$bench = 'src/recipes/Chapter13/ParallelBenchmarks'
+dotnet run --project $bench -c Release -- --verify
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+For the heap comparison, start the sample with `--hold packed` and then with `--hold spaced`. In another terminal, collect each waiting process with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the printed PID and a different filename for each mode. Press Enter in the sample after capture. In each analyzer session, follow the static field to the block and then to its `Slots` array. Compare the counter addresses printed by the live sample against the line size reported for the host. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump) [Windows cache descriptor](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-cache_descriptor)
+
+```text
+name2ee ParallelBenchmarks.dll CounterProbe
+dumpclass METHOD_TABLE
+dumpobj RETAINED_ADDRESS
+dumpobj SLOTS_ARRAY_ADDRESS
+gcroot -nostacks SLOTS_ARRAY_ADDRESS
+```
