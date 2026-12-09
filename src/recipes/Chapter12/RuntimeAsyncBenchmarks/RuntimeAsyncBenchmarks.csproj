@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TargetFramework>net11.0</TargetFramework>
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+  <Import Project="../Benchmarks.props" />
+  <ItemGroup>
+    <Compile Include="../AsyncBenchmarks/*.cs" LinkBase="Examples" />
+  </ItemGroup>
+</Project>

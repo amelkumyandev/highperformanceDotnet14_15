@@ -284,3 +284,37 @@ finally {
 To compare the layouts in two real heaps, start the sample with `--hold rows` and then with `--hold columns`. Use each waiting process’s PID with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the actual PID and a separate filename for each mode. Press Enter after collecting each dump. In `dotnet-dump analyze FILE`, run `name2ee CpuMemoryBenchmarks.dll LayoutProbe`, `dumpclass METHOD_TABLE`, and `dumpobj RETAINED_ADDRESS`. `gcroot -nostacks RETAINED_ADDRESS` verifies the root. In the column layout, inspect each array address shown by the holder’s fields with `dumpobj`. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
 On Windows, `wpr -pmcsources` lists possible profiling sources on the host. An available source still needs a recording and a way to attribute measurements to the workload. [Microsoft’s hardware event recording guide](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
+
+## Chapter 12. Quantify Async Costs and ThreadPool Behavior
+
+The three projects compile the same examples for .NET 10, .NET 11 with default application lowering, and .NET 11 with application Runtime Async enabled. Runtime Async is an opt-in preview. Use the matching SDK and run each project independently. The verifier checks immediate completion, suspension, cancellation and the original exception for both `Task<int>` and `ValueTask<int>`. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
+
+```powershell
+$chapter = 'src/recipes/Chapter12'
+$project = "$chapter/AsyncBenchmarks.Net11" # Or AsyncBenchmarks or RuntimeAsyncBenchmarks
+dotnet run --project $project -c Release -- --verify
+dotnet run --project $project -c Release -- --inspect
+dotnet run --project $project -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+The bounded ThreadPool demonstration runs as a separate process. Both modes queue the same probe behind four requests. The controller releases the gate out of band. Add `--hold` after either mode to wait for Enter before release while collecting a stack or dump. [Microsoft’s ThreadPool starvation guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation)
+
+```powershell
+dotnet run --project $project -c Release -- --pool await
+dotnet run --project $project -c Release -- --pool block
+```
+
+For the heap comparison, use the default .NET 11 project and start it with `--heap pending`, then repeat with `--heap completed`. Each process prints its PID and waits for Enter. Capture its heap using `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the printed PID and a different file for each mode. In the analyzer, run `dumpheap -stat -type Chapter12Cell[]`, then `dumpheap -short -mt METHOD_TABLE` for any exact array match. Run `gcroot -nostacks OBJECT_ADDRESS` to inspect the owner. Use `clrstack -all` on a dump from `--pool block --hold` to see the blocked workers. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+To record the verification phases, build the default .NET 11 project, then launch the built worker with `dotnet-trace`. Repeat with the Runtime Async project and a different capture filename to compare both profiles. [Microsoft’s dotnet-trace guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace)
+
+```powershell
+$project = "$chapter/AsyncBenchmarks.Net11"
+dotnet build $project -c Release
+$worker = "$project/bin/Release/net11.0/AsyncBenchmarks.Net11.dll"
+$trace = Join-Path $env:TEMP 'chapter12-default.nettrace'
+dotnet-trace collect --output $trace --providers 'Chapter12-Async:0xFFFFFFFFFFFFFFFF:4' `
+  -- dotnet $worker --verify
+dotnet $worker --read-trace $trace
+```
