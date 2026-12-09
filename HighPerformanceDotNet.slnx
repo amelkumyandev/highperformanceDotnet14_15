@@ -35,4 +35,7 @@
   <Folder Name="/src/recipes/Chapter09/">
     <Project Path="src/recipes/Chapter09/CollectionBenchmarks/CollectionBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter10/">
+    <Project Path="src/recipes/Chapter10/LinqBenchmarks/LinqBenchmarks.csproj" />
+  </Folder>
 </Solution>

@@ -234,3 +234,26 @@ gcroot -nostacks RETAINED_ADDRESS
 ```
 
 Use the `retained` field's value as the snapshot address. To inspect storage, run `dumpobj` on the backing array addresses shown in the snapshot fields. A value-type field can be inspected with `dumpvc` using its method table and address. Field names and concrete frozen dictionary types vary with the runtime and the input keys.
+
+## Chapter 10. Understand the Cost of a LINQ Query
+
+`LinqBenchmarks` compares membership on a list and a projected array, two ways to materialize the same ordered projection, and sequential LINQ versus four-way PLINQ for two amounts of work per item. The verification mode also checks deferred replay, ordered PLINQ results, and cancellation. The project targets `net10.0`. To repeat the .NET 11 run, retarget a copy to `net11.0` and use the matching SDK.
+
+```powershell
+$bench = 'src/recipes/Chapter10/LinqBenchmarks'
+dotnet run --project $bench -c Release -- --verify
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+For the separate heap exercise, start `dotnet run --project $bench -c Release -- --hold deferred`. Collect a heap dump from the PID printed by the waiting process with `dotnet-dump collect -p PID --type Heap -o deferred.dmp`. Repeat using `--hold materialized` and write to `materialized.dmp`. Press Enter in each sample after capture. Open each dump with `dotnet-dump analyze FILE`. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```text
+name2ee LinqBenchmarks.dll PipelineProbe
+dumpclass METHOD_TABLE
+dumpobj RETAINED_ADDRESS
+gcroot -nostacks RETAINED_ADDRESS
+dumpheap -stat -type Chapter10Reading[]
+```
+
+Use the reported method table and the value of the `retained` field. In the deferred capture, use `dumpobj` on the source array address shown by the iterator. In the materialized capture, the retained object itself is the projected array. Compare the object lengths, shallow sizes, and root paths.
