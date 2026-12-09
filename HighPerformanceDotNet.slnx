@@ -32,4 +32,7 @@
     <Project Path="src/recipes/Chapter08/PoolingBenchmarks/PoolingBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter08/MemoryPressureLab/MemoryPressureLab.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter09/">
+    <Project Path="src/recipes/Chapter09/CollectionBenchmarks/CollectionBenchmarks.csproj" />
+  </Folder>
 </Solution>

@@ -212,3 +212,25 @@ dotnet run --project $bench -c Release -- --filter "*" `
 ```
 
 To inspect retained arrays, run `dotnet run --project $bench -c Release -- --hold owned` and then repeat with `--hold pooled`. For each waiting sample, use its printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the actual PID and a different filename for each mode. In `dotnet-dump analyze FILE`, use `dumpheap -stat -type Chapter08Cell[]` and select the exact `Chapter08Cell[]` method table if similarly named types appear. Use `dumpheap -short -mt METHOD_TABLE` to get the object addresses, then `gcroot -nostacks OBJECT_ADDRESS` to inspect the pool root. Press Enter in the sample to exit after capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 9. Choose Data Structures by Access Pattern
+
+`CollectionBenchmarks` compares pre-sized and growing dictionaries with a frozen dictionary built from the same input. The lookup job measures warmed, single-threaded string probes. The verification mode checks each expected hit and value through string and span lookups and verifies duplicate and empty input behavior. The project targets `net10.0`. To repeat the .NET 11 run, retarget a copy to `net11.0` and use the matching SDK.
+
+```powershell
+$bench = 'src/recipes/Chapter09/CollectionBenchmarks'
+dotnet run --project $bench -c Release -- --verify
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+To inspect a retained snapshot, run `dotnet run --project $bench -c Release -- --hold dictionary`. In another terminal, use the sample's printed PID with `dotnet-dump collect -p PID --type Heap -o dictionary.dmp`. Repeat with `--hold frozen` and write to `frozen.dmp`. Press Enter in each sample after capture. Open each dump with `dotnet-dump analyze FILE` and run the following commands, substituting the reported method table and object address. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```text
+name2ee CollectionBenchmarks.dll SnapshotProbe
+dumpclass METHOD_TABLE
+dumpobj RETAINED_ADDRESS
+gcroot -nostacks RETAINED_ADDRESS
+```
+
+Use the `retained` field's value as the snapshot address. To inspect storage, run `dumpobj` on the backing array addresses shown in the snapshot fields. A value-type field can be inspected with `dumpvc` using its method table and address. Field names and concrete frozen dictionary types vary with the runtime and the input keys.
