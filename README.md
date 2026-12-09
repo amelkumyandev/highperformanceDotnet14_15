@@ -257,3 +257,30 @@ dumpheap -stat -type Chapter10Reading[]
 ```
 
 Use the reported method table and the value of the `retained` field. In the deferred capture, use `dumpobj` on the source array address shown by the iterator. In the materialized capture, the retained object itself is the projected array. Compare the object lengths, shallow sizes, and root paths.
+
+## Chapter 11. Account for CPU and Memory Limits
+
+`CpuMemoryBenchmarks` compares scans of equivalent array-of-structs and struct-of-arrays layouts. It also checks the same unsigned checksum with scalar, portable vector, and hardware-dispatched paths. The verification mode checks all record fields and exercises short inputs, tails, and offset spans. The project targets `net10.0`. Retarget a copy to `net11.0` with the matching SDK for the second runtime.
+
+```powershell
+$bench = 'src/recipes/Chapter11/CpuMemoryBenchmarks'
+dotnet run --project $bench -c Release -- --verify
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+Use a dedicated terminal to test the scalar fallback. Save or clear the override before running the default benchmark again. The verifier prints the process architecture, enabled instruction sets, vector width, and selected path. [Microsoft’s SIMD and hardware intrinsics guide](https://learn.microsoft.com/en-us/dotnet/standard/simd)
+
+```powershell
+$env:DOTNET_EnableHWIntrinsic = '0'
+try {
+    dotnet run --project $bench -c Release -- --verify
+}
+finally {
+    Remove-Item Env:DOTNET_EnableHWIntrinsic -ErrorAction SilentlyContinue
+}
+```
+
+To compare the layouts in two real heaps, start the sample with `--hold rows` and then with `--hold columns`. Use each waiting process’s PID with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the actual PID and a separate filename for each mode. Press Enter after collecting each dump. In `dotnet-dump analyze FILE`, run `name2ee CpuMemoryBenchmarks.dll LayoutProbe`, `dumpclass METHOD_TABLE`, and `dumpobj RETAINED_ADDRESS`. `gcroot -nostacks RETAINED_ADDRESS` verifies the root. In the column layout, inspect each array address shown by the holder’s fields with `dumpobj`. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+On Windows, `wpr -pmcsources` lists possible profiling sources on the host. An available source still needs a recording and a way to attribute measurements to the workload. [Microsoft’s hardware event recording guide](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)

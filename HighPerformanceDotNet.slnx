@@ -38,4 +38,7 @@
   <Folder Name="/src/recipes/Chapter10/">
     <Project Path="src/recipes/Chapter10/LinqBenchmarks/LinqBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter11/">
+    <Project Path="src/recipes/Chapter11/CpuMemoryBenchmarks/CpuMemoryBenchmarks.csproj" />
+  </Folder>
 </Solution>
