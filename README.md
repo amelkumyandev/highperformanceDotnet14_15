@@ -355,3 +355,19 @@ dotnet run --project $bench -c Release -- --filter "*" `
 In the separate retention example, start the sample with `--hold bounded` and then with `--hold unbounded`. Use each printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Give the captures different filenames, then press Enter in each sample to verify the queued sequence drains. The bounded case deliberately has one waiting writer in addition to the items in its buffer. [Microsoft’s channels guide](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
 The fixture reports successful writes while the consumer is held. It reads `ChannelReader.Count` only when the reader supports `CanCount`. In the analyzer, use `dumpheap -stat -type Chapter14Message` and select the exact message type’s method table. With `dumpheap -short -mt METHOD_TABLE`, find an object address. Use `dumpobj OBJECT_ADDRESS` to inspect its sequence and `gcroot -nostacks OBJECT_ADDRESS` for the root path. To confirm the owner, use `name2ee ConcurrencyBenchmarks.dll ChannelProbe` followed by `dumpclass METHOD_TABLE`. [Microsoft’s ChannelReader.CanCount reference](https://learn.microsoft.com/en-us/dotnet/api/system.threading.channels.channelreader-1.cancount?view=net-10.0)
+
+## Chapter 15. Cross the Native Boundary Deliberately
+
+This Windows x64 experiment uses SDK 11.0.100 and runtime 11.0.0. Run the commands from the root of a checkout whose full path contains no commas, so BenchmarkDotNet's generated MSBuild project can pass its output paths. Build the native DLL with the Visual Studio x64 C++ build tools and Windows SDK, then build and verify the managed fixture. Every timed method computes the same unsigned checksum. The cases compare a managed loop with per-item imports, pinned native batches, and copying into a reusable native allocation.
+
+```powershell
+$recipe = 'src/recipes/Chapter15'
+& "$recipe/native/build-native.ps1"
+$project = "$recipe/InteropBenchmarks"
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+Run `--hold pin` and `--hold copy` in separate processes for the heap inspection. Capture each PID while the worker waits and press Enter after collection. In SOS, `name2ee InteropBenchmarks.dll InteropProbe` and `dumpclass METHOD_TABLE` locate the static array or owner. Use `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS` to inspect the held object. The displayed native payload size comes from the fixture’s allocation request. The dump describes the managed owner and its handle. [Microsoft’s native interoperability guidance](https://learn.microsoft.com/en-us/dotnet/standard/native-interop/best-practices) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
