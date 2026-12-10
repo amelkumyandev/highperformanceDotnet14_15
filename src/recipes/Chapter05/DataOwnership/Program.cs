@@ -6,11 +6,14 @@ if (args is ["--retain", "borrow"])
     HeaderCache.Run(copy: false);
 else if (args is ["--retain", "copy"])
     HeaderCache.Run(copy: true);
+else if (args is ["--hold-representation", "class" or "struct"])
+    RepresentationBenchmarks.Hold(args[1]);
 else if (args is ["--inspect"])
 {
     var sets = new SetConstructionBenchmarks();
     sets.Verify();
     new FiniteResultBenchmarks().Verify();
+    new RepresentationBenchmarks().Verify();
     Console.WriteLine($"Set capacities (default, explicit, expression): " +
         $"{sets.DefaultCapacity().EnsureCapacity(0)}, " +
         $"{sets.ExplicitCapacity().EnsureCapacity(0)}, " +

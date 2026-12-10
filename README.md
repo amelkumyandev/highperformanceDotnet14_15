@@ -5,6 +5,7 @@ Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10,
 Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. All companion projects target net11.0. Use the documented .NET 11 SDK and runtime patch for the timing runs. Each experiment holds that runtime fixed and compares implementations, workload conditions, or settings.
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
+The [GC, representation, and threading comparisons](#gc-representation-and-threading-comparisons) run additional cases for Chapters 5, 7, 8, 9, 12, and 14.
 
 ```sh
 dotnet build HighPerformanceDotNet.slnx -c Release
@@ -549,3 +550,46 @@ dotnet-dump analyze encoding.dmp
 ```
 
 In SOS, run `name2ee CaseStudyBenchmarks.dll CodecBenchmarks`, then `dumpclass METHOD_TABLE` to find the static staging array. Use `dumparray ARRAY_ADDRESS` and `dumpobj WRAPPER_ADDRESS` to find a payload. Use `dumpobj PAYLOAD_ADDRESS` and `gcroot -nostacks PAYLOAD_ADDRESS` to verify its size and root.
+
+
+## GC, representation, and threading comparisons
+
+Use SDK 11.0.100, .NET 11.0.0, and a comma-free checkout path. Use the pinned setup in [Reproduce a Result](REPRODUCE.md#install-and-pin-the-toolchain). All comparisons build for net11.0. Run the commands in PowerShell from the checkout root. The BenchmarkDotNet jobs use fresh launches at the same runtime. Run the jobs serially for the recorded settings.
+
+```powershell
+dotnet build HighPerformanceDotNet.slnx -c Release
+$job = @('--launchCount', '3', '--warmupCount', '3',
+         '--iterationCount', '6', '--iterationTime', '70')
+
+$data = 'src/recipes/Chapter05/DataOwnership'
+dotnet run --project $data -c Release --no-build -- --inspect
+dotnet run --project $data -c Release --no-build -- --filter '*RepresentationBenchmarks*' @job
+
+$pointer = 'src/recipes/Chapter07/PinningBenchmarks'
+dotnet run --project $pointer -c Release --no-build -- --verify-pointer
+dotnet run --project $pointer -c Release --no-build -- --filter '*PointerAccessBenchmarks*' @job
+
+$gc = 'src/recipes/Chapter08/MemoryPressureLab'
+& "$gc/Compare-GcModes.ps1" -Dll "$gc/bin/Release/net11.0/MemoryPressureLab.dll" `
+  -Output "$PWD/gc-mode-results.json" -Repeats 5
+
+$collections = 'src/recipes/Chapter09/CollectionBenchmarks'
+dotnet run --project $collections -c Release --no-build -- --verify-concurrent
+dotnet run --project $collections -c Release --no-build -- --filter `
+  '*CounterCollectionBenchmarks*' '*ProducerQueueBenchmarks*' '*FrozenSetBenchmarks*' @job
+
+$tasks = 'src/recipes/Chapter12/AsyncBenchmarks.Net11'
+dotnet run --project $tasks -c Release --no-build -- --verify-schedulers
+dotnet run --project $tasks -c Release --no-build -- --filter '*TaskSchedulingBenchmarks*' @job
+
+$sync = 'src/recipes/Chapter14/ConcurrencyBenchmarks'
+dotnet run --project $sync -c Release --no-build -- --verify-primitives
+dotnet run --project $sync -c Release --no-build -- --filter `
+  '*ExclusiveUpdateBenchmarks*' '*SharedReadBenchmarks*' '*VolatilePublicationBenchmarks*' @job
+```
+
+The GC runner rotates case order and runs each sample in a new process. It sets the runtime's processor count to four, requests one GC configuration per sample, and preserves allocation, elapsed time, cumulative pause time, generation counts, and effective configuration. Summarize its JSON separately for the 32,768-block and 2,048-block workloads. The no-GC case uses a verified allocation region in the smaller workload.
+
+For the Chapter 5 heap contrast, run `dotnet run --project $data -c Release --no-build -- --hold-representation class`. Repeat in a fresh process with `struct`. Collect each printed PID while the worker is waiting, using the [heap capture steps](REPRODUCE.md#capture-the-matching-live-heaps). In SOS, use `dumpheap -stat -type RepresentationBenchmarks+` and compare the reference array with its objects against the value array. Use a different dump file per case and release each worker with Enter after collection.
+
+The concurrent cases verify every key total or per-producer item sequence. The frozen set uses identical probes and comparers for both representations. The shared-read fixture has four readers and no writers. The volatile cases use an acknowledged single-producer and single-consumer exchange. Each result belongs to its own operation and contention pattern.

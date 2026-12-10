@@ -4,6 +4,9 @@ using System.Runtime.CompilerServices;
 
 switch (args)
 {
+    case ["--mode-probe", var mode, var blocks] when int.TryParse(blocks, out int count):
+        GcModeProbe.Run(mode, count);
+        return 0;
     case ["--ceiling"]:
         Ceiling.Run();
         return 0;

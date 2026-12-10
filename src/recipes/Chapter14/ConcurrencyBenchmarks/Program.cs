@@ -2,6 +2,15 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--verify-primitives"]:
+        var update = new ExclusiveUpdateBenchmarks();
+        try { update.Verify(); }
+        finally { update.Close(); }
+        var readers = new SharedReadBenchmarks();
+        try { readers.Verify(); }
+        finally { readers.Close(); }
+        new VolatilePublicationBenchmarks().Verify();
+        return 0;
     case ["--verify"]:
         foreach (int workers in new[] { 1, 4 })
             new ReservationBenchmarks { Workers = workers }.SetUp();

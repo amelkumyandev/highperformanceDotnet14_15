@@ -4,6 +4,11 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--verify-concurrent"]:
+        new CounterCollectionBenchmarks().Verify();
+        new ProducerQueueBenchmarks().Verify();
+        new FrozenSetBenchmarks().Verify();
+        return 0;
     case ["--verify"]:
         foreach (int count in new[] { 256, 16_384 })
         {

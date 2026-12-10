@@ -13,6 +13,8 @@ if (args is ["--trace"])
     PinningProbe.Run(waitForDump: false);
 else if (args is ["--hold"])
     PinningProbe.Run(waitForDump: true);
+else if (args is ["--verify-pointer"])
+    new PointerAccessBenchmarks().Verify();
 else
     BenchmarkSwitcher.FromAssembly(typeof(PinningBenchmarks).Assembly).Run(args);
 

@@ -2,6 +2,11 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--verify-schedulers"]:
+        var scheduling = new TaskSchedulingBenchmarks();
+        try { await scheduling.VerifyAsync(); }
+        finally { await scheduling.CloseAsync(); }
+        return 0;
     case ["--verify"]:
         await AsyncOperations.Verify();
         return 0;
