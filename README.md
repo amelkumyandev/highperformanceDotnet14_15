@@ -2,7 +2,7 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. Run each recipe with its documented SDK and matching runtime. Timed cases hold the runtime build fixed and compare implementations, workload conditions, or settings on that build.
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. All companion projects target net11.0. Use the documented .NET 11 SDK and runtime patch for the timing runs. Each experiment holds that runtime fixed and compares implementations, workload conditions, or settings.
 
 ```sh
 dotnet build HighPerformanceDotNet.slnx -c Release
@@ -24,7 +24,7 @@ dotnet run --project src/recipes/Chapter01/QueueModel -c Release
 
 Change the fixed arrival interval from 10 to 15 milliseconds in `QueueModel/Program.cs` and rerun the model to see what happens when arrivals match the worker’s capacity.
 
-Run these deterministic exercises with SDK 10.0.401, targeting net10.0 with C# 14 and runtime 10.0.12. Their output describes the model and its input values.
+Run these deterministic exercises with SDK 11.0.100, targeting net11.0 with C# 15 and runtime 11.0.0. Their output describes the model and its input values.
 
 ## Chapter 2. Build Experiments That Survive Repetition
 
@@ -43,7 +43,7 @@ dotnet build src/recipes/Chapter02/StartupProbe -c Release
 dotnet run --project src/recipes/Chapter02/StartupProbe -c Release --no-build
 ```
 
-Both projects target net10.0. The book used SDK 10.0.401, C# 14 and runtime 10.0.12 for substring versus span and for the startup probe.
+Both projects target net11.0. The book used SDK 11.0.100, C# 15 and runtime 11.0.0 for substring versus span and for the startup probe.
 
 ## Chapter 3. Follow C# From Source to Machine Code
 
@@ -81,7 +81,7 @@ dotnet run --project $project -c Release -- --filter "*" `
 dotnet run --project $project -c Release -- --inspect
 ```
 
-Run the timed methods on net10.0 with SDK 10.0.401, C# 14 and runtime 10.0.12. Keep the job settings and the original CSV and HTML reports.
+Run the timed methods on net11.0 with SDK 11.0.100, C# 15 and runtime 11.0.0. Keep the job settings and the original CSV and HTML reports.
 
 To reproduce the separate heap investigation, run `dotnet run --project $project -c Release -- --retain-boxes` and leave the sample waiting. Install Microsoft’s `dotnet-dump` and use the process ID printed by the sample. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -95,12 +95,13 @@ Enter `dumpheap -stat -type Chapter04Reading` and `dumpheap -short -type Chapter
 
 ## Chapter 5. Design APIs for Data, References, and Ownership
 
-`SpanMigration` compares the same source and runtime with C# 13 and C# 14. The inspection mode prints the IL and resolves the calls. Remove `--inspect` and supply the benchmark arguments to run the measured comparison.
+`SpanMigration` compares calls that explicitly select the enumerable or span overload with the implicit receiver on .NET 11. The inspection mode prints the IL and resolves the selected methods. The C# 13 build below is an additional binding diagnosis on the same target.
 
 ```powershell
 $span = 'src/recipes/Chapter05/SpanMigration'
 dotnet run --project $span -c Release -p:LangVersion=13.0 -- --inspect
-dotnet run --project $span -c Release -p:LangVersion=14.0 -- --inspect
+dotnet run --project $span -c Release -p:LangVersion=15.0 -- --inspect
+dotnet run --project $span -c Release -p:LangVersion=15.0 -- --filter "*" --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
 ```
 
 `DataOwnership` targets .NET 11 and uses C# 15 collection expression arguments and unions. Its setup validates set membership, comparers and result checksums. The inspection mode also prints the capacities actually used by the sets.
@@ -287,7 +288,7 @@ On Windows, `wpr -pmcsources` lists possible profiling sources on the host. An a
 
 ## Chapter 12. Quantify Async Costs and ThreadPool Behavior
 
-Use SDK 11.0.100 and runtime 11.0.0 to compare default application lowering with the Runtime Async opt-in. Both timed projects compile the same source. The verifier checks immediate completion, suspension, cancellation and the original exception for both Task and ValueTask. The net10.0 project remains available for compatibility checks. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
+Use SDK 11.0.100 and runtime 11.0.0 to compare default application lowering with the Runtime Async opt-in. Both timed projects compile the same source. The verifier checks immediate completion, suspension, cancellation and the original exception for both Task and ValueTask. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
 
 ```powershell
 $chapter = 'src/recipes/Chapter12'

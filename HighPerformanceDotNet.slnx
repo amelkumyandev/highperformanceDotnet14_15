@@ -42,7 +42,6 @@
     <Project Path="src/recipes/Chapter11/CpuMemoryBenchmarks/CpuMemoryBenchmarks.csproj" />
   </Folder>
   <Folder Name="/src/recipes/Chapter12/">
-    <Project Path="src/recipes/Chapter12/AsyncBenchmarks/AsyncBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter12/AsyncBenchmarks.Net11/AsyncBenchmarks.Net11.csproj" />
     <Project Path="src/recipes/Chapter12/RuntimeAsyncBenchmarks/RuntimeAsyncBenchmarks.csproj" />
   </Folder>
