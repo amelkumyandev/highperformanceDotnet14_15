@@ -462,3 +462,52 @@ dotnet run --project $project -c Release --no-build -- --filter "*BrokerBenchmar
 ```
 
 For the managed heap experiment, run `--hold 1` and `--hold 32` in separate processes. Each worker retains owned copies of delivered messages while it withholds acknowledgments. In another terminal capture its printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Press Enter afterward to drain and verify all 32 messages. In SOS, use `name2ee BoundaryBenchmarks.dll DeliveryProbe`, `dumpclass METHOD_TABLE`, `dumparray ARRAY_ADDRESS`, and `gcroot -nostacks PAYLOAD_ADDRESS` to find the archive's corresponding root. [Microsoft’s RabbitMQ example](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/rabbitmq-event-bus-development-test-environment) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 20. Investigate a Production Regression
+
+The sample compares rebuilding a catalog index for every HTTP quote with reading one shared snapshot. It also compares three ActivitySource listener settings and two reply-retention policies. Build with .NET SDK 11.0.100. Use a checkout path without commas for BenchmarkDotNet's generated MSBuild paths. Each suite uses its own run so that diagnostics can be collected separately.
+
+```powershell
+$project = 'src/recipes/Chapter20/RegressionBenchmarks'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+
+foreach ($suite in @('Sampling', 'Request', 'Retention')) {
+  dotnet run --project $project -c Release --no-build -- --filter "*${suite}Benchmarks*" `
+    --launchCount 3 --warmupCount 4 --iterationCount 12 --iterationTime 100
+}
+```
+
+Use the built DLL and diagnostic tools from Microsoft. Capture one mode at a time. The separate exercise warms the same HTTP workload in each process. It writes the first request's span triplet in each of the first eight waves when the span listener is enabled. [dotnet-trace](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace)
+
+```powershell
+$dll = "$project/bin/Release/net11.0/RegressionBenchmarks.dll"
+foreach ($mode in @('rebuild', 'reuse')) {
+  dotnet-trace collect --profile 'gc-verbose,dotnet-sampled-thread-time' `
+    --providers 'Chapter20-Regression:0x1:4' --show-child-io --format Speedscope `
+    --output "$mode.nettrace" -- dotnet $dll --exercise $mode spans
+  dotnet $dll --read-trace "$mode.nettrace"
+  dotnet-trace report "$mode.nettrace" topN --inclusive -n 30
+}
+```
+
+To collect counters in a separate run, start `dotnet $dll --exercise rebuild plain` and attach to its printed PID from another terminal. Repeat with `reuse` and a different CSV output filename. [dotnet-counters](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters)
+
+```powershell
+$runtime = 'System.Runtime[dotnet.process.cpu.time,dotnet.gc.heap.total_allocated,' +
+  'dotnet.gc.last_collection.heap.size,dotnet.gc.pause.time,dotnet.thread_pool.queue.length,' +
+  'dotnet.thread_pool.thread.count,dotnet.monitor.lock_contentions,dotnet.process.memory.working_set]'
+dotnet-counters collect -p WORKER_PID --counters "$runtime,Microsoft.AspNetCore.Hosting" `
+  --refresh-interval 1 --duration 00:00:00:11 --format csv -o runtime.csv
+```
+
+For the live heap comparison, run `dotnet $dll --hold all` and then `dotnet $dll --hold latest32` in separate processes. Collect both captures from another terminal while each worker waits. Substitute its printed PID and use different filenames for the second run. Press Enter in the worker after collection. [dotnet-dump](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump) · [dotnet-gcdump](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-gcdump)
+
+```powershell
+dotnet-dump collect -p WORKER_PID --type Heap -o replies.dmp
+dotnet-gcdump collect -p WORKER_PID -o replies.gcdump
+dotnet-gcdump report replies.gcdump
+dotnet-dump analyze replies.dmp
+```
+
+In SOS, use `name2ee RegressionBenchmarks.dll RetentionBenchmarks` and `dumpclass` to locate the static store. Run `dumpheap -stat -type OwnedReply`, then `dumpheap -short -mt METHOD_TABLE` to find an instance. Inspect that object's body address with `dumpobj` and use `gcroot -nostacks BODY_ADDRESS` to trace the payload through its owner.
