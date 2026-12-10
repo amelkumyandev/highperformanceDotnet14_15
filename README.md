@@ -432,3 +432,33 @@ dotnet run --project $project -c Release --no-build -- --filter "*WriteBenchmark
 Run `--plans PATH` using the same project to save the actual EF command text, parameters, SQL Server execution plans and logical reads. The write verifier compares all committed rows, checks rollback after a duplicate key, and reports transaction log bytes observed before COMMIT. The timed batch sizes share one 128-row transaction each. [Microsoft’s EF Core performance diagnosis guide](https://learn.microsoft.com/en-us/ef/core/performance/performance-diagnosis)
 
 For the heap experiment, run `--hold buffered` and `--hold streamed` in separate processes. Capture each printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` from another terminal, then press Enter to release the held rows. The streaming worker verifies the rest of the query after the capture. In SOS, use `dumpheap -stat -type OrderSummary` for the exact DTO type and `name2ee DataAccessBenchmarks.dll ReadLifetimeProbe` followed by `dumpclass METHOD_TABLE` to locate its owner. Trace an individual object with `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS`. Keep raw dumps local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 19. Control Latency Across Service Boundaries
+
+Use SDK 11.0.100, the .NET and ASP.NET Core 11.0.0 runtimes, and a local Linux Docker engine. Run from the root of a checkout whose full path contains no commas. The HTTP recipes bind Kestrel to IPv4 loopback. The messaging recipe uses a dedicated, temporary RabbitMQ 4.2.2 broker. The connection credentials below are for this local fixture, and only its AMQP port is published on loopback.
+
+```powershell
+$image = 'rabbitmq:4.2.2@sha256:3b98915b2524f4a035b6168bd8bb9dc290da4940929b4f65c2b1a79f1fdd660f'
+$boot = 'umask 077; openssl rand -hex 32 > /var/lib/rabbitmq/.erlang.cookie; exec rabbitmq-server'
+docker run -d --name hpnet-chapter19-live --cpus 2 --memory 512m --user '999:999' `
+  --tmpfs '/var/lib/rabbitmq:rw,uid=999,gid=999,mode=0700' -p '127.0.0.1:5679:5672' `
+  -e RABBITMQ_DEFAULT_USER=hpnetchapter19 -e RABBITMQ_DEFAULT_PASS=chapter19-local-fixture `
+  --entrypoint sh $image -c $boot
+docker exec hpnet-chapter19-live rabbitmq-diagnostics -q ping
+```
+
+Once the broker reports a successful ping, build and run the verifier. The cache verifier waits for real expiration and counts origin requests. The retry verifier checks actual HTTP status, bytes and attempts. The broker verifier drains a queue with each credit and acknowledgment policy and checks a real redelivery. In the cache and broker suites, setup prepares a single expiry wave or stages publisher-confirmed messages before each timed iteration.
+
+```powershell
+$project = 'src/recipes/Chapter19/BoundaryBenchmarks'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --filter "*CacheBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 1 --unrollFactor 1
+dotnet run --project $project -c Release --no-build -- --filter "*RetryBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --iterationTime 100
+dotnet run --project $project -c Release --no-build -- --filter "*BrokerBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 1 --unrollFactor 1
+```
+
+For the managed heap experiment, run `--hold 1` and `--hold 32` in separate processes. Each worker retains owned copies of delivered messages while it withholds acknowledgments. In another terminal capture its printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Press Enter afterward to drain and verify all 32 messages. In SOS, use `name2ee BoundaryBenchmarks.dll DeliveryProbe`, `dumpclass METHOD_TABLE`, `dumparray ARRAY_ADDRESS`, and `gcroot -nostacks PAYLOAD_ADDRESS` to find the archive's corresponding root. [Microsoft’s RabbitMQ example](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/rabbitmq-event-bus-development-test-environment) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
