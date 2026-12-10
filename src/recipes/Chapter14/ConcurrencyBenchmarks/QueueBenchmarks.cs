@@ -143,10 +143,13 @@ internal static class ChannelProbe
 
     internal static void Hold(bool bounded)
     {
-        (retained, ValueTask pending) = Fill(bounded);
+        (retained, ValueTask pending, int accepted) = Fill(bounded);
         GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true);
         string mode = bounded ? "bounded" : "unbounded";
-        Console.WriteLine($"READY PID {Environment.ProcessId} {mode} buffered {retained.Reader.Count} waiting {(bounded && !pending.IsCompleted ? 1 : 0)}.");
+        int? readerCount = retained.Reader.CanCount ? retained.Reader.Count : null;
+        if (readerCount is int counted && counted != accepted)
+            throw new InvalidOperationException("Reader count differed from accepted writes while the consumer was held.");
+        Console.WriteLine($"READY PID {Environment.ProcessId} {mode} accepted {accepted} waiting {(bounded && !pending.IsCompleted ? 1 : 0)} reader-count {readerCount?.ToString() ?? "unavailable"}.");
         Console.ReadLine();
 
         int first = 0;
@@ -167,7 +170,7 @@ internal static class ChannelProbe
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static (Channel<Chapter14Message>, ValueTask) Fill(bool bounded)
+    private static (Channel<Chapter14Message>, ValueTask, int Accepted) Fill(bool bounded)
     {
         Channel<Chapter14Message> queue = bounded
             ? ChannelWork.Bounded<Chapter14Message>(64)
@@ -181,7 +184,7 @@ internal static class ChannelProbe
         ValueTask waiting = bounded ? queue.Writer.WriteAsync(new Chapter14Message(count)) : default;
         if (bounded && waiting.IsCompleted)
             throw new InvalidOperationException("The excess item should have waited.");
-        return (queue, waiting);
+        return (queue, waiting, count);
     }
 
     private static void ReadExpected(ChannelReader<Chapter14Message> reader, int sequence)
