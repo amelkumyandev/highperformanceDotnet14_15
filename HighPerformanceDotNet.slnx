@@ -57,4 +57,7 @@
   <Folder Name="/src/recipes/Chapter16/">
     <Project Path="src/recipes/Chapter16/IoBenchmarks/IoBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter17/">
+    <Project Path="src/recipes/Chapter17/RequestBenchmarks/RequestBenchmarks.csproj" />
+  </Folder>
 </Solution>

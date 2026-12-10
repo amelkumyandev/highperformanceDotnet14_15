@@ -391,3 +391,21 @@ dotnet run --project $project -c Release --no-build -- --filter "*ConnectionBenc
 The JSON cases consume the same newline-delimited UTF-8 records through a real pipe. The HTTP cases make sequential HTTP/1.1 requests to an in-process Kestrel server on IPv4 loopback. The verifier checks the server's connection IDs and response bytes. The compression cases encode two deterministic 65,536-byte payloads with Gzip, Brotli, and Zstandard. The verifier round-trips every output and reports its encoded length. [Microsoft’s pipelines guide](https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines) [Microsoft’s HttpClient guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) [Microsoft’s .NET 11 library notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries)
 
 For the heap experiment, run `--hold borrow` and `--hold flatten` in separate processes. Collect the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` while each worker waits. Press Enter afterward to release the pipe. Use `name2ee IoBenchmarks.dll PipelineProbe` and `dumpclass METHOD_TABLE` to locate the static holder, then `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS` for the holder and each non-null byte array. Keep the captured dump files local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 17. Build a Measurable ASP.NET Core Request Path
+
+`RequestBenchmarks` uses SDK 11.0.100 and the .NET and ASP.NET Core 11.0.0 shared frameworks. Run from the root of a checkout whose full path contains no commas. The protocol experiment requires QUIC support and binds two Kestrel HTTPS endpoints to dynamically assigned IPv4 loopback ports. The fixture generates its own short-lived certificate and pins its fingerprint for the test. It verifies exact HTTP/2 and HTTP/3 versions and Kestrel connection IDs before timing.
+
+```powershell
+$project = 'src/recipes/Chapter17/RequestBenchmarks'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --filter "*BurstBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 128 --unrollFactor 1
+dotnet run --project $project -c Release --no-build -- --filter "*ProtocolBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 128 --unrollFactor 1
+```
+
+The burst cases make eight concurrent HTTP/1.1 requests with an equal response body in both cases. The retained-buffer count changes from eight to two. A barrier keeps all eight buffers in use before any response is sent. Run `--recovery 8` and `--recovery 2` in separate processes to capture the warm burst samples and pool counters before, after, and one second after the batch sequence.
+
+For the heap experiment, run `--hold 8` and `--hold 2` separately. In a second terminal use the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Press Enter in each worker after collection. In SOS, `name2ee RequestBenchmarks.dll BurstProbe` and `dumpclass METHOD_TABLE` locate the pool. Use `dumpobj POOL_ADDRESS`, `dumparray SLOTS_ADDRESS`, and `dumpobj BUFFER_ADDRESS` to verify the pool's arrays. Trace a buffer through the owner with `gcroot -nostacks BUFFER_ADDRESS`. [Microsoft’s Kestrel HTTP/3 guide](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/http3?view=aspnetcore-11.0) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
