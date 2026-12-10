@@ -511,3 +511,39 @@ dotnet-dump analyze replies.dmp
 ```
 
 In SOS, use `name2ee RegressionBenchmarks.dll RetentionBenchmarks` and `dumpclass` to locate the static store. Run `dumpheap -stat -type OwnedReply`, then `dumpheap -short -mt METHOD_TABLE` to find an instance. Inspect that object's body address with `dumpobj` and use `gcroot -nostacks BODY_ADDRESS` to trace the payload through its owner.
+
+## Chapter 21. Case Studies and Decisions Under Load
+
+These examples use the same deterministic meter readings across a live SignalR feed, three codec round trips, and two loopback streaming paths. The fourth suite compares a hand-written delimiter scan with the cached SearchValues API. Use SDK 11.0.100 and a checkout path without commas for the generated benchmark paths.
+
+```powershell
+$project = 'src/recipes/Chapter21/CaseStudyBenchmarks'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --feed-sample
+
+dotnet run --project $project -c Release --no-build -- --filter '*FeedBenchmarks*' `
+  --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 1 --unrollFactor 1
+foreach ($suite in @('Codec', 'Transport', 'Search')) {
+  dotnet run --project $project -c Release --no-build -- --filter "*${suite}Benchmarks*" `
+    --launchCount 3 --warmupCount 4 --iterationCount 12 --iterationTime 100
+}
+```
+
+The first SignalR benchmark waits for every slow-client acknowledgment. The second permits skipped updates on that client while verifying its latest reading and full delivery to the fast client. The feed sample records the fast client's completion and reconciles the slow client's acknowledgments and skipped sequences.
+
+For the separate intake experiment, start the dedicated RabbitMQ 4.2.2 fixture using the Docker command in [Chapter 19](#chapter-19-control-latency-across-service-boundaries), then use a new journal path. The sample reads back the journal, checks a deliberate requeue and redelivery, drains the queue, and serves those same records over a slow gRPC stream. [Microsoft's RabbitMQ example](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/rabbitmq-event-bus-development-test-environment) · [gRPC performance guidance](https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-11.0)
+
+```powershell
+$journal = Join-Path $env:TEMP ("reading-" + [guid]::NewGuid() + ".bin")
+dotnet run --project $project -c Release --no-build -- --flow $journal
+```
+
+For the heap comparison, run `dotnet run --project $project -c Release --no-build -- --hold json` and then `dotnet run --project $project -c Release --no-build -- --hold protobuf` in separate processes. Collect each worker's heap from a second terminal while it waits. Press Enter after collection. [Microsoft's dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```powershell
+dotnet-dump collect -p WORKER_PID --type Heap -o encoding.dmp
+dotnet-dump analyze encoding.dmp
+```
+
+In SOS, run `name2ee CaseStudyBenchmarks.dll CodecBenchmarks`, then `dumpclass METHOD_TABLE` to find the static staging array. Use `dumparray ARRAY_ADDRESS` and `dumpobj WRAPPER_ADDRESS` to find a payload. Use `dumpobj PAYLOAD_ADDRESS` and `gcroot -nostacks PAYLOAD_ADDRESS` to verify its size and root.
