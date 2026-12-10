@@ -4,6 +4,8 @@ Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10,
 
 Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. All companion projects target net11.0. Use the documented .NET 11 SDK and runtime patch for the timing runs. Each experiment holds that runtime fixed and compares implementations, workload conditions, or settings.
 
+Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
+
 ```sh
 dotnet build HighPerformanceDotNet.slnx -c Release
 ```
