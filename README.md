@@ -371,3 +371,23 @@ dotnet run --project $project -c Release --no-build -- --filter "*" `
 ```
 
 Run `--hold pin` and `--hold copy` in separate processes for the heap inspection. Capture each PID while the worker waits and press Enter after collection. In SOS, `name2ee InteropBenchmarks.dll InteropProbe` and `dumpclass METHOD_TABLE` locate the static array or owner. Use `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS` to inspect the held object. The displayed native payload size comes from the fixture’s allocation request. The dump describes the managed owner and its handle. [Microsoft’s native interoperability guidance](https://learn.microsoft.com/en-us/dotnet/standard/native-interop/best-practices) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 16. Move Data Through Files, Sockets, and Pipelines
+
+`IoBenchmarks` targets .NET 11. Use SDK 11.0.100 and the .NET and ASP.NET Core 11.0.0 runtimes to reproduce the chapter runs. Run these commands from the root of a checkout whose full path contains no commas.
+
+```powershell
+$project = 'src/recipes/Chapter16/IoBenchmarks'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --filter "*PipelineBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+dotnet run --project $project -c Release --no-build -- --filter "*CompressionBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+dotnet run --project $project -c Release --no-build -- --filter "*ConnectionBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --invocationCount 64 --unrollFactor 1
+```
+
+The JSON cases consume the same newline-delimited UTF-8 records through a real pipe. The HTTP cases make sequential HTTP/1.1 requests to an in-process Kestrel server on IPv4 loopback. The verifier checks the server's connection IDs and response bytes. The compression cases encode two deterministic 65,536-byte payloads with Gzip, Brotli, and Zstandard. The verifier round-trips every output and reports its encoded length. [Microsoft’s pipelines guide](https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines) [Microsoft’s HttpClient guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) [Microsoft’s .NET 11 library notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries)
+
+For the heap experiment, run `--hold borrow` and `--hold flatten` in separate processes. Collect the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` while each worker waits. Press Enter afterward to release the pipe. Use `name2ee IoBenchmarks.dll PipelineProbe` and `dumpclass METHOD_TABLE` to locate the static holder, then `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS` for the holder and each non-null byte array. Keep the captured dump files local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
