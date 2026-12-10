@@ -60,4 +60,7 @@
   <Folder Name="/src/recipes/Chapter17/">
     <Project Path="src/recipes/Chapter17/RequestBenchmarks/RequestBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter18/">
+    <Project Path="src/recipes/Chapter18/DataAccessBenchmarks/DataAccessBenchmarks.csproj" />
+  </Folder>
 </Solution>

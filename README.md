@@ -409,3 +409,26 @@ dotnet run --project $project -c Release --no-build -- --filter "*ProtocolBenchm
 The burst cases make eight concurrent HTTP/1.1 requests with an equal response body in both cases. The retained-buffer count changes from eight to two. A barrier keeps all eight buffers in use before any response is sent. Run `--recovery 8` and `--recovery 2` in separate processes to capture the warm burst samples and pool counters before, after, and one second after the batch sequence.
 
 For the heap experiment, run `--hold 8` and `--hold 2` separately. In a second terminal use the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Press Enter in each worker after collection. In SOS, `name2ee RequestBenchmarks.dll BurstProbe` and `dumpclass METHOD_TABLE` locate the pool. Use `dumpobj POOL_ADDRESS`, `dumparray SLOTS_ADDRESS`, and `dumpobj BUFFER_ADDRESS` to verify the pool's arrays. Trace a buffer through the owner with `gcroot -nostacks BUFFER_ADDRESS`. [Microsoft’s Kestrel HTTP/3 guide](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/http3?view=aspnetcore-11.0) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 18. Measure Data Access Where It Executes
+
+Use Windows x64 with SQL Server 2025 Express LocalDB, `SqlLocalDB`, `sqlcmd`, SDK 11.0.100, and runtime 11.0.0. Run from the root of a checkout whose full path contains no commas. The project pins EF Core SQL Server 11.0.0 and Microsoft.Data.SqlClient 7.1.1. Its private LocalDB instance and database are both named `HPNetChapter18`. Create the instance once for the fixture. The setup script creates and seeds only the chapter database. [Microsoft’s LocalDB guide](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb?view=sql-server-ver17)
+
+```powershell
+SqlLocalDB create HPNetChapter18 17.0 -s
+$recipe = 'src/recipes/Chapter18'
+$project = "$recipe/DataAccessBenchmarks"
+sqlcmd -S '(localdb)\HPNetChapter18' -E -C -b -i "$recipe/setup.sql"
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- --verify
+dotnet run --project $project -c Release --no-build -- --filter "*CollectionBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+dotnet run --project $project -c Release --no-build -- --filter "*ProjectionBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+dotnet run --project $project -c Release --no-build -- --filter "*WriteBenchmarks*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --invocationCount 8 --unrollFactor 1
+```
+
+Run `--plans PATH` using the same project to save the actual EF command text, parameters, SQL Server execution plans and logical reads. The write verifier compares all committed rows, checks rollback after a duplicate key, and reports transaction log bytes observed before COMMIT. The timed batch sizes share one 128-row transaction each. [Microsoft’s EF Core performance diagnosis guide](https://learn.microsoft.com/en-us/ef/core/performance/performance-diagnosis)
+
+For the heap experiment, run `--hold buffered` and `--hold streamed` in separate processes. Capture each printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` from another terminal, then press Enter to release the held rows. The streaming worker verifies the rest of the query after the capture. In SOS, use `dumpheap -stat -type OrderSummary` for the exact DTO type and `name2ee DataAccessBenchmarks.dll ReadLifetimeProbe` followed by `dumpclass METHOD_TABLE` to locate its owner. Trace an individual object with `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS`. Keep raw dumps local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
