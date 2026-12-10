@@ -25,6 +25,11 @@ switch (args)
         new PoolProbe().Run(blocking: false, hold: args.Length == 3);
         return 0;
     default:
+#if NET11_0_OR_GREATER
         BenchmarkSwitcher.FromAssembly(typeof(CompletionBenchmarks).Assembly).Run(args);
         return 0;
+#else
+        Console.Error.WriteLine("Run the timed default and Runtime Async cases from the two .NET 11 projects. This project supports --verify and diagnostic commands.");
+        return 2;
+#endif
 }

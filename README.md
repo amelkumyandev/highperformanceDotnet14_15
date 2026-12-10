@@ -2,7 +2,7 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. Projects targeting `net10.0` can also be run individually with the .NET 10 SDK.
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. Run each recipe with its documented SDK and matching runtime. Timed cases hold the runtime build fixed and compare implementations, workload conditions, or settings on that build.
 
 ```sh
 dotnet build HighPerformanceDotNet.slnx -c Release
@@ -24,17 +24,17 @@ dotnet run --project src/recipes/Chapter01/QueueModel -c Release
 
 Change the fixed arrival interval from 10 to 15 milliseconds in `QueueModel/Program.cs` and rerun the model to see what happens when arrivals match the worker’s capacity.
 
-The projects target `net10.0` by default. To reproduce the .NET 11 check, use the .NET 11 SDK and change the target framework in copies of the two project files to `net11.0`. The examples use the default C# version for each target. [Microsoft’s C# language versioning guide](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning).
+Run these deterministic exercises with SDK 10.0.401, targeting net10.0 with C# 14 and runtime 10.0.12. Their output describes the model and its input values.
 
 ## Chapter 2. Build Experiments That Survive Repetition
 
 `FieldParsingBenchmarks` compares substring and span parsing of the same fixed-width field. It checks correctness in setup and reports time and managed allocation per batch. The package version is pinned to the prerelease used by the [.NET team’s .NET 11 performance article](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/).
 
 ```sh
-dotnet run --project src/recipes/Chapter02/FieldParsingBenchmarks -c Release -- --filter "*" --job short
+dotnet run --project src/recipes/Chapter02/FieldParsingBenchmarks -c Release -- --filter "*" --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 200
 ```
 
-Remove `--job short` for the default benchmark job. Keep the report and log under `BenchmarkDotNet.Artifacts` with the results.
+Keep the report and log under `BenchmarkDotNet.Artifacts` with the results.
 
 `StartupProbe` measures five fresh processes up to a readiness marker, then measures a loop in the warmed parent process. The operating-system caches are left as they are.
 
@@ -43,7 +43,7 @@ dotnet build src/recipes/Chapter02/StartupProbe -c Release
 dotnet run --project src/recipes/Chapter02/StartupProbe -c Release --no-build
 ```
 
-Both projects default to `net10.0`. For the .NET 11 checks, retarget copies to `net11.0` and select the .NET 11 SDK on your command path. Compare runs with the same workload and record the effective runtime reported by each executable.
+Both projects target net10.0. The book used SDK 10.0.401, C# 14 and runtime 10.0.12 for substring versus span and for the startup probe.
 
 ## Chapter 3. Follow C# From Source to Machine Code
 
@@ -68,7 +68,7 @@ dotnet run --project $project -c Release --no-build -- loop > fullopts.log
 Remove-Item Env:DOTNET_JitDisasm, Env:DOTNET_TieredCompilation
 ```
 
-The projects target `net10.0` by default. To build with .NET 11 and its default C# 15 language version, use the .NET 11 SDK and retarget copies to `net11.0`. The example checks the result independently of code generation. Tier and profile labels can vary with the runtime and the platform.
+Both projects target net11.0. Use SDK 11.0.100, C# 15 and runtime 11.0.0 to reproduce the diagnostic. Compare the default tiered, tiering-disabled, and ReadyToRun settings on this target.
 
 ## Chapter 4. Revisit the Cost of Abstraction
 
@@ -81,7 +81,7 @@ dotnet run --project $project -c Release -- --filter "*" `
 dotnet run --project $project -c Release -- --inspect
 ```
 
-The project defaults to `net10.0`. To repeat the .NET 11 lane, retarget a copy to `net11.0` and select the .NET 11 SDK. Keep the job settings and the original CSV and HTML reports when comparing runs.
+Run the timed methods on net10.0 with SDK 10.0.401, C# 14 and runtime 10.0.12. Keep the job settings and the original CSV and HTML reports.
 
 To reproduce the separate heap investigation, run `dotnet run --project $project -c Release -- --retain-boxes` and leave the sample waiting. Install Microsoft’s `dotnet-dump` and use the process ID printed by the sample. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -125,7 +125,7 @@ In a second terminal, run `dotnet-dump collect -p <PID> --type Heap -o <file>` w
 
 `DeploymentWorker` deserializes and totals a small source-generated JSON batch. `DeploymentBenchmarks` starts the actual published executables, checks their results, rotates the run order and exports per-launch observations to CSV.
 
-On Windows x64, run the following from the repository root. Native AOT requires the supported Visual Studio C++ workload and Windows SDK. Select the SDK and installed runtime for the target framework. The projects default to `net10.0`. To repeat the .NET 11 measurements, retarget copies to `net11.0`. [Microsoft’s Native AOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
+On Windows x64, run the following from the repository root. Native AOT requires the supported Visual Studio C++ workload and Windows SDK. Use SDK 11.0.100 with the net11.0 projects and runtime 11.0.0 for all four deployment modes. [Microsoft’s Native AOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
 
 ```powershell
 $worker = 'src/recipes/Chapter06/DeploymentWorker'
@@ -145,7 +145,7 @@ For a separate managed heap capture, start the `scd` or `r2r` worker executable 
 
 ## Chapter 7. Explain Where Memory Goes
 
-`PinningBenchmarks` compares an ordinary allocation pinned during a synchronous native call with a directly pinned allocation. Both cases allocate, copy, and compare the same number of bytes. The native comparator is Windows x64 Universal CRT `memcmp`, so run the worker on Windows x64. The projects default to `net10.0`. Use the .NET 11 SDK and retarget copies to `net11.0` for the second lane.
+`PinningBenchmarks` compares an ordinary allocation pinned during a synchronous native call with a directly pinned allocation. Both cases allocate, copy, and compare the same number of bytes. The native comparator is Windows x64 Universal CRT `memcmp`, so run the worker on Windows x64. Use SDK 11.0.100 and runtime 11.0.0 for both pinning strategies.
 
 ```powershell
 $sample = 'src/recipes/Chapter07/PinningBenchmarks'
@@ -158,7 +158,7 @@ For the separate collection trace, install Microsoft `dotnet-trace`. Build the s
 
 ```powershell
 dotnet build $sample -c Release
-$worker = "$sample/bin/Release/net10.0/PinningBenchmarks.dll"
+$worker = "$sample/bin/Release/net11.0/PinningBenchmarks.dll"
 $capture = Join-Path $env:TEMP 'chapter07-pinning.nettrace'
 dotnet-trace collect --output $capture --show-child-io `
   --providers 'Microsoft-Windows-DotNETRuntime:0x3:5,Chapter07-Pinning:0xFFFFFFFFFFFFFFFF:4' `
@@ -170,14 +170,14 @@ For a separate managed heap capture, run `dotnet run --project $sample -c Releas
 
 ## Chapter 8. Diagnose GC and Memory Pressure
 
-`MemoryPressureLab` runs an allocation burst against a fixed-size ring and compares the cost of stores to an older reference array with the time of a separate collection. Both projects default to `net10.0`. For the .NET 11 comparison, use the matching SDK and retarget copies to `net11.0`.
+`MemoryPressureLab` runs an allocation burst against a fixed-size ring and compares the cost of stores to an older reference array with the time of a separate collection. Both projects target net11.0. Use SDK 11.0.100 and runtime 11.0.0 across heap budgets, source ages, and pooling strategies.
 
 Run the following in a dedicated PowerShell terminal. Start a fresh sample process for each limit. The capped workload can report a partial result with an allocation failure by design. The limit applies to the managed GC heap rather than the process working set. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit)
 
 ```powershell
 $lab = 'src/recipes/Chapter08/MemoryPressureLab'
 dotnet build $lab -c Release
-$app = "$lab/bin/Release/net10.0/MemoryPressureLab.dll"
+$app = "$lab/bin/Release/net11.0/MemoryPressureLab.dll"
 Remove-Item Env:DOTNET_GCHeapHardLimit -ErrorAction SilentlyContinue
 dotnet $app --ceiling
 try {
@@ -215,7 +215,7 @@ To inspect retained arrays, run `dotnet run --project $bench -c Release -- --hol
 
 ## Chapter 9. Choose Data Structures by Access Pattern
 
-`CollectionBenchmarks` compares pre-sized and growing dictionaries with a frozen dictionary built from the same input. The lookup job measures warmed, single-threaded string probes. The verification mode checks each expected hit and value through string and span lookups and verifies duplicate and empty input behavior. The project targets `net10.0`. To repeat the .NET 11 run, retarget a copy to `net11.0` and use the matching SDK.
+`CollectionBenchmarks` compares pre-sized and growing dictionaries with a frozen dictionary built from the same input. The lookup job measures warmed, single-threaded string probes. The verification mode checks each expected hit and value through string and span lookups and verifies duplicate and empty input behavior. Use SDK 11.0.100 and runtime 11.0.0 for all collection cases.
 
 ```powershell
 $bench = 'src/recipes/Chapter09/CollectionBenchmarks'
@@ -237,7 +237,7 @@ Use the `retained` field's value as the snapshot address. To inspect storage, ru
 
 ## Chapter 10. Understand the Cost of a LINQ Query
 
-`LinqBenchmarks` compares membership on a list and a projected array, two ways to materialize the same ordered projection, and sequential LINQ versus four-way PLINQ for two amounts of work per item. The verification mode also checks deferred replay, ordered PLINQ results, and cancellation. The project targets `net10.0`. To repeat the .NET 11 run, retarget a copy to `net11.0` and use the matching SDK.
+`LinqBenchmarks` compares membership on a list and a projected array, two ways to materialize the same ordered projection, and sequential LINQ versus four-way PLINQ for two amounts of work per item. The verification mode also checks deferred replay, ordered PLINQ results, and cancellation. Use SDK 11.0.100 and runtime 11.0.0 for all membership, materialization and scoring cases.
 
 ```powershell
 $bench = 'src/recipes/Chapter10/LinqBenchmarks'
@@ -260,7 +260,7 @@ Use the reported method table and the value of the `retained` field. In the defe
 
 ## Chapter 11. Account for CPU and Memory Limits
 
-`CpuMemoryBenchmarks` compares scans of equivalent array-of-structs and struct-of-arrays layouts. It also checks the same unsigned checksum with scalar, portable vector, and hardware-dispatched paths. The verification mode checks all record fields and exercises short inputs, tails, and offset spans. The project targets `net10.0`. Retarget a copy to `net11.0` with the matching SDK for the second runtime.
+`CpuMemoryBenchmarks` compares scans of equivalent array-of-structs and struct-of-arrays layouts. It also checks the same unsigned checksum with scalar, portable vector, and hardware-dispatched paths. The verification mode checks all record fields and exercises short inputs, tails, and offset spans. Use SDK 11.0.100 and runtime 11.0.0 for both layout and checksum benchmarks.
 
 ```powershell
 $bench = 'src/recipes/Chapter11/CpuMemoryBenchmarks'
@@ -287,11 +287,11 @@ On Windows, `wpr -pmcsources` lists possible profiling sources on the host. An a
 
 ## Chapter 12. Quantify Async Costs and ThreadPool Behavior
 
-The three projects compile the same examples for .NET 10, .NET 11 with default application lowering, and .NET 11 with application Runtime Async enabled. Runtime Async is an opt-in preview. Use the matching SDK and run each project independently. The verifier checks immediate completion, suspension, cancellation and the original exception for both `Task<int>` and `ValueTask<int>`. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
+Use SDK 11.0.100 and runtime 11.0.0 to compare default application lowering with the Runtime Async opt-in. Both timed projects compile the same source. The verifier checks immediate completion, suspension, cancellation and the original exception for both Task and ValueTask. The net10.0 project remains available for compatibility checks. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
 
 ```powershell
 $chapter = 'src/recipes/Chapter12'
-$project = "$chapter/AsyncBenchmarks.Net11" # Or AsyncBenchmarks or RuntimeAsyncBenchmarks
+$project = "$chapter/AsyncBenchmarks.Net11" # Or RuntimeAsyncBenchmarks
 dotnet run --project $project -c Release -- --verify
 dotnet run --project $project -c Release -- --inspect
 dotnet run --project $project -c Release -- --filter "*" `
@@ -321,7 +321,7 @@ dotnet $worker --read-trace $trace
 
 ## Chapter 13. Make CPU Parallelism Pay for Itself
 
-`ParallelBenchmarks` compares a sequential checksum with bounded parallel reductions using 64-, 1,024-, and 8,192-item ranges. Both the evenly distributed and front-loaded workloads use the same checksum in all their variants. A second benchmark compares packed and spaced counters written by the same four dedicated workers. The verifier checks range coverage, cancellation, exceptions, and each worker’s final counter value. The project targets `net10.0`. Retarget a copy to `net11.0` and use the matching SDK for the second runtime.
+`ParallelBenchmarks` compares a sequential checksum with bounded parallel reductions using 64-, 1,024-, and 8,192-item ranges. Both the evenly distributed and front-loaded workloads use the same checksum in all their variants. A second benchmark compares packed and spaced counters written by the same four dedicated workers. The verifier checks range coverage, cancellation, exceptions, and each worker’s final counter value. Use SDK 11.0.100 and runtime 11.0.0 for all partition and counter cases.
 
 ```powershell
 $bench = 'src/recipes/Chapter13/ParallelBenchmarks'
@@ -342,7 +342,7 @@ gcroot -nostacks SLOTS_ARRAY_ADDRESS
 
 ## Chapter 14. Coordinate Concurrency Under Load
 
-`ConcurrencyBenchmarks` compares matching reservation operations protected by Monitor and `System.Threading.Lock`. The queue benchmark delivers the same 16,384 values in FIFO order using an unbounded channel or a bounded channel in Wait mode. The verifier exercises immediate rejection, all three drop modes, cancellation, and faulted completion. The project defaults to `net10.0`. Retarget a copy to `net11.0` with the matching SDK for the second runtime.
+`ConcurrencyBenchmarks` compares matching reservation operations protected by Monitor and `System.Threading.Lock`. The queue benchmark delivers the same 16,384 values in FIFO order using an unbounded channel or a bounded channel in Wait mode. The verifier exercises immediate rejection, all three drop modes, cancellation, and faulted completion. Use SDK 11.0.100 and runtime 11.0.0 for all reservation and queue cases.
 
 ```powershell
 $bench = 'src/recipes/Chapter14/ConcurrencyBenchmarks'
