@@ -339,3 +339,18 @@ dumpobj RETAINED_ADDRESS
 dumpobj SLOTS_ARRAY_ADDRESS
 gcroot -nostacks SLOTS_ARRAY_ADDRESS
 ```
+
+## Chapter 14. Coordinate Concurrency Under Load
+
+`ConcurrencyBenchmarks` compares matching reservation operations protected by Monitor and `System.Threading.Lock`. The queue benchmark delivers the same 16,384 values in FIFO order using an unbounded channel or a bounded channel in Wait mode. The verifier exercises immediate rejection, all three drop modes, cancellation, and faulted completion. The project defaults to `net10.0`. Retarget a copy to `net11.0` with the matching SDK for the second runtime.
+
+```powershell
+$bench = 'src/recipes/Chapter14/ConcurrencyBenchmarks'
+dotnet run --project $bench -c Release -- --verify
+dotnet run --project $bench -c Release -- --filter "*" `
+  --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
+```
+
+In the separate retention example, start the sample with `--hold bounded` and then with `--hold unbounded`. Use each printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Give the captures different filenames, then press Enter in each sample to verify the queued sequence drains. The bounded case deliberately has one waiting writer in addition to the items in its buffer. [Microsoft’s channels guide](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+In the analyzer, use `dumpheap -stat -type Chapter14Message` and select the exact message type’s method table. With `dumpheap -short -mt METHOD_TABLE`, find an object address. Use `dumpobj OBJECT_ADDRESS` to inspect its sequence and `gcroot -nostacks OBJECT_ADDRESS` for the root path. To confirm the owner, use `name2ee ConcurrencyBenchmarks.dll ChannelProbe` followed by `dumpclass METHOD_TABLE`.

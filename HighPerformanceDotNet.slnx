@@ -49,4 +49,7 @@
   <Folder Name="/src/recipes/Chapter13/">
     <Project Path="src/recipes/Chapter13/ParallelBenchmarks/ParallelBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter14/">
+    <Project Path="src/recipes/Chapter14/ConcurrencyBenchmarks/ConcurrencyBenchmarks.csproj" />
+  </Folder>
 </Solution>

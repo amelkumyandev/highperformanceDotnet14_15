@@ -1,0 +1,25 @@
+using BenchmarkDotNet.Running;
+
+switch (args)
+{
+    case ["--verify"]:
+        foreach (int workers in new[] { 1, 4 })
+            new ReservationBenchmarks { Workers = workers }.SetUp();
+
+        await ChannelWork.VerifyPolicies();
+        foreach (int capacity in new[] { 32, 1024 })
+            await ChannelWork.VerifyLossless(ChannelWork.Bounded<int>(capacity));
+        await ChannelWork.VerifyLossless(ChannelWork.Unbounded<int>());
+
+        Console.WriteLine("Reservations, FIFO delivery, wait, rejection, all drop policies, cancellation and faulted completion verified.");
+        return 0;
+    case ["--hold", "bounded"]:
+        ChannelProbe.Hold(bounded: true);
+        return 0;
+    case ["--hold", "unbounded"]:
+        ChannelProbe.Hold(bounded: false);
+        return 0;
+    default:
+        BenchmarkSwitcher.FromAssembly(typeof(ReservationBenchmarks).Assembly).Run(args);
+        return 0;
+}
