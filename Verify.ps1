@@ -211,6 +211,7 @@ try {
         'Start and seed the dedicated SQL Server LocalDB instance using the Chapter 18 setup.'
     }
     Invoke-Recipe '18-localdb' 18 DataAccessBenchmarks @('--verify') 'COMMIT-CHECK' $dbSkip
+    Invoke-Recipe '18-comparison' 18 DataAccessComparison @('--verify') 'WRITE EF Core committed-rows=128 rolled-back-rows=0' $dbSkip
     Invoke-Recipe '19-http' 19 BoundaryBenchmarks @('--verify-http')
     $brokerSkip = if (!(Has-FixtureBroker)) { 'Start the Chapter 19 RabbitMQ fixture on 127.0.0.1:5679.' }
     Invoke-Recipe '19-rabbitmq' 19 BoundaryBenchmarks @('--verify-broker') '' $brokerSkip

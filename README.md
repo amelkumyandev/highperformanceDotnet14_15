@@ -450,6 +450,8 @@ For the heap experiment, run `--hold 8` and `--hold 2` separately. In a second t
 
 ## Chapter 18. Measure Data Access Where It Executes
 
+The [EF Core, Dapper, and ADO.NET comparison](src/recipes/Chapter18/DataAccessComparison/README.md) includes the fixture check and four .NET 11 benchmark suites for a single lookup, grouped reads, buffered and streamed reads, and transactional inserts.
+
 Use Windows x64 with SQL Server 2025 Express LocalDB, `SqlLocalDB`, `sqlcmd`, SDK 11.0.100, and runtime 11.0.0. Run from the root of a checkout whose full path contains no commas. The project pins EF Core SQL Server 11.0.0 and Microsoft.Data.SqlClient 7.1.1. Its private LocalDB instance and database are both named `HPNetChapter18`. Create the instance once for the fixture. The setup script creates and seeds only the chapter database. [Microsoft’s LocalDB guide](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb?view=sql-server-ver17)
 
 ```powershell
