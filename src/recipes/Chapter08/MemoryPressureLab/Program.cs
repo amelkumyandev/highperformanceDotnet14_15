@@ -35,6 +35,9 @@ internal static class Ceiling
 
     public static void Run()
     {
+        var settings = GC.GetConfigurationVariables();
+        Console.WriteLine($"Effective GC settings: cap={settings["GCHeapHardLimit"]}; " +
+            $"server={settings["ServerGC"]}; concurrent={settings["ConcurrentGC"]}");
         var live = new byte[96][];
         var countsBefore = CollectionCounts();
         using Process process = Process.GetCurrentProcess();

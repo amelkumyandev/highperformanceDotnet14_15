@@ -34,19 +34,27 @@ Run these deterministic exercises with SDK 11.0.100, targeting net11.0 with C# 1
 
 ## Chapter 2. Build Experiments That Survive Repetition
 
-`FieldParsingBenchmarks` compares substring and span parsing of the same fixed-width field. It checks correctness in setup and reports time and managed allocation per batch. The package version is pinned to the prerelease used by the [.NET team’s .NET 11 performance article](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/).
+`FieldParsingBenchmarks` compares substring and span parsing of the same fixed-width field. Setup checks each parsed ID against the generated value and verifies the total and edge cases. The package version is pinned to the prerelease used by the [.NET team’s .NET 11 performance article](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/).
 
 ```sh
+dotnet run --project src/recipes/Chapter02/FieldParsingBenchmarks -c Release -- --verify
 dotnet run --project src/recipes/Chapter02/FieldParsingBenchmarks -c Release -- --filter "*" --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 200
 ```
 
 Keep the report and log under `BenchmarkDotNet.Artifacts` with the results.
 
-`StartupProbe` measures five fresh processes up to a readiness marker, then measures a loop in the warmed parent process. The operating-system caches are left as they are.
+Each `StartupProbe` parent measures five fresh children up to a readiness marker, then measures one warm batch. Save five parent logs to reproduce the chapter’s 25 readiness samples and five warm batches. Each log includes its parent PID. The operating-system caches are left in place. [Microsoft’s Stopwatch frequency reference](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.stopwatch.frequency?view=net-11.0)
 
-```sh
+```powershell
 dotnet build src/recipes/Chapter02/StartupProbe -c Release
-dotnet run --project src/recipes/Chapter02/StartupProbe -c Release --no-build
+$probe = 'src/recipes/Chapter02/StartupProbe/bin/Release/net11.0/StartupProbe.dll'
+$runs = Join-Path $env:TEMP ('startup-' + (New-Guid).ToString('N'))
+New-Item -ItemType Directory -Path $runs | Out-Null
+foreach ($group in 1..5) {
+  dotnet exec --fx-version 11.0.0 $probe |
+    Tee-Object -FilePath "$runs/parent-$group.txt"
+  if ($LASTEXITCODE -ne 0) { throw "Startup group $group failed." }
+}
 ```
 
 Both projects target net11.0. The book used SDK 11.0.100, C# 15 and runtime 11.0.0 for substring versus span and for the startup probe.
@@ -57,7 +65,10 @@ Both projects target net11.0. The book used SDK 11.0.100, C# 15 and runtime 11.0
 
 ```sh
 dotnet run --project src/recipes/Chapter03/IlAndMetadata -c Release
+dotnet run --project src/recipes/Chapter03/IlAndMetadata -c Release -- --verify-unload
 ```
+
+The unload probe loads the sample into a collectible context, requests unloading, and uses a weak reference to check that the context became unreachable after collection. [Microsoft’s assembly unloadability guide](https://learn.microsoft.com/en-us/dotnet/standard/assembly/unloadability)
 
 `TieringAudit` checks the sum of a deterministic batch of payload sizes. `loop` makes one long call so you can look for on-stack replacement. `calls` makes repeated short calls so you can compare the code versions produced during that process lifetime.
 
@@ -172,23 +183,14 @@ For a separate managed heap capture, run `dotnet run --project $sample -c Releas
 
 `MemoryPressureLab` runs an allocation burst against a fixed-size ring and compares the cost of stores to an older reference array with the time of a separate collection. Both projects target net11.0. Use SDK 11.0.100 and runtime 11.0.0 across heap budgets, source ages, and pooling strategies.
 
-Run the following in a dedicated PowerShell terminal. Start a fresh sample process for each limit. The capped workload can report a partial result with an allocation failure by design. The limit applies to the managed GC heap rather than the process working set. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit)
+Run the following in PowerShell 7. The driver starts a fresh sample process per limit, clears inherited GC overrides and checks the effective cap and GC flavor. The 24 MiB case reports elapsed time to allocation failure when it cannot finish. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit)
 
 ```powershell
 $lab = 'src/recipes/Chapter08/MemoryPressureLab'
 dotnet build $lab -c Release
 $app = "$lab/bin/Release/net11.0/MemoryPressureLab.dll"
-Remove-Item Env:DOTNET_GCHeapHardLimit -ErrorAction SilentlyContinue
-dotnet $app --ceiling
-try {
-    $env:DOTNET_GCHeapHardLimit = '0x4000000'
-    dotnet $app --ceiling
-    $env:DOTNET_GCHeapHardLimit = '0x1800000'
-    dotnet $app --ceiling
-}
-finally {
-    Remove-Item Env:DOTNET_GCHeapHardLimit -ErrorAction SilentlyContinue
-}
+$runs = Join-Path $env:TEMP ('gc-ceilings-' + (New-Guid).ToString('N'))
+& "$lab/Compare-Ceilings.ps1" -Dll $app -Output $runs
 dotnet $app --stores old
 dotnet $app --stores young
 ```
@@ -404,7 +406,7 @@ dotnet run --project $project -c Release --no-build -- --filter "*ConnectionBenc
   --launchCount 3 --warmupCount 4 --iterationCount 10 --invocationCount 64 --unrollFactor 1
 ```
 
-The JSON cases consume the same newline-delimited UTF-8 records through a real pipe. The HTTP cases make sequential HTTP/1.1 requests to an in-process Kestrel server on IPv4 loopback. The verifier checks the server's connection IDs and response bytes. The compression cases encode two deterministic 65,536-byte payloads with Gzip, Brotli, and Zstandard. The verifier round-trips every output and reports its encoded length. [Microsoft’s pipelines guide](https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines) [Microsoft’s HttpClient guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) [Microsoft’s .NET 11 library notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries)
+The JSON verifier compares each decoded ID and value in order. A separate finite pipe verifies that a flush waits at the pause threshold and resumes after the reader consumes a full record. The HTTP cases make sequential HTTP/1.1 requests to an in-process Kestrel server on IPv4 loopback and verify connection IDs and response bytes. The compression cases encode two 65,536-byte payloads with Gzip, Brotli, and Zstandard. The verifier decodes every output outside timing. [Microsoft’s pipelines guide](https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines) [Microsoft’s HttpClient guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines) [Microsoft’s .NET 11 library notes](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries)
 
 For the heap experiment, run `--hold borrow` and `--hold flatten` in separate processes. Collect the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` while each worker waits. Press Enter afterward to release the pipe. Use `name2ee IoBenchmarks.dll PipelineProbe` and `dumpclass METHOD_TABLE` to locate the static holder, then `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS` for the holder and each non-null byte array. Keep the captured dump files local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -422,7 +424,7 @@ dotnet run --project $project -c Release --no-build -- --filter "*ProtocolBenchm
   --launchCount 3 --warmupCount 4 --iterationCount 12 --invocationCount 128 --unrollFactor 1
 ```
 
-The burst cases make eight concurrent HTTP/1.1 requests with an equal response body in both cases. The retained-buffer count changes from eight to two. A barrier keeps all eight buffers in use before any response is sent. Run `--recovery 8` and `--recovery 2` in separate processes to capture the warm burst samples and pool counters before, after, and one second after the batch sequence.
+The burst cases make eight concurrent HTTP/1.1 requests with an equal response body in both cases. A barrier keeps all eight buffers in use before any response is sent. The verifier interrupts an active request, retires the failed host, and verifies a fresh host. Run `--recovery 8` and `--recovery 2` in separate processes to capture the warm burst samples and pool counters before, after, and one second after the batch sequence.
 
 For the heap experiment, run `--hold 8` and `--hold 2` separately. In a second terminal use the printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`. Press Enter in each worker after collection. In SOS, `name2ee RequestBenchmarks.dll BurstProbe` and `dumpclass METHOD_TABLE` locate the pool. Use `dumpobj POOL_ADDRESS`, `dumparray SLOTS_ADDRESS`, and `dumpobj BUFFER_ADDRESS` to verify the pool's arrays. Trace a buffer through the owner with `gcroot -nostacks BUFFER_ADDRESS`. [Microsoft’s Kestrel HTTP/3 guide](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/http3?view=aspnetcore-11.0) [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -463,7 +465,7 @@ docker run -d --name hpnet-chapter19-live --cpus 2 --memory 512m --user '999:999
 docker exec hpnet-chapter19-live rabbitmq-diagnostics -q ping
 ```
 
-Once the broker reports a successful ping, build and run the verifier. The cache verifier waits for real expiration and counts origin requests. The retry verifier checks actual HTTP status, bytes and attempts. The broker verifier drains a queue with each credit and acknowledgment policy and checks a real redelivery. In the cache and broker suites, setup prepares a single expiry wave or stages publisher-confirmed messages before each timed iteration.
+Once the broker reports a successful ping, build and run the verifier. The cache verifier waits for real expiration and counts origin requests. The retry verifier checks HTTP status, bytes and attempts, including a 504 after the gateway deadline, caller cancellation, and a dependency 400 returned without retry. The single-owner workload keeps the existing five-second deadline and allows retries only at the gateway. The broker verifier drains a queue with each credit and acknowledgment policy and checks a real redelivery. [Microsoft’s retry pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry)
 
 ```powershell
 $project = 'src/recipes/Chapter19/BoundaryBenchmarks'

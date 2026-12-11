@@ -35,7 +35,8 @@ internal static class Ndjson
     }
 
     internal static async ValueTask<RecordSummary> ReadAsync(
-        PipeReader reader, bool flatten, CancellationToken cancellationToken = default)
+        PipeReader reader, bool flatten, CancellationToken cancellationToken = default,
+        Action<int, int>? verifyFields = null)
     {
         int count = 0;
         long checksum = 0;
@@ -51,7 +52,7 @@ internal static class Ndjson
                     if (result.IsCanceled)
                         throw new OperationCanceledException(cancellationToken);
                     long bytes = ParseAvailable(ReadView(buffer, flatten), result.IsCompleted,
-                        ref count, ref checksum);
+                        ref count, ref checksum, verifyFields);
                     consumed = buffer.GetPosition(bytes);
                 }
                 finally
@@ -72,7 +73,7 @@ internal static class Ndjson
         flatten && !buffer.IsSingleSegment ? new(buffer.ToArray()) : buffer;
 
     private static long ParseAvailable(ReadOnlySequence<byte> view, bool completed,
-        ref int count, ref long checksum)
+        ref int count, ref long checksum, Action<int, int>? verifyFields)
     {
         var input = new SequenceReader<byte>(view);
         while (input.TryReadTo(out ReadOnlySequence<byte> line, (byte)'\n'))
@@ -82,7 +83,9 @@ internal static class Ndjson
             var json = line.IsSingleSegment
                 ? new Utf8JsonReader(line.FirstSpan)
                 : new Utf8JsonReader(line);
-            checksum += ParseRecord(ref json);
+            var (id, value) = ParseRecord(ref json);
+            verifyFields?.Invoke(id, value);
+            checksum += RowChecksum(id, value);
             count++;
         }
         if (input.Remaining > MaxRecordBytes || (completed && input.Remaining != 0))
@@ -90,7 +93,7 @@ internal static class Ndjson
         return input.Consumed;
     }
 
-    private static long ParseRecord(ref Utf8JsonReader json)
+    private static (int Id, int Value) ParseRecord(ref Utf8JsonReader json)
     {
         if (!json.Read() || json.TokenType != JsonTokenType.StartObject)
             throw new JsonException("Each line must be a JSON object.");
@@ -115,6 +118,6 @@ internal static class Ndjson
         if (json.TokenType != JsonTokenType.EndObject || json.Read() ||
             id is null || value is null)
             throw new JsonException("Expected one object containing id and value.");
-        return RowChecksum(id.Value, value.Value);
+        return (id.Value, value.Value);
     }
 }

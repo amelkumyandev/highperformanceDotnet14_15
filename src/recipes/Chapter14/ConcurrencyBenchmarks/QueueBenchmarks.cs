@@ -114,6 +114,44 @@ internal static class ChannelWork
         }
     }
 
+    internal static async Task VerifyReaderFault()
+    {
+        var queue = Bounded<int>(1);
+        await queue.Writer.WriteAsync(0);
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var expected = new InvalidOperationException("Fixture reader failure");
+        Task writer = ProduceAsync();
+        if (writer.IsCompleted)
+            throw new InvalidOperationException("Expected the producer to wait on the full queue.");
+        Task reader = ReadAsync();
+        try
+        {
+            await Task.WhenAll(writer, reader);
+            throw new InvalidOperationException("Expected reader failure.");
+        }
+        catch (InvalidOperationException error) when (ReferenceEquals(error, expected) && writer.IsCanceled)
+        {
+            Console.WriteLine("Reader fault canceled the blocked producer and both tasks finished.");
+        }
+
+        async Task ProduceAsync()
+        {
+            try { await queue.Writer.WriteAsync(1, stop.Token); }
+            finally { queue.Writer.TryComplete(); }
+        }
+
+        async Task ReadAsync()
+        {
+            try
+            {
+                if (!await queue.Reader.WaitToReadAsync(stop.Token))
+                    throw new InvalidOperationException("Expected the accepted item.");
+                throw expected;
+            }
+            finally { await stop.CancelAsync(); }
+        }
+    }
+
     private static void VerifyDrop(BoundedChannelFullMode full, int expectedDrop, int[] remaining)
     {
         var dropped = new List<int>();

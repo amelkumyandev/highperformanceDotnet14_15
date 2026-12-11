@@ -13,6 +13,7 @@ if (args is ["--child"])
 }
 
 Console.WriteLine(System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription);
+Console.WriteLine($"Parent PID: {Environment.ProcessId}");
 for (int launch = 1; launch <= launchCount; launch++)
 {
     TimeSpan readiness = await MeasureReadinessAsync();

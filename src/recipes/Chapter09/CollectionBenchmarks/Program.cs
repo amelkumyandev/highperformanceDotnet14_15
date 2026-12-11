@@ -24,6 +24,9 @@ switch (args)
                     throw new InvalidOperationException("The grown dictionary did not match.");
 
                 Console.WriteLine($"Keys {count}; intended hits {hitPercent}%; probes {probes.Length}; checksum {checksum}.");
+                int hits = probes.Count(probe => probe.Hit);
+                int distinct = probes.Select(probe => probe.Key).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+                Console.WriteLine($"Distribution: {hits} hits, {probes.Length - hits} misses, {distinct} distinct keys; {frozen.GetType().Name}.");
             }
         }
 

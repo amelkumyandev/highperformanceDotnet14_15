@@ -38,32 +38,29 @@ internal sealed class BurstHost(int budget) : IAsyncDisposable
         };
     }
 
-    internal async Task<int> RunBatchAsync(bool verify = false)
+    internal async Task<int> RunBatchAsync(bool verify = false,
+        CancellationToken cancellationToken = default, Action? firstArrival = null)
     {
-        var burst = new Burst();
+        var burst = new Burst(firstArrival);
         if (Interlocked.CompareExchange(ref active, burst, null) is not null)
-            throw new InvalidOperationException("Run one complete burst at a time.");
-        try
-        {
-            var requests = new Task<byte[]>[Requests];
-            for (int i = 0; i < requests.Length; i++)
-                requests[i] = client!.GetByteArrayAsync("/payload");
-            byte[][] bodies = await Task.WhenAll(requests);
-            await burst.Returned.Task.WaitAsync(TimeSpan.FromSeconds(15));
+            throw new InvalidOperationException("A burst is active or this host must be replaced after failure.");
 
-            int bytes = 0;
-            foreach (byte[] body in bodies)
-            {
-                if (body.Length != PayloadBytes || (verify && !body.AsSpan().SequenceEqual(Payload)))
-                    throw new InvalidOperationException("The observed response differs from the fixture.");
-                bytes += body.Length;
-            }
-            return bytes;
-        }
-        finally
+        var requests = new Task<byte[]>[Requests];
+        for (int i = 0; i < requests.Length; i++)
+            requests[i] = client!.GetByteArrayAsync("/payload", cancellationToken);
+        byte[][] bodies = await Task.WhenAll(requests);
+        await burst.Returned.Task.WaitAsync(TimeSpan.FromSeconds(15), cancellationToken);
+
+        int bytes = 0;
+        foreach (byte[] body in bodies)
         {
-            Volatile.Write(ref active, null);
+            if (body.Length != PayloadBytes || (verify && !body.AsSpan().SequenceEqual(Payload)))
+                throw new InvalidOperationException("The observed response differs from the fixture.");
+            bytes += body.Length;
         }
+        // Only a verified drain permits reuse. A faulted host is disposed by its owner.
+        Volatile.Write(ref active, null);
+        return bytes;
     }
 
     private async Task WritePayloadAsync(HttpContext context)
@@ -100,7 +97,7 @@ internal sealed class BurstHost(int budget) : IAsyncDisposable
         return payload;
     }
 
-    private sealed class Burst
+    private sealed class Burst(Action? firstArrival)
     {
         private readonly TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private int arrivals;
@@ -109,7 +106,10 @@ internal sealed class BurstHost(int budget) : IAsyncDisposable
 
         internal Task ArriveAsync(CancellationToken cancellationToken)
         {
-            if (Interlocked.Increment(ref arrivals) == Requests)
+            int ordinal = Interlocked.Increment(ref arrivals);
+            if (ordinal == 1)
+                firstArrival?.Invoke();
+            if (ordinal == Requests)
                 ready.SetResult();
             return ready.Task.WaitAsync(cancellationToken);
         }

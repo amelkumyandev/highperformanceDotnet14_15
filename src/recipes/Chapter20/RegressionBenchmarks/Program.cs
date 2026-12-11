@@ -20,9 +20,9 @@ if (args is ["--exercise", "rebuild" or "reuse", "spans" or "plain"])
     return;
 }
 
-if (args is ["--read-trace", var path])
+if (args is ["--read-trace" or "--verify-trace", var path])
 {
-    TraceReader.Read(path);
+    TraceReader.Read(path, verifyChains: args[0] == "--verify-trace");
     return;
 }
 

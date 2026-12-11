@@ -1,6 +1,22 @@
 using System.Buffers.Binary;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
+using System.Runtime.CompilerServices;
+using System.Runtime.Loader;
+
+if (args is ["--verify-unload"])
+{
+    WeakReference reference = RequestUnload();
+    for (int attempt = 0; reference.IsAlive && attempt < 10; attempt++)
+    {
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+    }
+    if (reference.IsAlive)
+        throw new InvalidOperationException("The collectible context still has a root.");
+    Console.WriteLine($"Collectible context unloaded on {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}.");
+    return;
+}
 
 if (ArrayAccess.ReadAt(new[] { 12, 34 }, 1) != 34 ||
     ArrayAccess.ReadAt(new[] { "pending", "ready" }, 1) != "ready")
@@ -45,6 +61,18 @@ for (int offset = 0; offset < il.Length;)
 
         return $"ldelem !!{operand.GenericParameterPosition} (0x{token:X8}, {kind}, {operand.Name})";
     }
+}
+
+[MethodImpl(MethodImplOptions.NoInlining)]
+static WeakReference RequestUnload()
+{
+    var context = new AssemblyLoadContext("Chapter03", isCollectible: true);
+    var assembly = context.LoadFromAssemblyPath(typeof(ArrayAccess).Assembly.Location);
+    if (AssemblyLoadContext.GetLoadContext(assembly) != context)
+        throw new InvalidOperationException("The assembly was not loaded into the collectible context.");
+    var reference = new WeakReference(context, trackResurrection: true);
+    context.Unload();
+    return reference;
 }
 
 internal static class ArrayAccess

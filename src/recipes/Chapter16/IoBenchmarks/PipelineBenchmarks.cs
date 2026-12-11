@@ -24,12 +24,12 @@ public class PipelineBenchmarks
     [Benchmark]
     public ValueTask<RecordSummary> BorrowSegments() => RunAsync(flatten: false);
 
-    private async ValueTask<RecordSummary> RunAsync(bool flatten)
+    private async ValueTask<RecordSummary> RunAsync(bool flatten, Action<int, int>? verifyFields = null)
     {
         Pipe pipe = CreatePipe(ChunkBytes);
         StagePayload(pipe.Writer, payload, ChunkBytes);
         pipe.Writer.Complete();
-        return await Ndjson.ReadAsync(pipe.Reader, flatten);
+        return await Ndjson.ReadAsync(pipe.Reader, flatten, verifyFields: verifyFields);
     }
 
     internal static Pipe CreatePipe(int chunkBytes) =>
@@ -53,6 +53,18 @@ public class PipelineBenchmarks
         {
             var group = new PipelineBenchmarks { ChunkBytes = chunkBytes };
             await group.SetUpAsync();
+            foreach (bool flatten in new[] { false, true })
+            {
+                int index = 0;
+                Ndjson.Check(await group.RunAsync(flatten, (id, value) =>
+                {
+                    if (id != index || value != index * 17 % 997)
+                        throw new InvalidOperationException($"Decoded fields differ at record {index}.");
+                    index++;
+                }));
+                if (index != Ndjson.Records)
+                    throw new InvalidOperationException("The ordered record check was incomplete.");
+            }
             Pipe pipe = CreatePipe(chunkBytes);
             StagePayload(pipe.Writer, group.payload, chunkBytes);
             pipe.Writer.Complete();
@@ -68,6 +80,7 @@ public class PipelineBenchmarks
         foreach (bool flatten in new[] { false, true })
         {
             await VerifyIncrementalAsync(flatten);
+            await VerifyBackpressureAsync(flatten);
             await VerifyFailureAsync(flatten, "{\"id\":3"u8.ToArray());
             await VerifyFailureAsync(flatten, "{bad}\n"u8.ToArray());
             await VerifyFailureAsync(flatten, new byte[Ndjson.MaxRecordBytes + 1]);
@@ -89,6 +102,25 @@ public class PipelineBenchmarks
             }
         }
         Console.WriteLine("PIPE both readers verified delayed continuation, malformed and truncated records, oversize rejection, and cancellation");
+    }
+
+    private static async Task VerifyBackpressureAsync(bool flatten)
+    {
+        byte[] frame = "{\"id\":3,\"value\":14,\"note\":\"São Paulo\"}\n"u8.ToArray();
+        var pipe = new Pipe(new PipeOptions(pauseWriterThreshold: 32, resumeWriterThreshold: 16,
+            useSynchronizationContext: false));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        StagePayload(pipe.Writer, frame, 16);
+        ValueTask<FlushResult> flush = pipe.Writer.FlushAsync(timeout.Token);
+        bool suspended = !flush.IsCompleted;
+        ValueTask<RecordSummary> reading = Ndjson.ReadAsync(pipe.Reader, flatten, timeout.Token);
+        FlushResult resumed;
+        try { resumed = await flush; }
+        finally { await pipe.Writer.CompleteAsync(); }
+        if (await reading != new RecordSummary(1, Ndjson.RowChecksum(3, 14)) ||
+            !suspended || resumed.IsCanceled || resumed.IsCompleted)
+            throw new InvalidOperationException("The finite-threshold pipe did not resume after the record was consumed.");
+        Console.WriteLine($"PIPE BACKPRESSURE flatten={flatten} frame={frame.Length} paused=32 resumed=16 verified=true");
     }
 
     internal static (int Segments, int SplitRecords) Describe(ReadOnlySequence<byte> buffer)

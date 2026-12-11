@@ -2,7 +2,18 @@ using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 
-BenchmarkSwitcher.FromAssembly(typeof(FieldParsingBenchmarks).Assembly).Run(args);
+if (args is ["--verify"])
+{
+    foreach (int count in new[] { 16, 256 })
+    {
+        new FieldParsingBenchmarks { Count = count }.Setup();
+        Console.WriteLine($"Verified all {count} fields with both parsers.");
+    }
+}
+else
+{
+    BenchmarkSwitcher.FromAssembly(typeof(FieldParsingBenchmarks).Assembly).Run(args);
+}
 
 [MemoryDiagnoser]
 public class FieldParsingBenchmarks
@@ -21,6 +32,9 @@ public class FieldParsingBenchmarks
         {
             int id = (index * 7_919 + 17) % 1_000_000;
             records[index] = FormattableString.Invariant($"id={id:D6}|accepted");
+            if (!TryReadSubstring(records[index], out int substring) || substring != id ||
+                !TryReadSpan(records[index], out int span) || span != id)
+                throw new InvalidOperationException($"The parsers disagree with the generated ID at record {index}.");
             expected += id;
         }
 

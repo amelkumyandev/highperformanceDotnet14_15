@@ -16,6 +16,7 @@ switch (args)
             new ReservationBenchmarks { Workers = workers }.SetUp();
 
         await ChannelWork.VerifyPolicies();
+        await ChannelWork.VerifyReaderFault();
         foreach (int capacity in new[] { 32, 1024 })
             await ChannelWork.VerifyLossless(ChannelWork.Bounded<int>(capacity));
         await ChannelWork.VerifyLossless(ChannelWork.Unbounded<int>());

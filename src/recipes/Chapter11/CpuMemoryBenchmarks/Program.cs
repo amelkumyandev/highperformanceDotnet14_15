@@ -26,6 +26,8 @@ switch (args)
         Console.WriteLine($"Architecture: {RuntimeInformation.ProcessArchitecture}; " +
             $"Vector accelerated: {Vector.IsHardwareAccelerated}; UInt32 lanes: {genericLanes}; " +
             $"AVX2: {Avx2.IsSupported}; AdvSimd: {AdvSimd.IsSupported}; selected: {SimdChecksums.SelectedPath}.");
+        Console.WriteLine($"Layout: row stride {Unsafe.SizeOf<Chapter11Sample>()} bytes; hot value {sizeof(uint)} bytes; " +
+            $"portable vector {genericLanes * sizeof(uint) * 8} bits; AVX2 vector {avxLanes * sizeof(uint) * 8} bits.");
         Console.WriteLine("All layout fields and SIMD checksums verified, including empty, tail and offset slices.");
         return 0;
     case ["--hold", "rows"]:

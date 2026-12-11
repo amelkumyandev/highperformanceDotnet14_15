@@ -45,6 +45,40 @@ public class BurstBenchmarks
             await using var fixture = new BurstHost(budget);
             await CheckAsync(fixture, budget, print: true);
         }
+        await VerifyFailedBurstAsync();
+    }
+
+    private static async Task VerifyFailedBurstAsync()
+    {
+        await using (var failedHost = new BurstHost(TunedBudget))
+        {
+            await failedHost.StartAsync();
+            using var cancellation = new CancellationTokenSource();
+            bool entered = false;
+            try
+            {
+                await failedHost.RunBatchAsync(verify: true, cancellation.Token, firstArrival: () =>
+                {
+                    entered = true;
+                    cancellation.Cancel();
+                });
+                throw new InvalidOperationException("The interrupted burst should have failed.");
+            }
+            catch (OperationCanceledException) when (entered && cancellation.IsCancellationRequested)
+            {
+            }
+            try
+            {
+                await failedHost.RunBatchAsync();
+                throw new InvalidOperationException("The interrupted host was unexpectedly reused.");
+            }
+            catch (InvalidOperationException error) when (error.Message.Contains("must be replaced", StringComparison.Ordinal))
+            {
+            }
+        }
+        await using var recovered = new BurstHost(TunedBudget);
+        await CheckAsync(recovered, TunedBudget, print: false);
+        Console.WriteLine("BURST-RECOVERY active request canceled, failed host retired, fresh host verified.");
     }
 
     private static async Task CheckAsync(BurstHost fixture, int budget, bool print)

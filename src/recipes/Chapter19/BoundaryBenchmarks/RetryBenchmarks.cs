@@ -44,6 +44,7 @@ public class RetryBenchmarks
                 Console.WriteLine($"RETRY workload={scenario} caller-limit={outer} gateway={actual.GatewayCalls} origin={actual.DependencyCalls} status={actual.Status}");
             }
         }
+        await RetryFixture.VerifyExceptionalOutcomesAsync();
     }
 }
 
@@ -59,6 +60,9 @@ internal sealed class RetryFixture : IAsyncDisposable
     private int failures;
     private int gatewayCalls;
     private int dependencyCalls;
+    private TimeSpan dependencyDelay;
+    private TaskCompletionSource? dependencyEntered;
+    private int? dependencyError;
 
     internal static async Task<RetryFixture> OpenAsync()
     {
@@ -114,29 +118,93 @@ internal sealed class RetryFixture : IAsyncDisposable
         }
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
         deadline.CancelAfter(remaining < RequestBudget ? remaining : RequestBudget);
-        for (int attempt = 1; attempt <= GatewayAttempts; attempt++)
+        try
         {
-            using var response = await origin.GetAsync("/dependency", HttpCompletionOption.ResponseContentRead, deadline.Token);
-            if (response.StatusCode == HttpStatusCode.ServiceUnavailable && attempt < GatewayAttempts)
-                continue;
-            context.Response.StatusCode = (int)response.StatusCode;
-            byte[] body = await response.Content.ReadAsByteArrayAsync(deadline.Token);
-            context.Response.ContentLength = body.Length;
-            await context.Response.Body.WriteAsync(body, deadline.Token);
-            return;
+            for (int attempt = 1; attempt <= GatewayAttempts; attempt++)
+            {
+                using var response = await origin.GetAsync("/dependency", HttpCompletionOption.ResponseContentRead, deadline.Token);
+                if (response.StatusCode == HttpStatusCode.ServiceUnavailable && attempt < GatewayAttempts)
+                    continue;
+                context.Response.StatusCode = (int)response.StatusCode;
+                byte[] body = await response.Content.ReadAsByteArrayAsync(deadline.Token);
+                context.Response.ContentLength = body.Length;
+                await context.Response.Body.WriteAsync(body, deadline.Token);
+                return;
+            }
+        }
+        catch (OperationCanceledException) when (deadline.IsCancellationRequested && !context.Response.HasStarted)
+        {
+            if (!context.RequestAborted.IsCancellationRequested)
+            {
+                context.Response.ContentLength = null;
+                context.Response.StatusCode = StatusCodes.Status504GatewayTimeout;
+            }
         }
     }
 
-    private Task DependencyAsync(HttpContext context)
+    private async Task DependencyAsync(HttpContext context)
     {
         int attempt = Interlocked.Increment(ref dependencyCalls);
+        dependencyEntered?.TrySetResult();
+        if (dependencyError is int error)
+        {
+            context.Response.StatusCode = error;
+            return;
+        }
+        if (dependencyDelay > TimeSpan.Zero)
+            await Task.Delay(dependencyDelay, context.RequestAborted);
         if (attempt <= failures)
         {
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-            return Task.CompletedTask;
+            return;
         }
         context.Response.ContentLength = Payload.Length;
-        return context.Response.Body.WriteAsync(Payload, context.RequestAborted).AsTask();
+        await context.Response.Body.WriteAsync(Payload, context.RequestAborted);
+    }
+
+    internal static async Task VerifyExceptionalOutcomesAsync()
+    {
+        await using var fixture = await OpenAsync();
+        await fixture.RunAsync(DependencyScenario.BriefFault, callerAttempts: 1, verify: true);
+        fixture.dependencyDelay = TimeSpan.FromSeconds(10);
+        fixture.dependencyEntered = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        using (var deadlineProbe = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+        using (var status = await fixture.SendProbeAsync(TimeSpan.FromSeconds(1), deadlineProbe.Token))
+        {
+            if (status.StatusCode != HttpStatusCode.GatewayTimeout || !fixture.dependencyEntered.Task.IsCompletedSuccessfully)
+                throw new InvalidOperationException("Expected deadline expiry while a dependency was active.");
+        }
+
+        fixture.dependencyEntered = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        using (var callerCanceled = new CancellationTokenSource())
+        {
+            Task<HttpResponseMessage> pending = fixture.SendProbeAsync(RequestBudget, callerCanceled.Token);
+            await fixture.dependencyEntered.Task.WaitAsync(TimeSpan.FromSeconds(3));
+            await callerCanceled.CancelAsync();
+            try
+            {
+                using var response = await pending;
+                throw new InvalidOperationException("Expected cancellation from the caller.");
+            }
+            catch (OperationCanceledException) when (callerCanceled.IsCancellationRequested)
+            {
+            }
+        }
+
+        fixture.dependencyDelay = TimeSpan.Zero;
+        fixture.dependencyEntered = null;
+        fixture.dependencyError = StatusCodes.Status400BadRequest;
+        if (await fixture.RunAsync(DependencyScenario.BriefFault, callerAttempts: 3, verify: true)
+            != new RetryResult(1, 1, 400))
+            throw new InvalidOperationException("Expected a dependency 400 without a retry.");
+        Console.WriteLine("RETRY-OUTCOMES active deadline returned 504, caller canceled, dependency 400 returned after one attempt.");
+    }
+
+    private async Task<HttpResponseMessage> SendProbeAsync(TimeSpan timeout, CancellationToken token)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/gateway");
+        request.Headers.Add(DeadlineHeader, (DateTimeOffset.UtcNow + timeout).UtcTicks.ToString(CultureInfo.InvariantCulture));
+        return await caller.SendAsync(request, token);
     }
 
     public async ValueTask DisposeAsync()

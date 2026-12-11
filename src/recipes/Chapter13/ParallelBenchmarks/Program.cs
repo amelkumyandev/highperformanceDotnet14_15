@@ -53,6 +53,25 @@ static void VerifyCancellationAndFaults()
     {
     }
 
+    using var inFlight = new CancellationTokenSource();
+    var options = new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = inFlight.Token };
+    int entered = 0;
+    try
+    {
+        Parallel.ForEach(Partitioner.Create(0, 4_103, 1_024), options, range =>
+        {
+            if (Interlocked.Increment(ref entered) == 1)
+                inFlight.Cancel();
+            options.CancellationToken.ThrowIfCancellationRequested();
+            _ = Workload.Score(range.Item1, WorkProfile.Uniform);
+        });
+        throw new InvalidOperationException("The in-flight loop did not cancel.");
+    }
+    catch (OperationCanceledException e) when (entered > 0 && e.CancellationToken == inFlight.Token)
+    {
+        Console.WriteLine("Cancellation after range entry observed at an explicit verifier checkpoint.");
+    }
+
     try
     {
         Parallel.For(0, 4, Workload.Workers, _ => throw new FormatException("Fixture failure"));
