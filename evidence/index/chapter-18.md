@@ -130,3 +130,53 @@ Archived output for this exhibit. See the corresponding chapter for the capture 
 Archived inputs
 
 - [WriteBenchmarks-report.csv](../artifacts/18/WriteBenchmarks-report.csv)
+
+## EF Core, Dapper, and ADO.NET comparison
+
+The comparison ran on .NET 11.0.0 (11.0.26.53018) with SQL Server Express LocalDB 17.0.4025.3. The fixture verifies the ordered read values and every committed or rolled-back batch. The verification record covers 27 cases and 81 child launches. The logs replace local checkout and artifacts paths. The screenshots come from the BenchmarkDotNet HTML exports.
+
+[Fixture verification](../artifacts/18/comparison/verify.txt) · [Launch verification](../artifacts/18/comparison/verification.json)
+
+## Benchmark Result Table 18-4 and Figure 18-6
+
+Read one order line by primary key.
+
+[Displayed table](../tables/benchmark-18-4.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/e68ade37e070389d5f113332a9d31136b9d94fad/src/recipes/Chapter18/DataAccessComparison)
+
+- [PointReadBenchmarks-report.csv](../artifacts/18/comparison/PointReadBenchmarks-report.csv)
+- [PointReadBenchmarks-report.html](../artifacts/18/comparison/PointReadBenchmarks-report.html)
+- [PointReadBenchmarks-console.log](../artifacts/18/comparison/PointReadBenchmarks-console.log)
+- [PointReadBenchmarks-report.png](../artifacts/18/comparison/PointReadBenchmarks-report.png)
+
+## Benchmark Result Table 18-5 and Figure 18-7
+
+Return 32 or 512 ordered customer and unit summaries.
+
+[Displayed table](../tables/benchmark-18-5.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/e68ade37e070389d5f113332a9d31136b9d94fad/src/recipes/Chapter18/DataAccessComparison)
+
+- [AggregateReadBenchmarks-report.csv](../artifacts/18/comparison/AggregateReadBenchmarks-report.csv)
+- [AggregateReadBenchmarks-report.html](../artifacts/18/comparison/AggregateReadBenchmarks-report.html)
+- [AggregateReadBenchmarks-console.log](../artifacts/18/comparison/AggregateReadBenchmarks-console.log)
+- [AggregateReadBenchmarks-report.png](../artifacts/18/comparison/AggregateReadBenchmarks-report.png)
+
+## Benchmark Result Table 18-6 and Figure 18-8
+
+Buffer or stream the same ordered line projection.
+
+[Displayed table](../tables/benchmark-18-6.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/e68ade37e070389d5f113332a9d31136b9d94fad/src/recipes/Chapter18/DataAccessComparison)
+
+- [LineReadBenchmarks-report.csv](../artifacts/18/comparison/LineReadBenchmarks-report.csv)
+- [LineReadBenchmarks-report.html](../artifacts/18/comparison/LineReadBenchmarks-report.html)
+- [LineReadBenchmarks-console.log](../artifacts/18/comparison/LineReadBenchmarks-console.log)
+- [LineReadBenchmarks-report.png](../artifacts/18/comparison/LineReadBenchmarks-report.png)
+
+## Benchmark Result Table 18-7 and Figure 18-9
+
+Insert and commit 16 or 128 rows in one transaction.
+
+[Displayed table](../tables/benchmark-18-7.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/e68ade37e070389d5f113332a9d31136b9d94fad/src/recipes/Chapter18/DataAccessComparison)
+
+- [CommitBenchmarks-report.csv](../artifacts/18/comparison/CommitBenchmarks-report.csv)
+- [CommitBenchmarks-report.html](../artifacts/18/comparison/CommitBenchmarks-report.html)
+- [CommitBenchmarks-console.log](../artifacts/18/comparison/CommitBenchmarks-console.log)
+- [CommitBenchmarks-report.png](../artifacts/18/comparison/CommitBenchmarks-report.png)

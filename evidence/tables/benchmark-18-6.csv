@@ -1,0 +1,13 @@
+Method,Rows,Mean,Error,StdDev,Allocated
+AdoBuffered,1024,3.115 ms,0.1045 ms,0.1564 ms,53.89 KB
+DapperBuffered,1024,3.147 ms,0.3691 ms,0.5175 ms,126.41 KB
+EfBuffered,1024,2.815 ms,0.1642 ms,0.2354 ms,299.6 KB
+AdoStreamed,1024,3.093 ms,0.3941 ms,0.5776 ms,37.74 KB
+DapperStreamed,1024,3.318 ms,0.1217 ms,0.1746 ms,110.61 KB
+EfStreamed,1024,3.297 ms,0.3140 ms,0.4603 ms,283.38 KB
+AdoBuffered,12288,6.330 ms,0.3346 ms,0.4580 ms,654.55 KB
+DapperBuffered,12288,7.546 ms,0.7227 ms,0.9893 ms,1519.15 KB
+EfBuffered,12288,9.730 ms,0.4216 ms,0.6311 ms,3163.91 KB
+AdoStreamed,12288,6.318 ms,0.3129 ms,0.4386 ms,398.34 KB
+DapperStreamed,12288,7.522 ms,1.1030 ms,1.6167 ms,1263.16 KB
+EfStreamed,12288,7.529 ms,0.3555 ms,0.5211 ms,2907.42 KB

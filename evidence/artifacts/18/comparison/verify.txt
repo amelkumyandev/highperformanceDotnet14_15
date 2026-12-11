@@ -1,0 +1,14 @@
+DATABASE version=17.0.4025.3 edition=Express Edition (64-bit) compatibility=170 recovery=SIMPLE delayed-durability=DISABLED rcsi=False transport=Named pipe parts=16384 orders=2048 lines=12288
+RUNTIME 11.0.0 EF 11.0.0.0 SqlClient 7.0.0.0
+DAPPER 2.1.100+1880947842
+READ point id=6144 three paths matched one row
+READ aggregate rows=32 three paths matched ordered rows
+READ aggregate rows=512 three paths matched ordered rows
+READ ordered lines=1024 six buffered and streaming paths matched ordered rows
+READ ordered lines=12288 six buffered and streaming paths matched ordered rows
+WRITE ADO.NET committed-rows=16 rolled-back-rows=0
+WRITE Dapper committed-rows=16 rolled-back-rows=0
+WRITE EF Core committed-rows=16 rolled-back-rows=0
+WRITE ADO.NET committed-rows=128 rolled-back-rows=0
+WRITE Dapper committed-rows=128 rolled-back-rows=0
+WRITE EF Core committed-rows=128 rolled-back-rows=0

@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+AdoNet,80.39 μs,10.740 μs,15.742 μs,5.65 KB
+Dapper,96.31 μs,5.842 μs,8.744 μs,6.27 KB
+EfCore,156.60 μs,11.219 μs,15.727 μs,50.28 KB

@@ -1,0 +1,227 @@
+{
+  "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "sdk": "11.0.100",
+  "languageVersion": "15.0",
+  "targetFramework": "net11.0",
+  "configuration": "Release",
+  "suites": [
+    {
+      "name": "PointReadBenchmarks",
+      "cases": [
+        {
+          "method": "AdoNet",
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "Dapper",
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfCore",
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        }
+      ],
+      "consoleOriginalSha256": "1a1235412a4a955191a7a2b376766d010bb569668c3bdf2c8c4deb5c2ca26021"
+    },
+    {
+      "name": "AggregateReadBenchmarks",
+      "cases": [
+        {
+          "method": "AdoNet",
+          "rows": 32,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "Dapper",
+          "rows": 32,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfCore",
+          "rows": 32,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "AdoNet",
+          "rows": 512,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "Dapper",
+          "rows": 512,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfCore",
+          "rows": 512,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        }
+      ],
+      "consoleOriginalSha256": "49de0eccf3a406d09d09c08c94b00c4521dabac575161e1b534d62cf3ea3aaac"
+    },
+    {
+      "name": "LineReadBenchmarks",
+      "cases": [
+        {
+          "method": "AdoBuffered",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "DapperBuffered",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfBuffered",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "AdoStreamed",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "DapperStreamed",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfStreamed",
+          "rows": 1024,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "AdoBuffered",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "DapperBuffered",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfBuffered",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "AdoStreamed",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "DapperStreamed",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfStreamed",
+          "rows": 12288,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        }
+      ],
+      "consoleOriginalSha256": "c871f56cd06b5944263aa440939e43dfda7f3a6bb7ece60ab81bb9508b936872"
+    },
+    {
+      "name": "CommitBenchmarks",
+      "cases": [
+        {
+          "method": "AdoNet",
+          "rows": 16,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "Dapper",
+          "rows": 16,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfCore",
+          "rows": 16,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "AdoNet",
+          "rows": 128,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "Dapper",
+          "rows": 128,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        },
+        {
+          "method": "EfCore",
+          "rows": 128,
+          "launches": 3,
+          "warmupsPerLaunch": 4,
+          "actualsPerLaunch": 10
+        }
+      ],
+      "consoleOriginalSha256": "01f8a542d6d7c9ed730c83ef11578429ca3eb5403bf2aded63820022486e207b"
+    }
+  ],
+  "totals": {
+    "cases": 27,
+    "launches": 81,
+    "warmups": 324,
+    "actuals": 810
+  }
+}

@@ -711,6 +711,118 @@
       "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
     },
     {
+      "id": "benchmark-18-4",
+      "label": "Benchmark Result Table 18-4",
+      "title": "Read one order line by primary key",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/tables/benchmark-18-4.csv",
+      "inputs": [
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-report.html",
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-console.log",
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-report.png",
+        "evidence/artifacts/18/comparison/verify.txt",
+        "evidence/artifacts/18/comparison/verification.json"
+      ],
+      "interpretation": "Match the suite, method, and row count. Read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-18-6",
+      "label": "Figure 18-6",
+      "title": "Actual BenchmarkDotNet report: Read one order line by primary key",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/artifacts/18/comparison/PointReadBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/PointReadBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the actual HTML export, with surrounding browser whitespace cropped."
+    },
+    {
+      "id": "benchmark-18-5",
+      "label": "Benchmark Result Table 18-5",
+      "title": "Return 32 or 512 ordered customer and unit summaries",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/tables/benchmark-18-5.csv",
+      "inputs": [
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.html",
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-console.log",
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.png",
+        "evidence/artifacts/18/comparison/verify.txt",
+        "evidence/artifacts/18/comparison/verification.json"
+      ],
+      "interpretation": "Match the suite, method, and row count. Read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-18-7",
+      "label": "Figure 18-7",
+      "title": "Actual BenchmarkDotNet report: Return 32 or 512 ordered customer and unit summaries",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the actual HTML export, with surrounding browser whitespace cropped."
+    },
+    {
+      "id": "benchmark-18-6",
+      "label": "Benchmark Result Table 18-6",
+      "title": "Buffer or stream the same ordered line projection",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/tables/benchmark-18-6.csv",
+      "inputs": [
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-report.html",
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-console.log",
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-report.png",
+        "evidence/artifacts/18/comparison/verify.txt",
+        "evidence/artifacts/18/comparison/verification.json"
+      ],
+      "interpretation": "Match the suite, method, and row count. Read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-18-8",
+      "label": "Figure 18-8",
+      "title": "Actual BenchmarkDotNet report: Buffer or stream the same ordered line projection",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/artifacts/18/comparison/LineReadBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/LineReadBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the actual HTML export, with surrounding browser whitespace cropped."
+    },
+    {
+      "id": "benchmark-18-7",
+      "label": "Benchmark Result Table 18-7",
+      "title": "Insert and commit 16 or 128 rows in one transaction",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/tables/benchmark-18-7.csv",
+      "inputs": [
+        "evidence/artifacts/18/comparison/CommitBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/CommitBenchmarks-report.html",
+        "evidence/artifacts/18/comparison/CommitBenchmarks-console.log",
+        "evidence/artifacts/18/comparison/CommitBenchmarks-report.png",
+        "evidence/artifacts/18/comparison/verify.txt",
+        "evidence/artifacts/18/comparison/verification.json"
+      ],
+      "interpretation": "Match the suite, method, and row count. Read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-18-9",
+      "label": "Figure 18-9",
+      "title": "Actual BenchmarkDotNet report: Insert and commit 16 or 128 rows in one transaction",
+      "recipeRevision": "e68ade37e070389d5f113332a9d31136b9d94fad",
+      "record": "evidence/artifacts/18/comparison/CommitBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/18/comparison/CommitBenchmarks-report.csv",
+        "evidence/artifacts/18/comparison/CommitBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the actual HTML export, with surrounding browser whitespace cropped."
+    },
+    {
       "id": "benchmark-19-1",
       "label": "Benchmark Result Table 19-1",
       "title": "Refresh after a real cache expiry on .NET 11",
@@ -4600,6 +4712,72 @@
     },
     "evidence/artifacts/talk/verify-layout.txt": {
       "sha256": "2ad1cfabe91b7a5762a20a1c00499162543f389132dba302a4c5ace6d3b3b6ad"
+    },
+    "evidence/tables/benchmark-18-4.csv": {
+      "sha256": "0f47deb8f4299b03181f00e72df01fd352b7cd2ee00cf3cb63a995d30f2fcb2e"
+    },
+    "evidence/artifacts/18/comparison/PointReadBenchmarks-report.csv": {
+      "sha256": "3130715e20f55195574c8855f0559addabec1848b2f6c110c893b25b24285b6f"
+    },
+    "evidence/artifacts/18/comparison/PointReadBenchmarks-report.html": {
+      "sha256": "64db3599e9b5a6d2388ce97e81d55d3f69b6b5b573fa50e80ce0c32d30f69b0f"
+    },
+    "evidence/artifacts/18/comparison/PointReadBenchmarks-console.log": {
+      "sha256": "6b5f051fc693f2bd4acd17a553155ece0d9e50497e01a3d68960fced641a1954"
+    },
+    "evidence/artifacts/18/comparison/PointReadBenchmarks-report.png": {
+      "sha256": "a3b7bd3fdff51fa473ca73d08faf10d7cfd337b7dede49cb8bca9851d930a315"
+    },
+    "evidence/artifacts/18/comparison/verify.txt": {
+      "sha256": "2d8243c78587f134de86797567b036120c46bdf0eb6c0f4d0f08b90311a68bb6"
+    },
+    "evidence/artifacts/18/comparison/verification.json": {
+      "sha256": "660e115c08758f3a7f5d21a75e36d7603c239663da173882f549319af23efd98"
+    },
+    "evidence/tables/benchmark-18-5.csv": {
+      "sha256": "d5d8a173e799a505f3d897d17da4e024e96ea41af283336e1a66dd2c590aa5c8"
+    },
+    "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.csv": {
+      "sha256": "d477624db3ad1456fffe097d783efc102b5774de026857d5c1ceab921d3fb052"
+    },
+    "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.html": {
+      "sha256": "d6aed4593f62e83b1d661396d6a5ffa3bc0bd97549cdced95d0eaef45f14010f"
+    },
+    "evidence/artifacts/18/comparison/AggregateReadBenchmarks-console.log": {
+      "sha256": "8ed49d882bae27717da6bc2de147ab376a23ee7fe1e20db016665f08b1f5b4b3"
+    },
+    "evidence/artifacts/18/comparison/AggregateReadBenchmarks-report.png": {
+      "sha256": "594b9a918b02e251c7d043293e7f932fee0537d740433c7717bac349d4521159"
+    },
+    "evidence/tables/benchmark-18-6.csv": {
+      "sha256": "1eb62c6f8e2d9dd3ed1b23484e530964e4c7d37261c44caf6c15b225de69dff3"
+    },
+    "evidence/artifacts/18/comparison/LineReadBenchmarks-report.csv": {
+      "sha256": "867a06fd0f76c5c6d491312ccbb99c9d10e4661e5a63e1f4d3c3bf7f3932cb2b"
+    },
+    "evidence/artifacts/18/comparison/LineReadBenchmarks-report.html": {
+      "sha256": "8754f882388114159fdf554c0daba2b6f635fd690702d6463ba9c03601d284c7"
+    },
+    "evidence/artifacts/18/comparison/LineReadBenchmarks-console.log": {
+      "sha256": "ea28cedfd2cfbfe1b6912a580c0ce3e3e7c08749b0883518badc3547593ae871"
+    },
+    "evidence/artifacts/18/comparison/LineReadBenchmarks-report.png": {
+      "sha256": "94c8d7b4b43d3e354411b7b44b408a004dffc0d0b29ed46ee9e034e2027c8048"
+    },
+    "evidence/tables/benchmark-18-7.csv": {
+      "sha256": "0508165dcdabfecd0f14b4b5b342b2987688d53dc672122d4e170ea19640434c"
+    },
+    "evidence/artifacts/18/comparison/CommitBenchmarks-report.csv": {
+      "sha256": "32473780f697545d7b37449dfbc63b0fabb32aaa3ae51f628ff08f19725afad3"
+    },
+    "evidence/artifacts/18/comparison/CommitBenchmarks-report.html": {
+      "sha256": "ef6975e8ee1b808d78a90f213e3a3a0df9738a4c1bb52d521d0b130a8db81c71"
+    },
+    "evidence/artifacts/18/comparison/CommitBenchmarks-console.log": {
+      "sha256": "3c0f2dd156cbf5b85c4b98f848325174c2927fa9bffeec202d94d0ab1aa7ffc4"
+    },
+    "evidence/artifacts/18/comparison/CommitBenchmarks-report.png": {
+      "sha256": "2feb68c2f96031ce26eb5e0587d4d33af780cc25b5dedeeb29bd69367db85f50"
     }
   }
 }
