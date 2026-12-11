@@ -1,0 +1,10 @@
+RUNTIME 11.0.0 ASP.NET Core 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f
+VERIFIED SequentialIo items=96 http-peak=1 cpu-peak=0
+VERIFIED Bounded4 items=96 http-peak=4 cpu-peak=0
+VERIFIED Bounded8 items=96 http-peak=8 cpu-peak=0
+VERIFIED Bounded16 items=96 http-peak=16 cpu-peak=0
+VERIFIED Eager96 items=96 http-peak=85 cpu-peak=0
+VERIFIED SequentialMixed items=96 http-peak=1 cpu-peak=1
+VERIFIED Fused8 items=96 http-peak=8 cpu-peak=8
+VERIFIED Staged8Io1Cpu items=96 http-peak=8 cpu-peak=1
+VERIFIED Staged8Io4Cpu items=96 http-peak=8 cpu-peak=4

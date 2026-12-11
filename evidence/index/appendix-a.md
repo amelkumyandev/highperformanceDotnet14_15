@@ -55,3 +55,18 @@ Archived inputs
 Capture SHA-256
 
 - `protobuf.dmp` `44b6161e14a560e1b7e0da86f2786c7ac383ae068313ac4b05ac1dfb7601c0a4`
+
+## Chapter 14 and Chapter 18 reproduction
+
+The Appendix A commands completed from a fresh public GitHub clone of `d227f4fff078b756976daf2a8110a2948b994ce0` on Windows x64 with SDK 11.0.100, C# 15, and .NET and ASP.NET Core 11.0.0. All benchmark children reported runtime build 11.0.26.53018 and concurrent Workstation GC. The checkout's comparison sources, shared fixtures, and toolchain pins matched the source revisions recorded for the chapter results. [Replay commands](../../REPRODUCE.md#reproduce-the-chapter-14-and-chapter-18-comparisons)
+
+| Workload | Benchmark cases | Successful child launches | Verified output |
+| --- | ---: | ---: | --- |
+| Chapter 14 HTTP I/O and mixed pipelines | 9 | 27 | 96 valid payloads per case and matching compressed output. The separate instrumented pass recorded 180 batches and 17,280 item observations. |
+| Chapter 18 reads and committed batches | 27 | 81 | Expected ordered reads, exact committed values, and zero rows after rollback on LocalDB 17.0.4025.3. |
+
+Every benchmark case completed its three launches, with four warm-up iterations and ten measured iterations per launch. The LocalDB setup script ran against the dedicated Chapter 18 instance, which was already installed. The verification checks the case list, runtime, settings, and completion. The replay records its own timings alongside the published chapter evidence.
+
+- [Verification record and case list](../artifacts/a/ch14-ch18-replay/verification.json)
+- [Chapter 14 fixture, exports, logs, and instrumented observations](../artifacts/a/ch14-ch18-replay/chapter14)
+- [Chapter 18 fixture, exports, and logs](../artifacts/a/ch14-ch18-replay/chapter18)

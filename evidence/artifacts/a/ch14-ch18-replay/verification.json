@@ -1,0 +1,371 @@
+{
+  "checkout": "d227f4fff078b756976daf2a8110a2948b994ce0",
+  "remote": "https://github.com/amelkumyandev/highperformanceDotnet14_15.git",
+  "freshClone": true,
+  "comparedRecipeSources": {
+    "14": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+    "18": "e68ade37e070389d5f113332a9d31136b9d94fad"
+  },
+  "matchedRecipeSourceFilesAndPins": true,
+  "sdk": "11.0.100",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "aspNetCoreRuntime": "11.0.0",
+  "framework": "net11.0",
+  "language": "15.0",
+  "architecture": "x64",
+  "gc": "Concurrent Workstation",
+  "engine": "SQL Server Express LocalDB 17.0.4025.3",
+  "warmupIterationsPerChild": 4,
+  "measuredIterationsPerChild": 10,
+  "chapters": {
+    "14": [
+      {
+        "name": "IoBenchmarks",
+        "cases": 5,
+        "launches": 15,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "IterationTime=200ms"
+        ],
+        "methods": [
+          {
+            "method": "SequentialIo",
+            "rows": null,
+            "mean": "5.400 ms",
+            "error": "0.3198 ms",
+            "allocated": "3.26 MB"
+          },
+          {
+            "method": "Bounded4",
+            "rows": null,
+            "mean": "2.162 ms",
+            "error": "0.0709 ms",
+            "allocated": "3.28 MB"
+          },
+          {
+            "method": "Bounded8",
+            "rows": null,
+            "mean": "4.000 ms",
+            "error": "0.7817 ms",
+            "allocated": "3.28 MB"
+          },
+          {
+            "method": "Bounded16",
+            "rows": null,
+            "mean": "5.087 ms",
+            "error": "0.6928 ms",
+            "allocated": "3.28 MB"
+          },
+          {
+            "method": "Eager96",
+            "rows": null,
+            "mean": "5.436 ms",
+            "error": "0.7986 ms",
+            "allocated": "3.28 MB"
+          }
+        ],
+        "originalConsoleSha256": "e556c06d39965867c33c2b18a3747da6a21ab1487af911d11cc5121d3a570bb8"
+      },
+      {
+        "name": "MixedBenchmarks",
+        "cases": 4,
+        "launches": 12,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "IterationTime=200ms"
+        ],
+        "methods": [
+          {
+            "method": "SequentialMixed",
+            "rows": null,
+            "mean": "112.43 ms",
+            "error": "8.251 ms",
+            "allocated": "3.26 MB"
+          },
+          {
+            "method": "Fused8",
+            "rows": null,
+            "mean": "69.41 ms",
+            "error": "5.314 ms",
+            "allocated": "3.28 MB"
+          },
+          {
+            "method": "Staged8Io1Cpu",
+            "rows": null,
+            "mean": "98.56 ms",
+            "error": "11.856 ms",
+            "allocated": "3.29 MB"
+          },
+          {
+            "method": "Staged8Io4Cpu",
+            "rows": null,
+            "mean": "67.50 ms",
+            "error": "7.410 ms",
+            "allocated": "3.29 MB"
+          }
+        ],
+        "originalConsoleSha256": "9f6533b4ad24a6ec71be0fbc2e4bc3eda7010b7694c936bd2f4fc3cc38fc03f4"
+      }
+    ],
+    "18": [
+      {
+        "name": "PointReadBenchmarks",
+        "cases": 3,
+        "launches": 9,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "IterationTime=100ms"
+        ],
+        "methods": [
+          {
+            "method": "AdoNet",
+            "rows": null,
+            "mean": "102.35 μs",
+            "error": "10.489 μs",
+            "allocated": "5.65 KB"
+          },
+          {
+            "method": "Dapper",
+            "rows": null,
+            "mean": "90.79 μs",
+            "error": "8.502 μs",
+            "allocated": "6.27 KB"
+          },
+          {
+            "method": "EfCore",
+            "rows": null,
+            "mean": "233.45 μs",
+            "error": "61.600 μs",
+            "allocated": "50.3 KB"
+          }
+        ],
+        "originalConsoleSha256": "ea848abd11b16747965bbd713ef2c7531c202cbab40e9cf8e96434b1c0744b23"
+      },
+      {
+        "name": "AggregateReadBenchmarks",
+        "cases": 6,
+        "launches": 18,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "IterationTime=100ms"
+        ],
+        "methods": [
+          {
+            "method": "AdoNet",
+            "rows": 32,
+            "mean": "243.5 μs",
+            "error": "25.07 μs",
+            "allocated": "7.13 KB"
+          },
+          {
+            "method": "Dapper",
+            "rows": 32,
+            "mean": "268.4 μs",
+            "error": "106.23 μs",
+            "allocated": "9.93 KB"
+          },
+          {
+            "method": "EfCore",
+            "rows": 32,
+            "mean": "351.3 μs",
+            "error": "85.36 μs",
+            "allocated": "58.08 KB"
+          },
+          {
+            "method": "AdoNet",
+            "rows": 512,
+            "mean": "649.0 μs",
+            "error": "45.49 μs",
+            "allocated": "29.72 KB"
+          },
+          {
+            "method": "Dapper",
+            "rows": 512,
+            "mean": "703.2 μs",
+            "error": "111.50 μs",
+            "allocated": "66.28 KB"
+          },
+          {
+            "method": "EfCore",
+            "rows": 512,
+            "mean": "866.0 μs",
+            "error": "43.45 μs",
+            "allocated": "170.71 KB"
+          }
+        ],
+        "originalConsoleSha256": "b0e9f55f396fc6c4380482fd90f482abe2ad93c0c86282f77060bd4c1288ee2a"
+      },
+      {
+        "name": "LineReadBenchmarks",
+        "cases": 12,
+        "launches": 36,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "IterationTime=100ms"
+        ],
+        "methods": [
+          {
+            "method": "AdoBuffered",
+            "rows": 1024,
+            "mean": "7.679 ms",
+            "error": "2.2366 ms",
+            "allocated": "53.86 KB"
+          },
+          {
+            "method": "DapperBuffered",
+            "rows": 1024,
+            "mean": "3.767 ms",
+            "error": "0.4828 ms",
+            "allocated": "126.41 KB"
+          },
+          {
+            "method": "EfBuffered",
+            "rows": 1024,
+            "mean": "3.389 ms",
+            "error": "0.4001 ms",
+            "allocated": "299.6 KB"
+          },
+          {
+            "method": "AdoBuffered",
+            "rows": 12288,
+            "mean": "6.463 ms",
+            "error": "0.3868 ms",
+            "allocated": "654.56 KB"
+          },
+          {
+            "method": "DapperBuffered",
+            "rows": 12288,
+            "mean": "7.132 ms",
+            "error": "0.2376 ms",
+            "allocated": "1519.12 KB"
+          },
+          {
+            "method": "EfBuffered",
+            "rows": 12288,
+            "mean": "10.774 ms",
+            "error": "1.4837 ms",
+            "allocated": "3164.03 KB"
+          },
+          {
+            "method": "AdoStreamed",
+            "rows": 1024,
+            "mean": "3.097 ms",
+            "error": "0.3023 ms",
+            "allocated": "37.74 KB"
+          },
+          {
+            "method": "DapperStreamed",
+            "rows": 1024,
+            "mean": "3.222 ms",
+            "error": "0.1579 ms",
+            "allocated": "110.53 KB"
+          },
+          {
+            "method": "EfStreamed",
+            "rows": 1024,
+            "mean": "3.227 ms",
+            "error": "0.4709 ms",
+            "allocated": "283.4 KB"
+          },
+          {
+            "method": "AdoStreamed",
+            "rows": 12288,
+            "mean": "7.930 ms",
+            "error": "2.2383 ms",
+            "allocated": "398.34 KB"
+          },
+          {
+            "method": "DapperStreamed",
+            "rows": 12288,
+            "mean": "6.337 ms",
+            "error": "0.3125 ms",
+            "allocated": "1263.13 KB"
+          },
+          {
+            "method": "EfStreamed",
+            "rows": 12288,
+            "mean": "7.795 ms",
+            "error": "0.7938 ms",
+            "allocated": "2907.54 KB"
+          }
+        ],
+        "originalConsoleSha256": "4acf3a5db0cc1a0e62f9066b15079157c050a0c1ab05d2e7195119b62d5ca16b"
+      },
+      {
+        "name": "CommitBenchmarks",
+        "cases": 6,
+        "launches": 18,
+        "sourceJob": [
+          "IterationCount=10",
+          "LaunchCount=3",
+          "WarmupCount=4",
+          "InvocationCount=32",
+          "UnrollFactor=1"
+        ],
+        "methods": [
+          {
+            "method": "AdoNet",
+            "rows": 16,
+            "mean": "375.2 μs",
+            "error": "47.66 μs",
+            "allocated": "5.74 KB"
+          },
+          {
+            "method": "Dapper",
+            "rows": 16,
+            "mean": "311.8 μs",
+            "error": "26.61 μs",
+            "allocated": "5.79 KB"
+          },
+          {
+            "method": "EfCore",
+            "rows": 16,
+            "mean": "692.8 μs",
+            "error": "248.81 μs",
+            "allocated": "42.09 KB"
+          },
+          {
+            "method": "AdoNet",
+            "rows": 128,
+            "mean": "599.0 μs",
+            "error": "64.53 μs",
+            "allocated": "6.49 KB"
+          },
+          {
+            "method": "Dapper",
+            "rows": 128,
+            "mean": "526.5 μs",
+            "error": "59.71 μs",
+            "allocated": "5.79 KB"
+          },
+          {
+            "method": "EfCore",
+            "rows": 128,
+            "mean": "544.6 μs",
+            "error": "21.67 μs",
+            "allocated": "42.09 KB"
+          }
+        ],
+        "originalConsoleSha256": "4f7767aa02be42bf29cded7ffce6f662c183dd7e2aa7181445ffbe68ffb39aef"
+      }
+    ]
+  },
+  "totals": {
+    "suites": 6,
+    "cases": 36,
+    "successfulChildLaunches": 108,
+    "instrumentedBatches": 180,
+    "instrumentedItems": 17280
+  }
+}

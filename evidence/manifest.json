@@ -3077,6 +3077,31 @@
       "runtime": ".NET 11.0.0",
       "runtimeBuild": "11.0.26.53018",
       "platform": "Windows x64"
+    },
+    {
+      "id": "verification-a-14-18",
+      "label": "Appendix A Chapter 14 and Chapter 18 replay",
+      "title": "Fresh public clone verification for the two .NET 11 comparisons",
+      "recipeRevision": "d227f4fff078b756976daf2a8110a2948b994ce0",
+      "record": "evidence/artifacts/a/ch14-ch18-replay/verification.json",
+      "inputs": [
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/IoBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/IoBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/MixedBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/MixedBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/observations.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter14/verify.txt",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/AggregateReadBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/AggregateReadBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/CommitBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/CommitBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/LineReadBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/LineReadBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/PointReadBenchmarks-console.log",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/PointReadBenchmarks-report.csv",
+        "evidence/artifacts/a/ch14-ch18-replay/chapter18/verify.txt"
+      ],
+      "interpretation": "Check each chapter, suite, method and row-count tuple. Each case completed three successful .NET 11 launches. Replay timings are recorded separately from the chapter tables."
     }
   ],
   "artifacts": {
@@ -4905,6 +4930,54 @@
     },
     "evidence/tables/benchmark-14-9.csv": {
       "sha256": "6ffd6b5a07c977322e03108a000c055e9605a66a09b8f3ee8c9c00e6bffb7d34"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/verification.json": {
+      "sha256": "6850c981025a1c187024e78d87385546c919cfb5a9d17ef004e4eefb6454c908"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/IoBenchmarks-console.log": {
+      "sha256": "b5808ef2893fde89400d687af4eee2ca1168e661aaa49329c753819dd4516d35"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/IoBenchmarks-report.csv": {
+      "sha256": "6ff2e77693aa729512007599e061d7689b1ec77580ddf9990659c95801904663"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/MixedBenchmarks-console.log": {
+      "sha256": "0a2ce34857012523f40bb2174515d3fe87aa2263691a72ceccf7f2d6765beedb"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/MixedBenchmarks-report.csv": {
+      "sha256": "a0aec7be6a1438e25e5e4808b66df19d91c6d203beca58aa549117b3af0abeac"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/observations.csv": {
+      "sha256": "d98ec8e2d602941efe9305acaf824ad12de2a78077da415ad84d06f31b110bf4"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter14/verify.txt": {
+      "sha256": "9293188bed04a0ce0d20f3b182132375a6e06d5b75757463c4b6ca4f82a5acaf"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/AggregateReadBenchmarks-console.log": {
+      "sha256": "a8ab0a7722c9272234d1cb0f0d21ccc477dcc91163446b494b2a1de43a05fb4e"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/AggregateReadBenchmarks-report.csv": {
+      "sha256": "6cd8516d81a0f62bba0a7ddbe986b0a35185232fd9c62e477ee2b3fd2db35bd0"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/CommitBenchmarks-console.log": {
+      "sha256": "05dd25d38cb0f669ed0c8bafc3f5ecea81c238242d8ba6ffd0e339761a8c21b6"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/CommitBenchmarks-report.csv": {
+      "sha256": "b6b186bad385c7dd2eec008d8fdc7675970e02d2f9ece3e130798404f72e9f21"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/LineReadBenchmarks-console.log": {
+      "sha256": "4d8f1a44876272ef1887e8ae38e34d2e0d94a70145ba74d77b3a78af818bb116"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/LineReadBenchmarks-report.csv": {
+      "sha256": "13952dfa8ad53235155a5cc1883790689fa609e4a3d73062cb03bf34ab3a3e51"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/PointReadBenchmarks-console.log": {
+      "sha256": "31f3f87be5075343ee63a5d2db756b2a8e2630f195b17f114d07e3ff738d3211"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/PointReadBenchmarks-report.csv": {
+      "sha256": "5cede87271b1e0bbe6f87d2f014c1dce964b754eb0e32bbd945d23aaa36d15d1"
+    },
+    "evidence/artifacts/a/ch14-ch18-replay/chapter18/verify.txt": {
+      "sha256": "237471efa829d486f6042475098a358f486e8124b154b08ff42b4686e913f06f"
     }
   }
 }

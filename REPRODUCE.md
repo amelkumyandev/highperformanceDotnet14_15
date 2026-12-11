@@ -216,6 +216,71 @@ For the separate optimized inlining capture, set `DOTNET_TieredCompilation=0` an
 
 [Inlining evidence](evidence/index/chapter-03.md#benchmark-result-table-3-1) · [Window and value evidence](evidence/index/chapter-05.md#benchmark-result-table-5-5) · [Rental evidence](evidence/index/chapter-08.md#benchmark-result-table-8-9) · [Field-order evidence](evidence/index/chapter-11.md#benchmark-result-table-11-3)
 
+## Reproduce the Chapter 14 and Chapter 18 comparisons
+
+Use the PowerShell 7 session and pinned SDK directory `$sdk` from the toolchain section. Both projects use SDK 11.0.100, C# 15, `net11.0`, and Release builds with locked dependencies. The runners pass `--fx-version 11.0.0`, and the environment below disables runtime roll-forward. Clone to a short, comma-free path outside the earlier worked example so the generated Chapter 18 benchmark executables can load SqlClient's native library. [Microsoft's SDK selection reference](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$comparisonRoot = Join-Path $env:USERPROFILE ('hpa' + (New-Guid).ToString('N').Substring(0,6))
+$comparisonRepo = Join-Path $comparisonRoot 'book'
+$comparisonRevision = 'd227f4fff078b756976daf2a8110a2948b994ce0'
+$comparisonEvidence = Join-Path $comparisonRoot 'results'
+New-Item -ItemType Directory -Path $comparisonRoot, $comparisonEvidence | Out-Null
+git clone 'https://github.com/amelkumyandev/highperformanceDotnet14_15.git' $comparisonRepo
+if ($LASTEXITCODE) { throw 'Clone failed.' }
+Set-Location $comparisonRepo
+git switch --detach $comparisonRevision
+if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $comparisonRevision) { throw 'Wrong revision.' }
+if (git status --porcelain) { throw 'Expected a clean checkout.' }
+
+$env:DOTNET_ROOT = $sdk
+$env:DOTNET_ROOT_X64 = $sdk
+$env:DOTNET_ROLL_FORWARD = 'Disable'
+$env:Path = "$sdk;$env:Path"
+if ((dotnet --version) -ne '11.0.100') { throw 'Wrong SDK.' }
+dotnet --list-runtimes | Tee-Object (Join-Path $comparisonEvidence 'runtimes.txt')
+```
+
+### Chapter 14. HTTP concurrency and staged CPU work
+
+Benchmark Result Tables 14-6 through 14-9 use the same 96-item HTTP fixture. The runner verifies the received bytes and compression output, runs `IoBenchmarks` and `MixedBenchmarks`, and then collects the instrumented observations. The BenchmarkDotNet jobs use three launches, four warm-ups, ten measured iterations, and a 200 ms iteration target. The separate instrumented pass uses four warm-up and 20 recorded batches per case. [Chapter 14 runner](src/recipes/Chapter14/WorkloadComparison/Run-Comparison.ps1) · [Chapter 14 evidence](evidence/index/chapter-14.md#compare-concurrency-and-cpu-parallelism)
+
+```powershell
+$chapter14 = Join-Path $comparisonEvidence 'chapter14'
+& './src/recipes/Chapter14/WorkloadComparison/Run-Comparison.ps1' -Artifacts $chapter14
+```
+
+### Chapter 18. EF Core, Dapper, and ADO.NET
+
+Use SQL Server 2025 Express LocalDB and `sqlcmd` on Windows x64. The measured fixture used LocalDB 17.0.4025.3. The setup targets the dedicated `HPNetChapter18` database. The runner verifies read results and commit and rollback behavior before running the four suites for Benchmark Result Tables 18-4 through 18-7. Each case uses three launches, four warm-ups, and ten measured iterations. The three read jobs use a 100 ms iteration target. The commit job uses 32 invocations per iteration and an unroll factor of one. [Microsoft's LocalDB guide](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb?view=sql-server-ver17) · [Chapter 18 runner](src/recipes/Chapter18/DataAccessComparison/Run-Comparison.ps1) · [Chapter 18 evidence](evidence/index/chapter-18.md#ef-core-dapper-and-adonet-comparison)
+
+```powershell
+if ((& SqlLocalDB info) -notcontains 'HPNetChapter18') {
+    SqlLocalDB create HPNetChapter18 17.0
+    if ($LASTEXITCODE) { throw 'LocalDB creation failed.' }
+}
+SqlLocalDB start HPNetChapter18
+if ($LASTEXITCODE) { throw 'LocalDB start failed.' }
+sqlcmd -S '(localdb)\HPNetChapter18' -E -C -b -i 'src/recipes/Chapter18/setup.sql'
+if ($LASTEXITCODE) { throw 'LocalDB setup failed.' }
+
+$chapter18 = Join-Path $comparisonEvidence 'chapter18'
+& './src/recipes/Chapter18/DataAccessComparison/Run-Comparison.ps1' -Artifacts $chapter18
+```
+
+For each job, open the raw CSV under its `results` directory. Keep its `console.log` and the top-level `verify.txt`. Keep Chapter 14's `observations.csv` with the latency, throughput, and CPU results. Compare the case and its settings before comparing the new timings to the book. [Fresh-clone verification](evidence/index/appendix-a.md#chapter-14-and-chapter-18-reproduction)
+
+```powershell
+foreach ($suite in 'Io', 'Mixed') {
+    $csv = Join-Path $chapter14 "$suite/results/${suite}Benchmarks-report.csv"
+    Import-Csv $csv | Select-Object Method, Mean, Error, StdDev, Allocated
+}
+foreach ($suite in 'PointRead', 'AggregateRead', 'LineRead', 'Commit') {
+    $csv = Join-Path $chapter18 "$suite/results/${suite}Benchmarks-report.csv"
+    Import-Csv $csv | Select-Object Method, Rows, Mean, Error, StdDev, Allocated
+}
+```
 ## Chapter commands
 
 | Chapter at the companion revision | Procedures |
@@ -233,11 +298,11 @@ For the separate optimized inlining capture, set `DOTNET_TieredCompilation=0` an
 | [Chapter 11. Account for CPU and Memory Limits](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-11-account-for-cpu-and-memory-limits) | Memory layout, SIMD and retained layouts |
 | [Chapter 12. Quantify Async Costs and ThreadPool Behavior](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-12-quantify-async-costs-and-threadpool-behavior) | Default and opt-in compiler settings on the same runtime, traces and heaps |
 | [Chapter 13. Make CPU Parallelism Pay for Itself](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-13-make-cpu-parallelism-pay-for-itself) | CPU partitioning and false-sharing benchmarks, plus live heaps |
-| [Chapter 14. Coordinate Concurrency Under Load](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-14-coordinate-concurrency-under-load) | Reservations, bounded channels and heap captures |
+| [Chapter 14. Coordinate Concurrency Under Load](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-14-coordinate-concurrency-under-load) | Reservations, bounded channels and heap captures. [Replay the HTTP and mixed comparisons](#chapter-14-http-concurrency-and-staged-cpu-work) |
 | [Chapter 15. Cross the Native Boundary Deliberately](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/774585b1744f26e3540761d9cab05e00052d9b06/README.md#chapter-15-cross-the-native-boundary-deliberately) | Native DLL build, interop benchmarks and heaps |
 | [Chapter 16. Move Data Through Files, Sockets, and Pipelines](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/2db28f3674e886eecf9e90cda5db4c7bdab3568a/README.md#chapter-16-move-data-through-files-sockets-and-pipelines) | Pipeline, compression and connection settings with heap captures |
 | [Chapter 17. Build a Measurable ASP.NET Core Request Path](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/8e46a6ed184eb8a7ca70a5006822dcb27a4f6581/README.md#chapter-17-build-a-measurable-aspnet-core-request-path) | Real request bursts, protocol setup and buffer heaps |
-| [Chapter 18. Measure Data Access Where It Executes](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196/README.md#chapter-18-measure-data-access-where-it-executes) | SQL Server LocalDB setup, plan replay, benchmarks and heaps |
+| [Chapter 18. Measure Data Access Where It Executes](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196/README.md#chapter-18-measure-data-access-where-it-executes) | SQL Server LocalDB setup, plan replay, benchmarks and heaps. [Replay the data-access comparison](#chapter-18-ef-core-dapper-and-adonet) |
 | [Chapter 19. Control Latency Across Service Boundaries](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4afc00f1d4fecacd9ddbd47181ed6610fa77341f/README.md#chapter-19-control-latency-across-service-boundaries) | Local RabbitMQ setup, cache/retry/broker benchmarks and heaps |
 | [Chapter 20. Investigate a Production Regression](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/b1dc1689d554948b9486d4f43716c39d8e2fdc19/README.md#chapter-20-investigate-a-production-regression) | Regression and sampling benchmarks, EventPipe and heap captures |
 | [Chapter 21. Case Studies and Decisions Under Load](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/fa22fcdccf73cae581a76f65c0b59812b2c9f7cd/README.md#chapter-21-case-studies-and-decisions-under-load) | SignalR, codecs, transports, search and heap captures |
