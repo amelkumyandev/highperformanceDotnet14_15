@@ -13,11 +13,14 @@ dotnet build HighPerformanceDotNet.slnx -c Release
 
 ## Chapter 1. Decide What Performance Means for the System
 
-The operating budget exercise evaluates goodput, deadline compliance, and CPU headroom using an illustrative service window.
+The operating budget worksheet counts every distinct event that becomes durable during the 10-second window for goodput. Deadline compliance follows the distinct valid events first offered during that window until their own deadlines, including deadlines after the window closes. An initial send plus three retries is four attempts for the same event ID. [Microsoft’s retry pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry)
 
 ```sh
 dotnet run --project src/recipes/Chapter01/OperatingBudget -c Release
+dotnet run --project src/recipes/Chapter01/OperatingBudget -c Release -- --more-completions
 ```
+
+The second invocation changes the durable completion count in the window from 7,950 to 8,050. It holds the offered cohort of 8,000 events and the 7,920 on-time outcomes fixed. The CPU inputs are illustrative. For a live comparison, sum the changes in the process CPU metric’s user and system modes over the observation window, and sample its working set separately. [Microsoft’s .NET runtime metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-runtime)
 
 The queueing model compares a client that submits after each completion with one that submits at fixed intervals. It uses simulated time and reports how much work finishes by the cutoff and how long requests take after the queue drains.
 

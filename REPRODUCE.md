@@ -186,7 +186,7 @@ Copy-Item (Join-Path $caseBuild 'bin/Release/net11.0/CaseStudyBenchmarks.runtime
 
 | Chapter at the companion revision | Procedures |
 | --- | --- |
-| [Chapter 1. Decide What Performance Means for the System](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-1-decide-what-performance-means-for-the-system) | Deterministic operating budget and arrival model |
+| [Chapter 1. Decide What Performance Means for the System](README.md#chapter-1-decide-what-performance-means-for-the-system) | Both deterministic operating-budget cases and the arrival model |
 | [Chapter 2. Build Experiments That Survive Repetition](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-2-build-experiments-that-survive-repetition) | Parsing benchmark and startup processes |
 | [Chapter 3. Follow C# From Source to Machine Code](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-3-follow-c-from-source-to-machine-code) | IL and JIT diagnostic commands |
 | [Chapter 4. Revisit the Cost of Abstraction](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-4-revisit-the-cost-of-abstraction) | Array, boxing and escape benchmarks, plus the retained boxes |
