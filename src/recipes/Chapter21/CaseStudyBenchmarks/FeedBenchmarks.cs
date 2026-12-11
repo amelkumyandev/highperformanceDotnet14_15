@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net;
+using System.Net.Sockets;
 using System.Threading.Channels;
 using BenchmarkDotNet.Attributes;
 using Microsoft.AspNetCore.Builder;
@@ -41,6 +42,51 @@ public class FeedBenchmarks
             }
         }
     }
+
+    internal static async Task VerifyCleanupAsync()
+    {
+        using var startup = new CancellationTokenSource();
+        HubConnection? connected = null;
+        Uri? endpoint = null;
+        try
+        {
+            await using var unexpected = await FeedFixture.OpenAsync(startup.Token, (client, url) =>
+            {
+                connected = client;
+                endpoint = url;
+                startup.Cancel();
+            });
+            throw new InvalidOperationException("The partial startup should have been canceled.");
+        }
+        catch (OperationCanceledException) when (startup.IsCancellationRequested)
+        {
+        }
+        if (connected?.State != HubConnectionState.Disconnected || endpoint is null)
+            throw new InvalidOperationException("Partial startup left a connection open.");
+        using var socket = new TcpClient();
+        using var probe = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        try
+        {
+            await socket.ConnectAsync(endpoint.Host, endpoint.Port, probe.Token);
+            throw new InvalidOperationException("Partial startup left the listener open.");
+        }
+        catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
+        {
+        }
+
+        await using var fixture = await FeedFixture.OpenAsync();
+        using var wave = new CancellationTokenSource();
+        try
+        {
+            await fixture.SendAsync(BoundedChannelFullMode.Wait, wave.Token, readersStarted: wave.Cancel);
+            throw new InvalidOperationException("The feed wave should have been canceled.");
+        }
+        catch (OperationCanceledException) when (wave.IsCancellationRequested)
+        {
+        }
+        var recovered = await fixture.SendAsync(BoundedChannelFullMode.Wait);
+        Console.WriteLine($"FEED-CLEANUP partial-start=disconnected listener=closed canceled-wave=joined recovered-fast={recovered.Fast} recovered-slow={recovered.Slow}");
+    }
 }
 
 public sealed record FeedResult(int Fast, int Slow, int Dropped, int LastSlow, double FastMilliseconds);
@@ -58,7 +104,8 @@ internal sealed class FeedFixture(WebApplication app, HubConnection fast, HubCon
     private const int SlowDelayMilliseconds = 5;
     private static readonly Reading[] Events = Reading.Create(FastCapacity);
 
-    internal static async Task<FeedFixture> OpenAsync()
+    internal static async Task<FeedFixture> OpenAsync(CancellationToken token = default,
+        Action<HubConnection, Uri>? firstConnected = null)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
@@ -67,17 +114,28 @@ internal sealed class FeedFixture(WebApplication app, HubConnection fast, HubCon
         builder.Services.AddSignalR();
         var app = builder.Build();
         app.MapHub<CaseFeedHub>("/feed", options => options.Transports = HttpTransportType.WebSockets);
-        await app.StartAsync();
-        var url = new Uri(new Uri(app.Urls.Single()), "feed");
-        var fast = await ConnectAsync(url, delayMilliseconds: 0);
-        var slow = await ConnectAsync(url, delayMilliseconds: SlowDelayMilliseconds);
-        var hub = app.Services.GetRequiredService<IHubContext<CaseFeedHub>>();
-        return new FeedFixture(app, fast, slow,
-            hub.Clients.Client(await fast.InvokeAsync<string>("ConnectionKey")),
-            hub.Clients.Client(await slow.InvokeAsync<string>("ConnectionKey")));
+        HubConnection? fast = null;
+        HubConnection? slow = null;
+        try
+        {
+            await app.StartAsync(token);
+            var url = new Uri(new Uri(app.Urls.Single()), "feed");
+            fast = await ConnectAsync(url, delayMilliseconds: 0, token);
+            firstConnected?.Invoke(fast, url);
+            slow = await ConnectAsync(url, delayMilliseconds: SlowDelayMilliseconds, token);
+            var hub = app.Services.GetRequiredService<IHubContext<CaseFeedHub>>();
+            return new FeedFixture(app, fast, slow,
+                hub.Clients.Client(await fast.InvokeAsync<string>("ConnectionKey", token)),
+                hub.Clients.Client(await slow.InvokeAsync<string>("ConnectionKey", token)));
+        }
+        catch
+        {
+            await CloseAsync(app, fast, slow);
+            throw;
+        }
     }
 
-    private static async Task<HubConnection> ConnectAsync(Uri address, int delayMilliseconds)
+    private static async Task<HubConnection> ConnectAsync(Uri address, int delayMilliseconds, CancellationToken token)
     {
         var client = new HubConnectionBuilder()
             .WithUrl(address, options => options.Transports = HttpTransportType.WebSockets).Build();
@@ -89,35 +147,32 @@ internal sealed class FeedFixture(WebApplication app, HubConnection fast, HubCon
                 await Task.Delay(delayMilliseconds);
             return record.Sequence;
         });
-        await client.StartAsync();
-        return client;
+        try
+        {
+            await client.StartAsync(token);
+            return client;
+        }
+        catch
+        {
+            await client.DisposeAsync();
+            throw;
+        }
     }
 
-    internal async Task<FeedResult> SendAsync(BoundedChannelFullMode policy)
+    internal async Task<FeedResult> SendAsync(BoundedChannelFullMode policy,
+        CancellationToken token = default, Action? readersStarted = null)
     {
         var dropped = new List<int>();
         var fastQueue = Channel.CreateBounded<Reading>(Options(FastCapacity, BoundedChannelFullMode.Wait));
         var slowQueue = Channel.CreateBounded<Reading>(Options(SlowCapacity, policy),
             record => dropped.Add(record.Sequence));
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+        deadline.CancelAfter(TimeSpan.FromSeconds(10));
         long start = Stopwatch.GetTimestamp();
-        var fastTask = SendQueueAsync(fastQueue.Reader, fastProxy, start, deadline.Token);
-        var slowTask = SendQueueAsync(slowQueue.Reader, slowProxy, start, deadline.Token);
-        try
-        {
-            foreach (var record in Events)
-            {
-                await fastQueue.Writer.WriteAsync(record, deadline.Token);
-                await slowQueue.Writer.WriteAsync(record, deadline.Token);
-            }
-        }
-        finally
-        {
-            fastQueue.Writer.TryComplete();
-            slowQueue.Writer.TryComplete();
-        }
-
-        await Task.WhenAll(fastTask, slowTask);
+        var fastTask = SendQueueAsync(fastQueue.Reader, fastProxy, start, deadline);
+        var slowTask = SendQueueAsync(slowQueue.Reader, slowProxy, start, deadline);
+        var producer = ProduceAsync();
+        await Task.WhenAll(producer, fastTask, slowTask);
         var f = await fastTask;
         var s = await slowTask;
         var all = Events.Select(r => r.Sequence);
@@ -126,6 +181,29 @@ internal sealed class FeedFixture(WebApplication app, HubConnection fast, HubCon
             (policy == BoundedChannelFullMode.Wait && dropped.Count != 0))
             throw new InvalidOperationException("SignalR acknowledgments and skips do not reconcile.");
         return new FeedResult(f.Ids.Count, s.Ids.Count, dropped.Count, s.Ids[^1], f.LastMilliseconds);
+
+        async Task ProduceAsync()
+        {
+            try
+            {
+                readersStarted?.Invoke();
+                foreach (var record in Events)
+                {
+                    await fastQueue.Writer.WriteAsync(record, deadline.Token);
+                    await slowQueue.Writer.WriteAsync(record, deadline.Token);
+                }
+            }
+            catch
+            {
+                await deadline.CancelAsync();
+                throw;
+            }
+            finally
+            {
+                fastQueue.Writer.TryComplete();
+                slowQueue.Writer.TryComplete();
+            }
+        }
     }
 
     private static BoundedChannelOptions Options(int capacity, BoundedChannelFullMode mode) => new(capacity)
@@ -137,26 +215,48 @@ internal sealed class FeedFixture(WebApplication app, HubConnection fast, HubCon
     };
 
     private static async Task<(List<int> Ids, double LastMilliseconds)> SendQueueAsync(
-        ChannelReader<Reading> queue, ISingleClientProxy client, long start, CancellationToken token)
+        ChannelReader<Reading> queue, ISingleClientProxy client, long start, CancellationTokenSource deadline)
     {
         var ids = new List<int>();
         double last = 0;
-        await foreach (var record in queue.ReadAllAsync(token))
+        try
         {
-            int ack = await client.InvokeAsync<int>("Read", record, token);
-            if (ack != record.Sequence)
-                throw new InvalidDataException("SignalR client acknowledged a different reading.");
-            ids.Add(ack);
-            last = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            await foreach (var record in queue.ReadAllAsync(deadline.Token))
+            {
+                int ack = await client.InvokeAsync<int>("Read", record, deadline.Token);
+                if (ack != record.Sequence)
+                    throw new InvalidDataException("SignalR client acknowledged a different reading.");
+                ids.Add(ack);
+                last = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            }
+        }
+        catch
+        {
+            await deadline.CancelAsync();
+            throw;
         }
         return (ids, last);
     }
 
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync() => CloseAsync(app, fast, slow);
+
+    private static async ValueTask CloseAsync(WebApplication app, HubConnection? fast, HubConnection? slow)
     {
-        await fast.DisposeAsync();
-        await slow.DisposeAsync();
-        await app.StopAsync();
-        await app.DisposeAsync();
+        try
+        {
+            await Task.WhenAll(fast?.DisposeAsync().AsTask() ?? Task.CompletedTask,
+                slow?.DisposeAsync().AsTask() ?? Task.CompletedTask);
+        }
+        finally
+        {
+            try
+            {
+                await app.StopAsync();
+            }
+            finally
+            {
+                await app.DisposeAsync();
+            }
+        }
     }
 }

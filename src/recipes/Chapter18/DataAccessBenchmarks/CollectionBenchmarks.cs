@@ -15,6 +15,7 @@ public class CollectionBenchmarks
     [GlobalSetup]
     public async Task SetUpAsync()
     {
+        await ChapterDb.PrintEnvironmentAsync(print: false);
         ids = MakeIds(Count);
         options = ChapterDb.Options();
         Check(ids, await PaddedScalars());

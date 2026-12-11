@@ -34,6 +34,8 @@ dotnet --list-runtimes | Tee-Object (Join-Path $evidence 'runtimes.txt')
 
 Clone the measured revision, build in Release and run the fixture verifier. The verifier checks exact round-trip outputs, HTTP streaming, SignalR sequence accounting and delimiter results. The two timed streaming paths listen locally. RabbitMQ is needed for the separate `--flow` probe in Chapter 21.
 
+The worked run below retains its original revision. Use the updated companion commands for the [Chapter 6 runtime gate](README.md#chapter-6-choose-jit-readytorun-or-native-aot), [Chapter 18 commit check](README.md#chapter-18-measure-data-access-where-it-executes), and [Chapter 21 shutdown checks and revised SignalR timings](README.md#chapter-21-case-studies-and-decisions-under-load).
+
 ```powershell
 $revision = 'fa22fcdccf73cae581a76f65c0b59812b2c9f7cd'
 git clone 'https://github.com/amelkumyandev/highperformanceDotnet14_15.git' $repo

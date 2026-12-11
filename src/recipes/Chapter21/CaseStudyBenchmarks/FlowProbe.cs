@@ -7,7 +7,7 @@ using RabbitMQ.Client;
 
 internal static class FlowProbe
 {
-    internal static async Task RunAsync(string journalPath)
+    internal static async Task RunAsync(string journalPath, bool cancelAfterFirstConfirm = false)
     {
         const int capacity = 2;
         var source = Reading.Create(8);
@@ -35,27 +35,35 @@ internal static class FlowProbe
             FullMode = BoundedChannelFullMode.Wait
         });
 
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(token);
         await using (var journal = new FileStream(journalPath, FileMode.CreateNew, FileAccess.Write,
                          FileShare.Read, bufferSize: 4096, useAsync: true))
         {
             await intake.Writer.WriteAsync(source[0], token);
             await intake.Writer.WriteAsync(source[1], token);
-            var waiting = intake.Writer.WriteAsync(source[2], token);
+            var waiting = intake.Writer.WriteAsync(source[2], stop.Token);
             if (waiting.IsCompleted)
                 throw new InvalidOperationException("Expected intake to pause while the journal reader was stopped.");
 
-            var stage = PersistAndPublishAsync(intake.Reader, journal, publisher, queue.QueueName, token);
+            var stage = PersistAndPublishAsync(intake.Reader, journal, publisher, queue.QueueName, stop,
+                cancelAfterFirstConfirm);
+            var producer = ProduceAsync(waiting, intake.Writer, source, stop);
             try
             {
-                await waiting;
-                foreach (var reading in source.Skip(3))
-                    await intake.Writer.WriteAsync(reading, token);
+                await Task.WhenAll(producer, stage);
             }
-            finally
+            catch (OperationCanceledException) when (cancelAfterFirstConfirm && stop.IsCancellationRequested &&
+                                                      !token.IsCancellationRequested)
             {
-                intake.Writer.TryComplete();
             }
-            await stage;
+        }
+        if (cancelAfterFirstConfirm)
+        {
+            await CheckJournalAsync(journalPath, [source[0]], token);
+            if (await consumer.MessageCountAsync(queue.QueueName, token) != 1)
+                throw new InvalidDataException("Cancellation did not leave exactly one confirmed message.");
+            Console.WriteLine("FLOW-CLEANUP stage=joined journal-prefix=1 confirmed=1 ready=1");
+            return;
         }
         await CheckJournalAsync(journalPath, source, token);
         uint ready = await consumer.MessageCountAsync(queue.QueueName, token);
@@ -86,19 +94,50 @@ internal static class FlowProbe
             $"FLOW redelivered=1 flag=True acknowledged={delivery.Length} ready=0 grpc-slow={read} configured-delay-ms=5 elapsed-ms={clock.Elapsed.TotalMilliseconds:F3}"));
     }
 
+    private static async Task ProduceAsync(ValueTask waiting, ChannelWriter<Reading> writer,
+        Reading[] source, CancellationTokenSource stop)
+    {
+        try
+        {
+            await waiting;
+            foreach (var reading in source.Skip(3))
+                await writer.WriteAsync(reading, stop.Token);
+        }
+        catch
+        {
+            await stop.CancelAsync();
+            throw;
+        }
+        finally
+        {
+            writer.TryComplete();
+        }
+    }
+
     private static async Task PersistAndPublishAsync(ChannelReader<Reading> intake, FileStream journal,
-        IChannel publisher, string queue, CancellationToken token)
+        IChannel publisher, string queue, CancellationTokenSource stop, bool cancelAfterFirstConfirm)
     {
         byte[] prefix = new byte[sizeof(int)];
         var properties = new BasicProperties { Persistent = false };
-        await foreach (var reading in intake.ReadAllAsync(token))
+        try
         {
-            byte[] body = reading.ToWire().ToByteArray();
-            BinaryPrimitives.WriteInt32LittleEndian(prefix, body.Length);
-            await journal.WriteAsync(prefix, token);
-            await journal.WriteAsync(body, token);
-            journal.Flush(flushToDisk: true);
-            await publisher.BasicPublishAsync("", queue, mandatory: true, properties, body, token);
+            await foreach (var reading in intake.ReadAllAsync(stop.Token))
+            {
+                byte[] body = reading.ToWire().ToByteArray();
+                BinaryPrimitives.WriteInt32LittleEndian(prefix, body.Length);
+                await journal.WriteAsync(prefix, stop.Token);
+                await journal.WriteAsync(body, stop.Token);
+                journal.Flush(flushToDisk: true);
+                await publisher.BasicPublishAsync("", queue, mandatory: true, properties, body, stop.Token);
+                if (cancelAfterFirstConfirm)
+                    await stop.CancelAsync();
+                stop.Token.ThrowIfCancellationRequested();
+            }
+        }
+        catch
+        {
+            await stop.CancelAsync();
+            throw;
         }
     }
 

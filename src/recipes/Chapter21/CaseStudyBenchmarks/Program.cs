@@ -6,6 +6,7 @@ if (args is ["--verify"])
     SearchBenchmarks.Verify();
     await TransportBenchmarks.VerifyAsync();
     await FeedBenchmarks.VerifyAsync();
+    await FeedBenchmarks.VerifyCleanupAsync();
     return;
 }
 
@@ -21,9 +22,9 @@ if (args is ["--feed-sample"])
     return;
 }
 
-if (args is ["--flow", var path])
+if (args is ["--flow" or "--verify-flow-cancellation", var path])
 {
-    await FlowProbe.RunAsync(path);
+    await FlowProbe.RunAsync(path, cancelAfterFirstConfirm: args[0] == "--verify-flow-cancellation");
     return;
 }
 

@@ -1,18 +1,21 @@
 using System.Diagnostics;
 using System.Globalization;
 
-if (args.Length < 3 || !int.TryParse(args[0], CultureInfo.InvariantCulture, out int rounds)
-    || rounds < 1 || rounds > 100)
+const string coreLibraryBuild = "11.0.26.53018";
+
+if (args.Length < 4 || !int.TryParse(args[0], CultureInfo.InvariantCulture, out int rounds)
+    || rounds < 1 || rounds > 100 || !File.Exists(Path.Combine(args[2], "dotnet.exe")))
 {
-    Console.Error.WriteLine("Usage: DeploymentBenchmarks <rounds> <output.csv> <mode=path> [mode=path ...]");
+    Console.Error.WriteLine("Usage: DeploymentBenchmarks <rounds> <output.csv> <isolated-dotnet-root> <mode=path> [mode=path ...]");
     return 2;
 }
 
+string dotnetRoot = Path.GetFullPath(args[2]);
 var deployments = new List<Deployment>();
-foreach (string argument in args.Skip(2))
+foreach (string argument in args.Skip(3))
 {
     string[] pair = argument.Split('=', 2);
-    if (pair.Length != 2 || pair[0].Length == 0 || pair[0].Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-')
+    if (pair.Length != 2 || pair[0] is not ("FDD-JIT" or "SCD-JIT" or "SCD-R2R" or "NativeAOT")
         || !File.Exists(pair[1]) || deployments.Any(d => d.Name == pair[0]))
     {
         Console.Error.WriteLine($"Invalid or duplicate deployment: {argument}");
@@ -28,17 +31,18 @@ for (int round = 0; round < rounds; round++)
     {
         // Rotate the first deployment so every mode runs in each position over a full cycle.
         Deployment deployment = deployments[(round + index) % deployments.Count];
-        results.Add(await MeasureAsync(deployment, round + 1));
+        string expected = $"RUNTIME .NET 11.0.0 build={coreLibraryBuild} X64 dynamic-code={deployment.Name != "NativeAOT"}";
+        results.Add(await MeasureAsync(deployment, round + 1, dotnetRoot, expected));
     }
 }
 
-await using (var report = new StreamWriter(args[1]))
+await using (var report = new StreamWriter(new FileStream(args[1], FileMode.CreateNew, FileAccess.Write)))
 {
-    await report.WriteLineAsync("Mode,Round,ReadinessMs,FirstResultMs,ReadyWorkingSetBytes,WarmOps,WarmMs,WarmChecksum");
+    await report.WriteLineAsync("Mode,Round,ReadinessMs,FirstResultMs,ReadyWorkingSetBytes,WarmOps,WarmMs,WarmChecksum,RuntimeIdentity");
     foreach (Observation observation in results)
     {
         await report.WriteLineAsync(FormattableString.Invariant(
-            $"{observation.Mode},{observation.Round},{observation.ReadinessMs:F6},{observation.FirstResultMs:F6},{observation.WorkingSetBytes},50000,{observation.WarmMs:F6},26400000"));
+            $"{observation.Mode},{observation.Round},{observation.ReadinessMs:F6},{observation.FirstResultMs:F6},{observation.WorkingSetBytes},50000,{observation.WarmMs:F6},26400000,{observation.Runtime}"));
     }
 }
 
@@ -56,15 +60,10 @@ foreach (IGrouping<string, Observation> group in results.GroupBy(item => item.Mo
 }
 Console.WriteLine();
 foreach (IGrouping<string, Observation> group in results.GroupBy(item => item.Mode))
-{
-    string[] runtimes = group.Select(o => o.Runtime).Distinct().ToArray();
-    if (runtimes.Length != 1)
-        throw new InvalidDataException($"{group.Key} ran with varied runtime identities.");
-    Console.WriteLine($"{group.Key,-18} {runtimes[0]}");
-}
+    Console.WriteLine($"{group.Key,-18} {group.First().Runtime}");
 return 0;
 
-static async Task<Observation> MeasureAsync(Deployment deployment, int round)
+static async Task<Observation> MeasureAsync(Deployment deployment, int round, string dotnetRoot, string expected)
 {
     var startInfo = new ProcessStartInfo(deployment.Executable)
     {
@@ -74,6 +73,15 @@ static async Task<Observation> MeasureAsync(Deployment deployment, int round)
         RedirectStandardOutput = true,
         CreateNoWindow = true,
     };
+    foreach (string name in startInfo.Environment.Keys.ToArray())
+    {
+        if (name.StartsWith("DOTNET_", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("COMPlus_", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("CORECLR_", StringComparison.OrdinalIgnoreCase))
+            startInfo.Environment.Remove(name);
+    }
+    startInfo.Environment["DOTNET_ROOT_X64"] = dotnetRoot;
+    startInfo.Environment["DOTNET_ROLL_FORWARD"] = "Disable";
 
     using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
     long started = Stopwatch.GetTimestamp();
@@ -104,8 +112,8 @@ static async Task<Observation> MeasureAsync(Deployment deployment, int round)
             throw new InvalidDataException($"{deployment.Name} returned an invalid warm result.");
 
         string? runtime = await process.StandardOutput.ReadLineAsync(timeout.Token);
-        if (runtime is null || !runtime.StartsWith("RUNTIME ", StringComparison.Ordinal))
-            throw new InvalidDataException($"{deployment.Name} did not report its runtime.");
+        if (runtime != expected)
+            throw new InvalidDataException($"{deployment.Name} reported '{runtime}'. Expected '{expected}'.");
 
         process.StandardInput.WriteLine("EXIT");
         await process.WaitForExitAsync(timeout.Token);
@@ -119,7 +127,10 @@ static async Task<Observation> MeasureAsync(Deployment deployment, int round)
         try
         {
             if (!process.HasExited)
+            {
                 process.Kill();
+                await process.WaitForExitAsync();
+            }
         }
         catch (InvalidOperationException) when (process.HasExited)
         {

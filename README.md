@@ -127,25 +127,18 @@ In a second terminal, run `dotnet-dump collect -p <PID> --type Heap -o <file>` w
 
 ## Chapter 6. Choose JIT, ReadyToRun, or Native AOT
 
-`DeploymentWorker` deserializes and totals a small source-generated JSON batch. `DeploymentBenchmarks` starts the actual published executables, checks their results, rotates the run order and exports per-launch observations to CSV.
+`DeploymentWorker` deserializes and totals a small source-generated JSON batch. `DeploymentBenchmarks` starts the actual published executables, checks their results, rotates the run order, and verifies the .NET 11 servicing build before exporting any results. The per-launch CSV records that identity alongside the timings. A fresh process can use the host's existing filesystem cache.
 
-On Windows x64, run the following from the repository root. Native AOT requires the supported Visual Studio C++ workload and Windows SDK. Use SDK 11.0.100 with the net11.0 projects and runtime 11.0.0 for all four deployment modes. [Microsoft’s Native AOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
+On Windows x64, install SDK 11.0.100 into an isolated directory as shown in the reproduction guide. Native AOT requires the supported Visual Studio C++ workload and Windows SDK. The script creates a fresh output folder and checks .NET 11.0.0 build 11.0.26.53018. It pins the framework-dependent apphost to that SDK's shared runtime for the experiment. Self-contained JIT, ReadyToRun, and Native AOT use their published runtime components. [Microsoft’s Native AOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/) · [Microsoft’s runtime selection reference](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
 
 ```powershell
-$worker = 'src/recipes/Chapter06/DeploymentWorker'
-$bench = 'src/recipes/Chapter06/DeploymentBenchmarks'
-$destination = Join-Path $env:TEMP 'hpnet-deployment'
-dotnet publish $worker -c Release -r win-x64 --self-contained false -o "$destination/fdd"
-dotnet publish $worker -c Release -r win-x64 --self-contained true -o "$destination/scd"
-dotnet publish $worker -c Release -r win-x64 --self-contained true `
-  -p:PublishReadyToRun=true -o "$destination/r2r"
-dotnet publish $worker -c Release -r win-x64 -p:PublishAot=true -o "$destination/aot"
-dotnet run --project $bench -c Release -- 8 "$destination/benchmark.csv" `
-  "FDD-JIT=$destination/fdd/DeploymentWorker.exe" "SCD-JIT=$destination/scd/DeploymentWorker.exe" `
-  "SCD-R2R=$destination/r2r/DeploymentWorker.exe" "NativeAOT=$destination/aot/DeploymentWorker.exe"
+$dotnetRoot = $env:DOTNET_ROOT_X64  # Directory of the isolated SDK from REPRODUCE.md
+$destination = Join-Path $env:TEMP ('hpnet-deployment-' + (New-Guid).ToString('N'))
+& ./src/recipes/Chapter06/Measure-Deployments.ps1 `
+  -DotNetRoot $dotnetRoot -Output $destination -Rounds 8
 ```
 
-For a separate managed heap capture, start the `scd` or `r2r` worker executable and enter `FIRST` after `READY`. Enter `HOLD` after `FIRST 528`. In a second terminal, use the printed PID with `dotnet-dump collect -p PID --type Heap -o deployment.dmp`, substituting the actual numeric PID. In `dotnet-dump analyze deployment.dmp`, run `name2ee DeploymentWorker.dll DeploymentWorker`, then `dumpclass` with its reported method-table address. Use the address in the `latest` field with `dumpobj` and `gcroot` to check the four-item array. Enter `EXIT` in the worker after the capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+For a separate managed heap capture, start the `SCD-JIT` or `SCD-R2R` worker executable and enter `FIRST` after `READY`. Enter `HOLD` after `FIRST 528`. In a second terminal, use the printed PID with `dotnet-dump collect -p PID --type Heap -o deployment.dmp`, substituting the actual numeric PID. In `dotnet-dump analyze deployment.dmp`, run `name2ee DeploymentWorker.dll DeploymentWorker`, then `dumpclass` with its reported method-table address. Use the address in the `latest` field with `dumpobj` and `gcroot` to check the four-item array. Enter `EXIT` in the worker after the capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
 ## Chapter 7. Explain Where Memory Goes
 
@@ -449,7 +442,7 @@ dotnet run --project $project -c Release --no-build -- --filter "*WriteBenchmark
   --launchCount 3 --warmupCount 4 --iterationCount 10 --invocationCount 8 --unrollFactor 1
 ```
 
-Run `--plans PATH` using the same project to save the actual EF command text, parameters, SQL Server execution plans and logical reads. The write verifier compares all committed rows, checks rollback after a duplicate key, and reports transaction log bytes observed before COMMIT. The timed batch sizes share one 128-row transaction each. [Microsoft’s EF Core performance diagnosis guide](https://learn.microsoft.com/en-us/ef/core/performance/performance-diagnosis)
+Run `--plans PATH` using the same project to save the actual EF command text, parameters, SQL Server execution plans and logical reads. The benchmark setup checks compatibility level 170, SIMPLE recovery, delayed durability disabled, Read Committed Snapshot disabled, and the LocalDB named pipe. The write verifier compares all committed rows and checks rollback after a duplicate key. It also interrupts the caller after a real commit, checks that a rollback failure leaves the original exception intact, and reconciles the 128 rows on a new connection. The timed batch sizes share one 128-row transaction each. [Microsoft’s EF Core performance diagnosis guide](https://learn.microsoft.com/en-us/ef/core/performance/performance-diagnosis) · [Microsoft’s commit outcome guidance](https://learn.microsoft.com/en-us/ef/core/miscellaneous/connection-resiliency#transaction-commit-failure-and-the-idempotency-issue)
 
 For the heap experiment, run `--hold buffered` and `--hold streamed` in separate processes. Capture each printed PID with `dotnet-dump collect -p PID --type Heap -o FILE` from another terminal, then press Enter to release the held rows. The streaming worker verifies the rest of the query after the capture. In SOS, use `dumpheap -stat -type OrderSummary` for the exact DTO type and `name2ee DataAccessBenchmarks.dll ReadLifetimeProbe` followed by `dumpclass METHOD_TABLE` to locate its owner. Trace an individual object with `dumpobj ADDRESS` and `gcroot -nostacks ADDRESS`. Keep raw dumps local. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -550,14 +543,18 @@ foreach ($suite in @('Codec', 'Transport', 'Search')) {
 }
 ```
 
-The first SignalR benchmark waits for every slow-client acknowledgment. The second permits skipped updates on that client while verifying its latest reading and full delivery to the fast client. The feed sample records the fast client's completion and reconciles the slow client's acknowledgments and skipped sequences.
+The first SignalR benchmark waits for every slow-client acknowledgment. The second permits skipped updates on that client while verifying its latest reading and full delivery to the fast client. The feed sample records the fast client's completion and reconciles the slow client's acknowledgments and skipped sequences. The functional verifier cancels a wave after its readers start, verifies recovery with a second wave, and checks that canceling partial startup closes the connected client and listener. [Microsoft’s channels guide](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels)
 
 For the separate intake experiment, start the dedicated RabbitMQ 4.2.2 fixture using the Docker command in [Chapter 19](#chapter-19-control-latency-across-service-boundaries), then use a new journal path. The sample reads back the journal, checks a deliberate requeue and redelivery, drains the queue, and serves those same records over a slow gRPC stream. [Microsoft's RabbitMQ example](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/rabbitmq-event-bus-development-test-environment) · [gRPC performance guidance](https://learn.microsoft.com/en-us/aspnet/core/grpc/performance?view=aspnetcore-11.0)
 
 ```powershell
 $journal = Join-Path $env:TEMP ("reading-" + [guid]::NewGuid() + ".bin")
 dotnet run --project $project -c Release --no-build -- --flow $journal
+$canceled = Join-Path $env:TEMP ("reading-canceled-" + [guid]::NewGuid() + ".bin")
+dotnet run --project $project -c Release --no-build -- --verify-flow-cancellation $canceled
 ```
+
+The cancellation probe stops after the first real publisher confirmation. It joins the producer and journal stage, then checks the single complete journal record and the broker's ready count. [Microsoft’s FileStream.Flush reference](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.flush?view=net-11.0)
 
 For the heap comparison, run `dotnet run --project $project -c Release --no-build -- --hold json` and then `dotnet run --project $project -c Release --no-build -- --hold protobuf` in separate processes. Collect each worker's heap from a second terminal while it waits. Press Enter after collection. [Microsoft's dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 

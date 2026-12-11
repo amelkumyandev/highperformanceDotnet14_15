@@ -30,7 +30,7 @@ internal sealed class ChapterDb(DbContextOptions<ChapterDb> options) : DbContext
             .HasForeignKey(line => line.OrderId);
     }
 
-    internal static async Task PrintEnvironmentAsync()
+    internal static async Task PrintEnvironmentAsync(bool print = true)
     {
         await using var connection = new SqlConnection(ConnectionString);
         await connection.OpenAsync();
@@ -47,10 +47,13 @@ internal sealed class ChapterDb(DbContextOptions<ChapterDb> options) : DbContext
               AND (SELECT COUNT(*) FROM dbo.FixtureVersion WHERE VersionNumber = 1) = 1;
             """, connection);
         await using var read = await command.ExecuteReaderAsync();
-        if (!await read.ReadAsync() || read.GetByte(2) != 170 || read.GetString(4) != "DISABLED" ||
+        if (!await read.ReadAsync() || read.GetByte(2) != 170 || read.GetString(3) != "SIMPLE" ||
+            read.GetString(4) != "DISABLED" || read.GetBoolean(5) || read.GetString(6) != "Named pipe" ||
             read.GetInt32(7) != PartCount || read.GetInt32(8) != OrderCount ||
             read.GetInt32(9) != OrderCount * LinesPerOrder)
             throw new InvalidOperationException("The database does not match the chapter fixture.");
+        if (!print)
+            return;
         Console.WriteLine($"DATABASE version={read.GetString(0)} edition={read.GetString(1)} compatibility={read.GetByte(2)} recovery={read.GetString(3)} delayed-durability={read.GetString(4)} rcsi={read.GetBoolean(5)} transport={read.GetString(6)} parts={read.GetInt32(7)} orders={read.GetInt32(8)} lines={read.GetInt32(9)}");
         Console.WriteLine($"RUNTIME {Environment.Version} EF {typeof(DbContext).Assembly.GetName().Version} SqlClient {typeof(SqlConnection).Assembly.GetName().Version}");
     }

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -35,7 +36,8 @@ internal static class DeploymentWorker
                 if (checksum != (long)Expected * MeasuredCount)
                     throw new InvalidDataException("The measured checksum differed.");
                 Console.WriteLine(FormattableString.Invariant($"WARM {MeasuredCount} {checksum} {elapsedMs:F6}"));
-                Console.WriteLine($"RUNTIME {RuntimeInformation.FrameworkDescription} {RuntimeInformation.ProcessArchitecture} dynamic-code={RuntimeFeature.IsDynamicCodeSupported}");
+                string? build = typeof(object).Assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+                Console.WriteLine($"RUNTIME {RuntimeInformation.FrameworkDescription} build={build} {RuntimeInformation.ProcessArchitecture} dynamic-code={RuntimeFeature.IsDynamicCodeSupported}");
                 break;
             case "HOLD":
                 GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true);

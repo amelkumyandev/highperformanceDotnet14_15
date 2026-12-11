@@ -12,6 +12,7 @@ public class ProjectionBenchmarks
     [GlobalSetup]
     public async Task SetUpAsync()
     {
+        await ChapterDb.PrintEnvironmentAsync(print: false);
         options = ChapterDb.Options();
         Check(EndId, await EntityGraph());
         Check(EndId, await ProjectedTotals());

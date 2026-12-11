@@ -7,9 +7,15 @@ public class WriteBenchmarks
 {
     private readonly Guid run = Guid.NewGuid();
     private int batch;
+    private const string RollbackFailure = "RollbackFailure";
+    private const string LostCommitAcknowledgement = "Verification interrupted after server commit.";
 
     [GlobalSetup]
-    public Task SetUpAsync() => VerifyAsync(print: false);
+    public async Task SetUpAsync()
+    {
+        await ChapterDb.PrintEnvironmentAsync(print: false);
+        await VerifyAsync(print: false);
+    }
 
     [IterationCleanup]
     public void CleanIteration()
@@ -36,7 +42,7 @@ public class WriteBenchmarks
     internal static int ReadingAt(int row) => 29 + row * 7;
 
     private static async Task<(int Rows, long LogBytes)> PostAsync(Guid runId, int batchNo,
-        int rowsPerCommand, int? failAt = null, bool measureLog = false)
+        int rowsPerCommand, int? failAt = null, bool measureLog = false, bool loseCommitAcknowledgement = false)
     {
         await using var connection = new SqlConnection(ChapterDb.ConnectionString);
         await connection.OpenAsync();
@@ -57,12 +63,20 @@ public class WriteBenchmarks
             }
             long logBytes = measureLog ? await ReadLogBytesAsync(connection, transaction) : 0;
             await transaction.CommitAsync();
+            if (loseCommitAcknowledgement)
+                throw new IOException(LostCommitAcknowledgement);
             return (written, logBytes);
         }
-        catch
+        catch (Exception primary)
         {
-            if (transaction.Connection is not null)
+            try
+            {
                 await transaction.RollbackAsync();
+            }
+            catch (Exception rollbackFailure)
+            {
+                primary.Data[RollbackFailure] = rollbackFailure;
+            }
             throw;
         }
     }
@@ -121,6 +135,8 @@ public class WriteBenchmarks
                 if (print)
                     Console.WriteLine($"WRITE chunk={size} rows={result.Rows} insert-commands={BatchRows / size} before-commit-log-bytes={result.LogBytes} failed-batch-rows=0");
             }
+            if (print)
+                await VerifyCommitAcknowledgementAsync(runId);
         }
         finally
         {
@@ -128,6 +144,24 @@ public class WriteBenchmarks
             await connection.OpenAsync();
             await using var sql = DeleteRun(connection, runId);
             await sql.ExecuteNonQueryAsync();
+        }
+    }
+
+    private static async Task VerifyCommitAcknowledgementAsync(Guid runId)
+    {
+        const int batchNo = 129;
+        try
+        {
+            await PostAsync(runId, batchNo, rowsPerCommand: 16, loseCommitAcknowledgement: true);
+            throw new InvalidOperationException("Expected the post-commit interruption.");
+        }
+        catch (IOException primary) when (primary.Message == LostCommitAcknowledgement &&
+                                          primary.Data[RollbackFailure] is InvalidOperationException)
+        {
+            var committed = await ReadCommittedAsync(runId, batchNo);
+            if (!committed.SequenceEqual(Enumerable.Range(0, BatchRows).Select(ReadingAt)))
+                throw new InvalidOperationException("The post-commit verification found different rows.", primary);
+            Console.WriteLine($"COMMIT-CHECK primary={primary.GetType().Name} rollback={primary.Data[RollbackFailure]!.GetType().Name} reconciled-rows={committed.Count}");
         }
     }
 
