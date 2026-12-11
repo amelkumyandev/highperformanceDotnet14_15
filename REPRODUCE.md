@@ -187,6 +187,35 @@ Copy-Item (Join-Path $caseBuild 'bin/Release/net11.0/CaseStudyBenchmarks.runtime
 
 Read the outputs with the [Appendix B artifact walkthrough](READ-ARTIFACTS.md).
 
+## Replay the community talk comparisons
+
+From a comma-free checkout, put the pinned Windows x64 SDK 11.0.100 first on PATH and set `DOTNET_ROOT_X64` to its installation directory. Build Release with the checked-in lock files. Each timed case uses .NET 11.0.0 build 11.0.26.53018 with three launches, four warmups, and ten iterations per launch with a 100 ms target. The evidence uses the HTML report and verified console records.
+
+```powershell
+dotnet restore HighPerformanceDotNet.slnx --locked-mode
+dotnet build HighPerformanceDotNet.slnx -c Release --no-restore
+$out = Join-Path $env:TEMP ('hpnet-talk-' + [guid]::NewGuid().ToString('N'))
+$suites = @(
+    @{ Chapter='03'; Project='InliningBenchmarks'; Filter='InliningBenchmarks' }
+    @{ Chapter='05'; Project='DataOwnership'; Filter='WindowBenchmarks' }
+    @{ Chapter='05'; Project='DataOwnership'; Filter='TransientValueBenchmarks' }
+    @{ Chapter='08'; Project='PoolingBenchmarks'; Filter='LargeBufferBenchmarks' }
+    @{ Chapter='11'; Project='CpuMemoryBenchmarks'; Filter='FieldOrderBenchmarks' }
+)
+foreach ($suite in $suites) {
+    $folder = 'src/recipes/Chapter' + $suite.Chapter + '/' + $suite.Project
+    $dll = "$folder/bin/Release/net11.0/$($suite.Project).dll"
+    dotnet exec --fx-version 11.0.0 $dll --filter "*$($suite.Filter)*" `
+        --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+        --artifacts (Join-Path $out $suite.Filter)
+    if ($LASTEXITCODE) { throw "Failed to run $($suite.Filter)." }
+}
+```
+
+For the separate optimized inlining capture, set `DOTNET_TieredCompilation=0` and `DOTNET_JitDisasm=InliningBenchmarks:*Loop` in a new shell. Run `dotnet exec --fx-version 11.0.0 src/recipes/Chapter03/InliningBenchmarks/bin/Release/net11.0/InliningBenchmarks.dll --verify` there. The timings used the default tiering policy.
+
+[Inlining evidence](evidence/index/chapter-03.md#benchmark-result-table-3-1) · [Window and value evidence](evidence/index/chapter-05.md#benchmark-result-table-5-5) · [Rental evidence](evidence/index/chapter-08.md#benchmark-result-table-8-9) · [Field-order evidence](evidence/index/chapter-11.md#benchmark-result-table-11-3)
+
 ## Chapter commands
 
 | Chapter at the companion revision | Procedures |

@@ -18,3 +18,29 @@ Archived inputs
 - [r2r-win-x64-disabled.txt](../artifacts/03/r2r-win-x64-disabled.txt)
 - [r2r-win-x64-publish.txt](../artifacts/03/r2r-win-x64-publish.txt)
 - [calls-default.txt](../artifacts/03/calls-default.txt)
+
+## Talk recipe evidence
+
+### Benchmark Result Table 3-1
+
+Inlining policy for a million checksum updates.
+
+Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits. [Exhibit or displayed values](../tables/benchmark-3-1.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter03/InliningBenchmarks)
+
+[inline-report.html](../artifacts/talk/inline-report.html) · [inline-launches.txt](../artifacts/talk/inline-launches.txt)
+
+### Figure 3-2
+
+Actual BenchmarkDotNet report capture.
+
+Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/inline-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter03/InliningBenchmarks)
+
+[inline-report.html](../artifacts/talk/inline-report.html)
+
+### Diagnostic Result Table 3-2
+
+Observed calls to the checksum helper in optimized code.
+
+The runtime produced these FullOpts bodies with tiering disabled in a separate diagnostic run. The timed jobs use default tiering. [Exhibit or displayed values](../tables/diagnostic-3-2.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter03/InliningBenchmarks)
+
+[inlining-fullopts.txt](../artifacts/talk/inlining-fullopts.txt)

@@ -135,3 +135,37 @@ Capture SHA-256
 
 - `sample.dmp` `184330b099e91e8d252ff50f200c095c8e2e358b5b1d7f7eaa2337cee4e21d86`
 - `sample.dmp` `26331a97d53d25f25fb35255e2dfa97affba3d038b68a0cc6131c0f757d14c89`
+
+## Talk recipe evidence
+
+### Benchmark Result Table 5-5
+
+Copy and borrow equal windows for two read lengths.
+
+Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits. [Exhibit or displayed values](../tables/benchmark-5-5.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/0d11a77e79c0eecf77fa9160b2dbc85867328374/src/recipes/Chapter05/DataOwnership)
+
+[span-controlled-report.html](../artifacts/talk/span-controlled-report.html) · [span-controlled-launches.txt](../artifacts/talk/span-controlled-launches.txt) · [span-pilot-report.html](../artifacts/talk/span-pilot-report.html) ([initial source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter05/DataOwnership))
+
+### Figure 5-8
+
+Actual BenchmarkDotNet report capture.
+
+Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/span-controlled-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/0d11a77e79c0eecf77fa9160b2dbc85867328374/src/recipes/Chapter05/DataOwnership)
+
+[span-controlled-report.html](../artifacts/talk/span-controlled-report.html)
+
+### Benchmark Result Table 5-6
+
+Process 10,000 transient values through a typed boundary.
+
+Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits. [Exhibit or displayed values](../tables/benchmark-5-6.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter05/DataOwnership)
+
+[values-report.html](../artifacts/talk/values-report.html) · [values-launches.txt](../artifacts/talk/values-launches.txt)
+
+### Figure 5-9
+
+Actual BenchmarkDotNet report capture.
+
+Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/values-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter05/DataOwnership)
+
+[values-report.html](../artifacts/talk/values-report.html)

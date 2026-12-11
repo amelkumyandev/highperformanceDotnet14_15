@@ -1,0 +1,3 @@
+Method,Mean,Error,Gen2,Managed alloc.
+NewLargeArray,52.783 µs,0.9196 µs,41.4916,131136 B
+RentLargeArray,2.090 µs,0.0191 µs,-,-

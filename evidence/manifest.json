@@ -2673,6 +2673,216 @@
       "runtime": ".NET 10.0.8",
       "runtimeBuild": "10.0.826.23019",
       "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-3-1",
+      "label": "Benchmark Result Table 3-1",
+      "title": "Inlining policy for a million checksum updates",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/benchmark-3-1.csv",
+      "inputs": [
+        "evidence/artifacts/talk/inline-report.html",
+        "evidence/artifacts/talk/inline-launches.txt"
+      ],
+      "interpretation": "Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-3-2",
+      "label": "Figure 3-2",
+      "title": "Actual BenchmarkDotNet report capture",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/artifacts/talk/inline-report.png",
+      "inputs": [
+        "evidence/artifacts/talk/inline-report.html"
+      ],
+      "interpretation": "Screenshot of the recorded HTML export, cropped to the report.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-5-5",
+      "label": "Benchmark Result Table 5-5",
+      "title": "Copy and borrow equal windows for two read lengths",
+      "recipeRevision": "0d11a77e79c0eecf77fa9160b2dbc85867328374",
+      "record": "evidence/tables/benchmark-5-5.csv",
+      "inputs": [
+        "evidence/artifacts/talk/span-controlled-report.html",
+        "evidence/artifacts/talk/span-controlled-launches.txt",
+        "evidence/artifacts/talk/span-pilot-report.html"
+      ],
+      "interpretation": "Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-5-8",
+      "label": "Figure 5-8",
+      "title": "Actual BenchmarkDotNet report capture",
+      "recipeRevision": "0d11a77e79c0eecf77fa9160b2dbc85867328374",
+      "record": "evidence/artifacts/talk/span-controlled-report.png",
+      "inputs": [
+        "evidence/artifacts/talk/span-controlled-report.html"
+      ],
+      "interpretation": "Screenshot of the recorded HTML export, cropped to the report.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-5-6",
+      "label": "Benchmark Result Table 5-6",
+      "title": "Process 10,000 transient values through a typed boundary",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/benchmark-5-6.csv",
+      "inputs": [
+        "evidence/artifacts/talk/values-report.html",
+        "evidence/artifacts/talk/values-launches.txt"
+      ],
+      "interpretation": "Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-5-9",
+      "label": "Figure 5-9",
+      "title": "Actual BenchmarkDotNet report capture",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/artifacts/talk/values-report.png",
+      "inputs": [
+        "evidence/artifacts/talk/values-report.html"
+      ],
+      "interpretation": "Screenshot of the recorded HTML export, cropped to the report.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-8-9",
+      "label": "Benchmark Result Table 8-9",
+      "title": "Allocate or rent a 128 KiB payload buffer",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/benchmark-8-9.csv",
+      "inputs": [
+        "evidence/artifacts/talk/pool-report.html",
+        "evidence/artifacts/talk/pool-launches.txt"
+      ],
+      "interpretation": "Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-8-11",
+      "label": "Figure 8-11",
+      "title": "Actual BenchmarkDotNet report capture",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/artifacts/talk/pool-report.png",
+      "inputs": [
+        "evidence/artifacts/talk/pool-report.html"
+      ],
+      "interpretation": "Screenshot of the recorded HTML export, cropped to the report.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-11-3",
+      "label": "Benchmark Result Table 11-3",
+      "title": "Field order and sequential array scan",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/benchmark-11-3.csv",
+      "inputs": [
+        "evidence/artifacts/talk/layout-report.html",
+        "evidence/artifacts/talk/layout-launches.txt"
+      ],
+      "interpretation": "Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-11-7",
+      "label": "Figure 11-7",
+      "title": "Actual BenchmarkDotNet report capture",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/artifacts/talk/layout-report.png",
+      "inputs": [
+        "evidence/artifacts/talk/layout-report.html"
+      ],
+      "interpretation": "Screenshot of the recorded HTML export, cropped to the report.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "diagnostic-3-2",
+      "label": "Diagnostic Result Table 3-2",
+      "title": "Observed calls to the checksum helper in optimized code",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/diagnostic-3-2.csv",
+      "inputs": [
+        "evidence/artifacts/talk/inlining-fullopts.txt"
+      ],
+      "interpretation": "The runtime produced these FullOpts bodies with tiering disabled in a separate diagnostic run. The timed jobs use default tiering.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "diagnostic-11-2",
+      "label": "Diagnostic Result Table 11-2",
+      "title": "Managed element strides for equivalent fields",
+      "recipeRevision": "b044b58372a63b688883d10c795102a8b11a3215",
+      "record": "evidence/tables/diagnostic-11-2.csv",
+      "inputs": [
+        "evidence/artifacts/talk/verify-layout.txt"
+      ],
+      "interpretation": "The sizes are the values printed by Unsafe.SizeOf<T> in the verification run. They describe contiguous managed array elements.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
     }
   ],
   "artifacts": {
@@ -4315,6 +4525,81 @@
     },
     "evidence/artifacts/off-heap/paired-capacity-comparisons.csv": {
       "sha256": "7864ddc592ffae142b31bbd76311a2c307125d84d928a8e445697288edb9cb05"
+    },
+    "evidence/tables/benchmark-3-1.csv": {
+      "sha256": "11e3f62e000979bed484150f325ef8e62f4e21c6eea1a3a9534f5604e3e2528d"
+    },
+    "evidence/artifacts/talk/inline-report.html": {
+      "sha256": "4e32b528f15530de59f940e7c5f5f2ee5fc4555a7e8bd4a99fe6518c44b465b0"
+    },
+    "evidence/artifacts/talk/inline-launches.txt": {
+      "sha256": "da2f7baa00f8e1bbe59a76b53f7cec7b87a8d1b832fb50b384ee50e75744f1b4"
+    },
+    "evidence/artifacts/talk/inline-report.png": {
+      "sha256": "91107be251605c4ee4c5c5c4b546139180920d0357556e4e866637db07af10f4"
+    },
+    "evidence/tables/benchmark-5-5.csv": {
+      "sha256": "30af5d7a76f11acdd6113ce505fca06d961bc4cec4d9be30148912c83d3a9201"
+    },
+    "evidence/artifacts/talk/span-controlled-report.html": {
+      "sha256": "550d3ec7835eb11ed5de157269bd7ee580543c5b0a1aa9f14381177880bcd7e1"
+    },
+    "evidence/artifacts/talk/span-controlled-launches.txt": {
+      "sha256": "fc7e45a6a1fe5b802f4b3aa07017ab3d92bfef7eb53eef949fa2cdec28d3a2e3"
+    },
+    "evidence/artifacts/talk/span-pilot-report.html": {
+      "sha256": "c93353597d6c58ca0c28950bb01538622aae85606c6b8eaf733bda16de80fdc2"
+    },
+    "evidence/artifacts/talk/span-controlled-report.png": {
+      "sha256": "cd7ea3adaa2ed11a924f1c507572a400730b1d1d4fb0add37101af50aeee6daa"
+    },
+    "evidence/tables/benchmark-5-6.csv": {
+      "sha256": "262ef7098b9552f551fbee03d824426f7a08ee4c361f6210a247725f05653989"
+    },
+    "evidence/artifacts/talk/values-report.html": {
+      "sha256": "2be64ec5f949002d3457b13d2c1bc3fdea37801eb69ef3a2c914db8240cdda1e"
+    },
+    "evidence/artifacts/talk/values-launches.txt": {
+      "sha256": "c14b3c97a4406c444d1c3c90e5aef0d973093934878404ccb8a64f6784ef1741"
+    },
+    "evidence/artifacts/talk/values-report.png": {
+      "sha256": "8796dbe882d77e86f542990e671a441e5e44783dfced7ccda1c46d86db44e6b7"
+    },
+    "evidence/tables/benchmark-8-9.csv": {
+      "sha256": "6927f4270d3fcc8f25c11300e9fa8f0f4cea182cae2ed151c79e7db6d30b048c"
+    },
+    "evidence/artifacts/talk/pool-report.html": {
+      "sha256": "1e51e5dc203eb854732a991ce49f02ade4040074a0464c5be0ec00fdec6373ae"
+    },
+    "evidence/artifacts/talk/pool-launches.txt": {
+      "sha256": "a55bd23e612a09f70df76953fa943cd4e455bc0f3c74a67173bb47c2f024a9d7"
+    },
+    "evidence/artifacts/talk/pool-report.png": {
+      "sha256": "d85ebc65bd2c1fd173ba9f3a6fe5178de5b9d392acf6e4c2a206e31865303155"
+    },
+    "evidence/tables/benchmark-11-3.csv": {
+      "sha256": "2183e5ffc3ce9262f4a2e8b77bf05d4398d29153d9a69ef196cfb01444cfd40b"
+    },
+    "evidence/artifacts/talk/layout-report.html": {
+      "sha256": "53e5db9eb8825bc72ed528ef4f56f1d0186929941a966fdccf9541417954b125"
+    },
+    "evidence/artifacts/talk/layout-launches.txt": {
+      "sha256": "1f9dfc6e876d14db98571b74faf522b45b33448e365dce9341625fec284474a9"
+    },
+    "evidence/artifacts/talk/layout-report.png": {
+      "sha256": "4655e17841c6b98de96a4939beebeb6724d6e9c934b8340f844d8355ebc1640c"
+    },
+    "evidence/tables/diagnostic-3-2.csv": {
+      "sha256": "b451ef7cbf3853f38263e56620216427f33e6b4e155c1592771d07040425765b"
+    },
+    "evidence/artifacts/talk/inlining-fullopts.txt": {
+      "sha256": "18ec72a6acc979b1a6ed474da56fdc42b143e203d66c7a7e2b9277174d250f52"
+    },
+    "evidence/tables/diagnostic-11-2.csv": {
+      "sha256": "2a1594c327c55e8eb28e4e7e0a8c820ae21582a1e32aba5b310d25e2ef5a0e68"
+    },
+    "evidence/artifacts/talk/verify-layout.txt": {
+      "sha256": "2ad1cfabe91b7a5762a20a1c00499162543f389132dba302a4c5ace6d3b3b6ad"
     }
   }
 }

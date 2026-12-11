@@ -1,0 +1,4 @@
+Method,Mean,Error,Gen0,Managed alloc.
+ProcessClasses,31.423 µs,6.1387 µs,25.3028,320000 B
+ProcessRecords,23.750 µs,0.9611 µs,25.2976,320000 B
+ProcessStructs,7.372 µs,1.1389 µs,-,-

@@ -146,3 +146,29 @@ Hardware event availability from WPR. No cache misses were sampled in this comma
 Archived inputs
 
 - [pmcsources.txt](../artifacts/11/pmcsources.txt)
+
+## Talk recipe evidence
+
+### Benchmark Result Table 11-3
+
+Field order and sequential array scan.
+
+Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits. [Exhibit or displayed values](../tables/benchmark-11-3.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter11/CpuMemoryBenchmarks)
+
+[layout-report.html](../artifacts/talk/layout-report.html) · [layout-launches.txt](../artifacts/talk/layout-launches.txt)
+
+### Figure 11-7
+
+Actual BenchmarkDotNet report capture.
+
+Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/layout-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter11/CpuMemoryBenchmarks)
+
+[layout-report.html](../artifacts/talk/layout-report.html)
+
+### Diagnostic Result Table 11-2
+
+Managed element strides for equivalent fields.
+
+The sizes are the values printed by Unsafe.SizeOf<T> in the verification run. They describe contiguous managed array elements. [Exhibit or displayed values](../tables/diagnostic-11-2.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter11/CpuMemoryBenchmarks)
+
+[verify-layout.txt](../artifacts/talk/verify-layout.txt)

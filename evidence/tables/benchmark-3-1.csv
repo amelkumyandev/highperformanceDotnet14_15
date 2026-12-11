@@ -1,0 +1,4 @@
+Method,Mean,Error,Managed alloc.
+NoInlineLoop,927.8 µs,24.13 µs,-
+DefaultLoop,821.8 µs,13.18 µs,-
+AggressiveLoop,821.7 µs,13.02 µs,-

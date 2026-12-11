@@ -1,0 +1,5 @@
+Method,Length,Mean,Error,Managed alloc.
+ScanInterleaved,4096,4.673 µs,0.5026 µs,-
+ScanOrdered,4096,4.848 µs,0.3072 µs,-
+ScanInterleaved,2097152,"3,414.045 µs",92.5117 µs,-
+ScanOrdered,2097152,"3,173.726 µs",134.7326 µs,-

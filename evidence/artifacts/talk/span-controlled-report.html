@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>WindowBenchmarks-20261211-173534</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.16.0-preview.1, Windows 11 (10.0.26300.9974)
+Intel Core Ultra 7 255H 2.00GHz, 1 CPU, 16 logical and 16 physical cores
+Memory: 30.92 GB Total, 7.82 GB Available
+.NET SDK 11.0.100
+  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  Job-JCMCVE : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>IterationCount=10  IterationTime=100ms  LaunchCount=3  
+WarmupCount=4  
+</code></pre>
+
+<table>
+<thead><tr><th>Method </th><th>BytesRead</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>CopyWindows</td><td>2</td><td>64.091 μs</td><td>4.9698 μs</td><td>7.2846 μs</td><td>61.288 μs</td><td>1.00</td><td>0.00</td><td>70.2381</td><td>884736 B</td><td>1.00</td>
+</tr><tr><td>BorrowWindows</td><td>2</td><td>6.417 μs</td><td>0.6593 μs</td><td>0.9868 μs</td><td>5.870 μs</td><td>0.10</td><td>0.02</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>CopyWindows</td><td>192</td><td>355.362 μs</td><td>28.8180 μs</td><td>43.1334 μs</td><td>358.658 μs</td><td>1.00</td><td>0.00</td><td>67.9348</td><td>884736 B</td><td>1.00</td>
+</tr><tr><td>BorrowWindows</td><td>192</td><td>279.580 μs</td><td>4.9627 μs</td><td>7.4279 μs</td><td>280.063 μs</td><td>0.80</td><td>0.10</td><td>-</td><td>-</td><td>0.00</td>
+</tr></tbody></table>
+</body>
+</html>

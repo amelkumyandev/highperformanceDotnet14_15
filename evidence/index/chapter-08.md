@@ -255,3 +255,21 @@ Original study graphic. Each group shows a different accounting boundary, aggreg
 Archived inputs
 
 - [original-5gib-children.json](../artifacts/off-heap/original-5gib-children.json)
+
+## Talk recipe evidence
+
+### Benchmark Result Table 8-9
+
+Allocate or rent a 128 KiB payload buffer.
+
+Match method and parameters. Read the measured mean, error and allocation from the native HTML exporter. The archived console lines verify runtime, warmups, iteration counts and child exits. [Exhibit or displayed values](../tables/benchmark-8-9.csv) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter08/PoolingBenchmarks)
+
+[pool-report.html](../artifacts/talk/pool-report.html) · [pool-launches.txt](../artifacts/talk/pool-launches.txt)
+
+### Figure 8-11
+
+Actual BenchmarkDotNet report capture.
+
+Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/pool-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter08/PoolingBenchmarks)
+
+[pool-report.html](../artifacts/talk/pool-report.html)

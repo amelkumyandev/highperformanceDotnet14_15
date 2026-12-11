@@ -1,0 +1,247 @@
+// Benchmark: WindowBenchmarks.CopyWindows: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4) [BytesRead=2]
+// Launch: 1 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 1712 op, 99035800.00 ns, 57.8480 us/op
+WorkloadWarmup   2: 1712 op, 106999500.00 ns, 62.4997 us/op
+WorkloadWarmup   3: 1712 op, 107640400.00 ns, 62.8741 us/op
+WorkloadWarmup   4: 1712 op, 110886900.00 ns, 64.7704 us/op
+WorkloadActual   1: 1712 op, 103014100.00 ns, 60.1718 us/op
+WorkloadActual   2: 1712 op, 101370700.00 ns, 59.2119 us/op
+WorkloadActual   3: 1712 op, 102386300.00 ns, 59.8051 us/op
+WorkloadActual   4: 1712 op, 105475600.00 ns, 61.6096 us/op
+WorkloadActual   5: 1712 op, 106627800.00 ns, 62.2826 us/op
+WorkloadActual   6: 1712 op, 102886000.00 ns, 60.0970 us/op
+WorkloadActual   7: 1712 op, 105385900.00 ns, 61.5572 us/op
+WorkloadActual   8: 1712 op, 102561700.00 ns, 59.9075 us/op
+WorkloadActual   9: 1712 op, 104924800.00 ns, 61.2879 us/op
+WorkloadActual  10: 1712 op, 107083300.00 ns, 62.5487 us/op
+// GC:  120 0 0 1514668032 1712
+// Benchmark Process 27540 has exited with code 0.
+// Launch: 2 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 1744 op, 101929100.00 ns, 58.4456 us/op
+WorkloadWarmup   2: 1744 op, 101458600.00 ns, 58.1758 us/op
+WorkloadWarmup   3: 1744 op, 107956800.00 ns, 61.9018 us/op
+WorkloadWarmup   4: 1744 op, 99052600.00 ns, 56.7962 us/op
+WorkloadActual   1: 1744 op, 102495300.00 ns, 58.7702 us/op
+WorkloadActual   2: 1744 op, 101214200.00 ns, 58.0357 us/op
+WorkloadActual   3: 1744 op, 100917800.00 ns, 57.8657 us/op
+WorkloadActual   4: 1744 op, 102167100.00 ns, 58.5821 us/op
+WorkloadActual   5: 1744 op, 101194500.00 ns, 58.0244 us/op
+WorkloadActual   6: 1744 op, 103387300.00 ns, 59.2817 us/op
+WorkloadActual   7: 1744 op, 100531500.00 ns, 57.6442 us/op
+WorkloadActual   8: 1744 op, 102301700.00 ns, 58.6592 us/op
+WorkloadActual   9: 1744 op, 112249900.00 ns, 64.3635 us/op
+WorkloadActual  10: 1744 op, 100529700.00 ns, 57.6432 us/op
+// GC:  122 0 0 1542979584 1744
+// Benchmark Process 32236 has exited with code 0.
+// Launch: 3 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 1680 op, 111999300.00 ns, 66.6663 us/op
+WorkloadWarmup   2: 1680 op, 120979700.00 ns, 72.0117 us/op
+WorkloadWarmup   3: 1680 op, 105071600.00 ns, 62.5426 us/op
+WorkloadWarmup   4: 1680 op, 157742300.00 ns, 93.8942 us/op
+WorkloadActual   1: 1680 op, 109033500.00 ns, 64.9009 us/op
+WorkloadActual   2: 1680 op, 115791300.00 ns, 68.9234 us/op
+WorkloadActual   3: 1680 op, 116212900.00 ns, 69.1743 us/op
+WorkloadActual   4: 1680 op, 109446300.00 ns, 65.1466 us/op
+WorkloadActual   5: 1680 op, 112889800.00 ns, 67.1963 us/op
+WorkloadActual   6: 1680 op, 129852100.00 ns, 77.2929 us/op
+WorkloadActual   7: 1680 op, 133393100.00 ns, 79.4007 us/op
+WorkloadActual   8: 1680 op, 125797600.00 ns, 74.8795 us/op
+WorkloadActual   9: 1680 op, 129623900.00 ns, 77.1571 us/op
+WorkloadActual  10: 1680 op, 137047500.00 ns, 81.5759 us/op
+// GC:  118 0 0 1486356480 1680
+// Benchmark Process 27128 has exited with code 0.
+
+// Benchmark: WindowBenchmarks.BorrowWindows: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4) [BytesRead=2]
+// Launch: 1 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 17232 op, 102416100.00 ns, 5.9434 us/op
+WorkloadWarmup   2: 17232 op, 101359300.00 ns, 5.8820 us/op
+WorkloadWarmup   3: 17232 op, 99581400.00 ns, 5.7789 us/op
+WorkloadWarmup   4: 17232 op, 102101300.00 ns, 5.9251 us/op
+WorkloadActual   1: 17232 op, 101460200.00 ns, 5.8879 us/op
+WorkloadActual   2: 17232 op, 101862100.00 ns, 5.9112 us/op
+WorkloadActual   3: 17232 op, 100091200.00 ns, 5.8084 us/op
+WorkloadActual   4: 17232 op, 97341400.00 ns, 5.6489 us/op
+WorkloadActual   5: 17232 op, 100397300.00 ns, 5.8262 us/op
+WorkloadActual   6: 17232 op, 97591400.00 ns, 5.6634 us/op
+WorkloadActual   7: 17232 op, 97709000.00 ns, 5.6702 us/op
+WorkloadActual   8: 17232 op, 100404500.00 ns, 5.8266 us/op
+WorkloadActual   9: 17232 op, 97528800.00 ns, 5.6597 us/op
+WorkloadActual  10: 17232 op, 97684400.00 ns, 5.6688 us/op
+// GC:  0 0 0 0 17232
+// Benchmark Process 38764 has exited with code 0.
+// Launch: 2 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 17424 op, 101692500.00 ns, 5.8363 us/op
+WorkloadWarmup   2: 17424 op, 100557600.00 ns, 5.7712 us/op
+WorkloadWarmup   3: 17424 op, 100166100.00 ns, 5.7487 us/op
+WorkloadWarmup   4: 17424 op, 99850000.00 ns, 5.7306 us/op
+WorkloadActual   1: 17424 op, 102886000.00 ns, 5.9048 us/op
+WorkloadActual   2: 17424 op, 103670100.00 ns, 5.9498 us/op
+WorkloadActual   3: 17424 op, 100119400.00 ns, 5.7461 us/op
+WorkloadActual   4: 17424 op, 99515300.00 ns, 5.7114 us/op
+WorkloadActual   5: 17424 op, 104141600.00 ns, 5.9769 us/op
+WorkloadActual   6: 17424 op, 100928800.00 ns, 5.7925 us/op
+WorkloadActual   7: 17424 op, 101981200.00 ns, 5.8529 us/op
+WorkloadActual   8: 17424 op, 101870300.00 ns, 5.8466 us/op
+WorkloadActual   9: 17424 op, 100386600.00 ns, 5.7614 us/op
+WorkloadActual  10: 17424 op, 101406600.00 ns, 5.8199 us/op
+// GC:  0 0 0 0 17424
+// Benchmark Process 4352 has exited with code 0.
+// Launch: 3 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 17424 op, 89848500.00 ns, 5.1566 us/op
+WorkloadWarmup   2: 17424 op, 97810400.00 ns, 5.6135 us/op
+WorkloadWarmup   3: 17424 op, 101537500.00 ns, 5.8275 us/op
+WorkloadWarmup   4: 17424 op, 97411900.00 ns, 5.5907 us/op
+WorkloadActual   1: 17424 op, 130549800.00 ns, 7.4925 us/op
+WorkloadActual   2: 17424 op, 134783200.00 ns, 7.7355 us/op
+WorkloadActual   3: 17424 op, 155034100.00 ns, 8.8977 us/op
+WorkloadActual   4: 17424 op, 152609200.00 ns, 8.7586 us/op
+WorkloadActual   5: 17424 op, 139840500.00 ns, 8.0257 us/op
+WorkloadActual   6: 17424 op, 134576200.00 ns, 7.7236 us/op
+WorkloadActual   7: 17424 op, 127859100.00 ns, 7.3381 us/op
+WorkloadActual   8: 17424 op, 123234900.00 ns, 7.0727 us/op
+WorkloadActual   9: 17424 op, 118651100.00 ns, 6.8096 us/op
+WorkloadActual  10: 17424 op, 116950900.00 ns, 6.7121 us/op
+// GC:  0 0 0 0 17424
+// Benchmark Process 34264 has exited with code 0.
+
+// Benchmark: WindowBenchmarks.CopyWindows: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4) [BytesRead=192]
+// Launch: 1 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 368 op, 103756200.00 ns, 281.9462 us/op
+WorkloadWarmup   2: 368 op, 104791300.00 ns, 284.7590 us/op
+WorkloadWarmup   3: 368 op, 103401000.00 ns, 280.9810 us/op
+WorkloadWarmup   4: 368 op, 102577900.00 ns, 278.7443 us/op
+WorkloadActual   1: 368 op, 104134800.00 ns, 282.9750 us/op
+WorkloadActual   2: 368 op, 104610800.00 ns, 284.2685 us/op
+WorkloadActual   3: 368 op, 116835400.00 ns, 317.4875 us/op
+WorkloadActual   4: 368 op, 124809900.00 ns, 339.1573 us/op
+WorkloadActual   5: 368 op, 131945200.00 ns, 358.5467 us/op
+WorkloadActual   6: 368 op, 134634500.00 ns, 365.8546 us/op
+WorkloadActual   7: 368 op, 138258400.00 ns, 375.7022 us/op
+WorkloadActual   8: 368 op, 132920200.00 ns, 361.1962 us/op
+WorkloadActual   9: 368 op, 136276000.00 ns, 370.3152 us/op
+WorkloadActual  10: 368 op, 136836100.00 ns, 371.8372 us/op
+// GC:  25 0 0 325582848 368
+// Benchmark Process 36304 has exited with code 0.
+// Launch: 2 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 240 op, 98057800.00 ns, 408.5742 us/op
+WorkloadWarmup   2: 240 op, 95419400.00 ns, 397.5808 us/op
+WorkloadWarmup   3: 240 op, 98356200.00 ns, 409.8175 us/op
+WorkloadWarmup   4: 240 op, 101225500.00 ns, 421.7729 us/op
+WorkloadActual   1: 240 op, 102499100.00 ns, 427.0796 us/op
+WorkloadActual   2: 240 op, 104680500.00 ns, 436.1688 us/op
+WorkloadActual   3: 240 op, 105871500.00 ns, 441.1313 us/op
+WorkloadActual   4: 240 op, 101438100.00 ns, 422.6588 us/op
+WorkloadActual   5: 240 op, 98204700.00 ns, 409.1863 us/op
+WorkloadActual   6: 240 op, 94183900.00 ns, 392.4329 us/op
+WorkloadActual   7: 240 op, 91154200.00 ns, 379.8092 us/op
+WorkloadActual   8: 240 op, 88694000.00 ns, 369.5583 us/op
+WorkloadActual   9: 240 op, 86104500.00 ns, 358.7688 us/op
+WorkloadActual  10: 240 op, 86578200.00 ns, 360.7425 us/op
+// GC:  16 0 0 212336640 240
+// Benchmark Process 38624 has exited with code 0.
+// Launch: 3 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 368 op, 106226200.00 ns, 288.6582 us/op
+WorkloadWarmup   2: 368 op, 108164300.00 ns, 293.9247 us/op
+WorkloadWarmup   3: 368 op, 111325900.00 ns, 302.5160 us/op
+WorkloadWarmup   4: 368 op, 112326800.00 ns, 305.2359 us/op
+WorkloadActual   1: 368 op, 112738900.00 ns, 306.3557 us/op
+WorkloadActual   2: 368 op, 111176300.00 ns, 302.1095 us/op
+WorkloadActual   3: 368 op, 114650300.00 ns, 311.5497 us/op
+WorkloadActual   4: 368 op, 120992400.00 ns, 328.7837 us/op
+WorkloadActual   5: 368 op, 117028500.00 ns, 318.0122 us/op
+WorkloadActual   6: 368 op, 114853500.00 ns, 312.1019 us/op
+WorkloadActual   7: 368 op, 124900900.00 ns, 339.4046 us/op
+WorkloadActual   8: 368 op, 126970700.00 ns, 345.0291 us/op
+WorkloadActual   9: 368 op, 124750600.00 ns, 338.9962 us/op
+WorkloadActual  10: 368 op, 122783100.00 ns, 333.6497 us/op
+// GC:  25 0 0 325582848 368
+// Benchmark Process 35812 has exited with code 0.
+
+// Benchmark: WindowBenchmarks.BorrowWindows: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4) [BytesRead=192]
+// Launch: 1 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 384 op, 99081900.00 ns, 258.0258 us/op
+WorkloadWarmup   2: 384 op, 99921100.00 ns, 260.2112 us/op
+WorkloadWarmup   3: 384 op, 100419600.00 ns, 261.5094 us/op
+WorkloadWarmup   4: 384 op, 100459800.00 ns, 261.6141 us/op
+WorkloadActual   1: 384 op, 102361400.00 ns, 266.5661 us/op
+WorkloadActual   2: 384 op, 102978200.00 ns, 268.1724 us/op
+WorkloadActual   3: 384 op, 102156300.00 ns, 266.0320 us/op
+WorkloadActual   4: 384 op, 102687600.00 ns, 267.4156 us/op
+WorkloadActual   5: 384 op, 102932700.00 ns, 268.0539 us/op
+WorkloadActual   6: 384 op, 105190200.00 ns, 273.9328 us/op
+WorkloadActual   7: 384 op, 106752900.00 ns, 278.0023 us/op
+WorkloadActual   8: 384 op, 108720100.00 ns, 283.1253 us/op
+WorkloadActual   9: 384 op, 107046900.00 ns, 278.7680 us/op
+WorkloadActual  10: 384 op, 105783700.00 ns, 275.4784 us/op
+// GC:  0 0 0 0 384
+// Benchmark Process 36112 has exited with code 0.
+// Launch: 2 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 384 op, 103911100.00 ns, 270.6018 us/op
+WorkloadWarmup   2: 384 op, 105349000.00 ns, 274.3464 us/op
+WorkloadWarmup   3: 384 op, 104271100.00 ns, 271.5393 us/op
+WorkloadWarmup   4: 384 op, 104988000.00 ns, 273.4063 us/op
+WorkloadActual   1: 384 op, 106492400.00 ns, 277.3240 us/op
+WorkloadActual   2: 384 op, 109070100.00 ns, 284.0367 us/op
+WorkloadActual   3: 384 op, 107163500.00 ns, 279.0716 us/op
+WorkloadActual   4: 384 op, 107746900.00 ns, 280.5909 us/op
+WorkloadActual   5: 384 op, 109109000.00 ns, 284.1380 us/op
+WorkloadActual   6: 384 op, 107555600.00 ns, 280.0927 us/op
+WorkloadActual   7: 384 op, 107759600.00 ns, 280.6240 us/op
+WorkloadActual   8: 384 op, 106946100.00 ns, 278.5055 us/op
+WorkloadActual   9: 384 op, 106519700.00 ns, 277.3951 us/op
+WorkloadActual  10: 384 op, 106507700.00 ns, 277.3638 us/op
+// GC:  0 0 0 0 384
+// Benchmark Process 39948 has exited with code 0.
+// Launch: 3 / 3
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// Job: Job-JCMCVE(IterationCount=10, IterationTime=100ms, LaunchCount=3, WarmupCount=4)
+WorkloadWarmup   1: 384 op, 103553800.00 ns, 269.6714 us/op
+WorkloadWarmup   2: 384 op, 105672200.00 ns, 275.1880 us/op
+WorkloadWarmup   3: 384 op, 106573700.00 ns, 277.5357 us/op
+WorkloadWarmup   4: 384 op, 107365700.00 ns, 279.5982 us/op
+WorkloadActual   1: 384 op, 107573000.00 ns, 280.1380 us/op
+WorkloadActual   2: 384 op, 107691800.00 ns, 280.4474 us/op
+WorkloadActual   3: 384 op, 107533100.00 ns, 280.0341 us/op
+WorkloadActual   4: 384 op, 107849100.00 ns, 280.8570 us/op
+WorkloadActual   5: 384 op, 111963800.00 ns, 291.5724 us/op
+WorkloadActual   6: 384 op, 110206600.00 ns, 286.9964 us/op
+WorkloadActual   7: 384 op, 111379500.00 ns, 290.0508 us/op
+WorkloadActual   8: 384 op, 113030200.00 ns, 294.3495 us/op
+WorkloadActual   9: 384 op, 110863300.00 ns, 288.7065 us/op
+WorkloadActual  10: 384 op, 111194200.00 ns, 289.5682 us/op
+// GC:  0 0 0 0 384
+// Benchmark Process 29796 has exited with code 0.

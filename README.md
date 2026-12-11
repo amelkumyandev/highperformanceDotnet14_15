@@ -2,9 +2,10 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The 29 main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. Both sets use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. Both sets use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
+The [community talk comparisons](REPRODUCE.md#replay-the-community-talk-comparisons) cover inlining, array windows, transient records, large shared rentals, and sequential field order.
 Use the [artifact walkthrough](READ-ARTIFACTS.md) to read the GC timeline, request trace, heap, and SQL plan examples.
 Find each result by its label in the [evidence index](EVIDENCE.md).
 The [GC, representation, and threading comparisons](#gc-representation-and-threading-comparisons) run additional cases for Chapters 5, 7, 8, 9, 12, and 14.

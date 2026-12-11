@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>TransientValueBenchmarks-20261211-173313</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.16.0-preview.1, Windows 11 (10.0.26300.9974)
+Intel Core Ultra 7 255H 2.00GHz, 1 CPU, 16 logical and 16 physical cores
+Memory: 30.92 GB Total, 7.87 GB Available
+.NET SDK 11.0.100
+  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  Job-JCMCVE : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>IterationCount=10  IterationTime=100ms  LaunchCount=3  
+WarmupCount=4  
+</code></pre>
+
+<table>
+<thead><tr><th>Method  </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>ProcessClasses</td><td>31.423 μs</td><td>6.1387 μs</td><td>8.804 μs</td><td>1.00</td><td>0.00</td><td>25.3028</td><td>320000 B</td><td>1.00</td>
+</tr><tr><td>ProcessRecords</td><td>23.750 μs</td><td>0.9611 μs</td><td>1.438 μs</td><td>0.80</td><td>0.17</td><td>25.2976</td><td>320000 B</td><td>1.00</td>
+</tr><tr><td>ProcessStructs</td><td>7.372 μs</td><td>1.1389 μs</td><td>1.633 μs</td><td>0.25</td><td>0.08</td><td>-</td><td>-</td><td>0.00</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Managed size in bytes: interleaved=24, ordered=16.
+Architecture: X64; Vector accelerated: True; UInt32 lanes: 8; AVX2: True; AdvSimd: False; selected: AVX2.
+Layout: row stride 32 bytes; hot value 4 bytes; portable vector 256 bits; AVX2 vector 256 bits.
+All layout fields and SIMD checksums verified, including empty, tail and offset slices.

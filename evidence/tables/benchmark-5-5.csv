@@ -1,0 +1,5 @@
+Method,BytesRead,Mean,Error,Gen0,Managed alloc.
+CopyWindows,2,64.091 µs,4.9698 µs,70.2381,884736 B
+BorrowWindows,2,6.417 µs,0.6593 µs,-,-
+CopyWindows,192,355.362 µs,28.8180 µs,67.9348,884736 B
+BorrowWindows,192,279.580 µs,4.9627 µs,-,-
