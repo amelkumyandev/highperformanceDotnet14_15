@@ -5,6 +5,7 @@ Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10,
 Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. The projects use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
 
 The [ten introduction listings](src/recipes/Introduction/README.md) include runnable source, the exact .NET and C# settings, and expected output for each example.
+The [commands from the book](LISTING-COMMANDS.md) collect listing-specific commands and configuration alongside their companion projects.
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
 The [community talk comparisons](REPRODUCE.md#replay-the-community-talk-comparisons) cover inlining, array windows, transient records, large shared rentals, and sequential field order.
@@ -40,9 +41,10 @@ The queueing model compares a client that submits after each completion with one
 
 ```sh
 dotnet run --project src/recipes/Chapter01/QueueModel -c Release
+dotnet run --project src/recipes/Chapter01/QueueModel -c Release -- --fixed-15
 ```
 
-Change the fixed arrival interval from 10 to 15 milliseconds in `QueueModel/Program.cs` and rerun the model to see what happens when arrivals match the worker’s capacity.
+The second run sets the fixed arrival interval to 15 milliseconds, which matches the worker’s service time.
 
 Run these deterministic exercises with SDK 11.0.100, targeting net11.0 with C# 15 and runtime 11.0.0. Their output describes the model and its input values.
 

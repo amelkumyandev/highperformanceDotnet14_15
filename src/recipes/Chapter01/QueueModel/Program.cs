@@ -5,7 +5,10 @@ const int windowMs = 100;
 const int serviceMs = 15;
 
 Run("Completion-paced", fixedIntervalMs: null);
-Run("Fixed arrivals", fixedIntervalMs: 10);
+if (args is ["--fixed-15"])
+    Run("Fixed arrivals", fixedIntervalMs: 15);
+else
+    Run("Fixed arrivals", fixedIntervalMs: 10);
 
 static void Run(string name, int? fixedIntervalMs)
 {
