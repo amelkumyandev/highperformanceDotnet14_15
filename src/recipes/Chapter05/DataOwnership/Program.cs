@@ -14,6 +14,8 @@ else if (args is ["--inspect"])
     sets.Verify();
     new FiniteResultBenchmarks().Verify();
     new RepresentationBenchmarks().Verify();
+    new WindowBenchmarks().Verify();
+    new TransientValueBenchmarks().Verify();
     Console.WriteLine($"Set capacities (default, explicit, expression): " +
         $"{sets.DefaultCapacity().EnsureCapacity(0)}, " +
         $"{sets.ExplicitCapacity().EnsureCapacity(0)}, " +

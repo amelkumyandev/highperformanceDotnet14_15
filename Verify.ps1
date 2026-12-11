@@ -130,6 +130,7 @@ try {
     Invoke-Recipe '03-il' 03 IlAndMetadata @() 'ldelem'
     Invoke-Recipe '03-unload' 03 IlAndMetadata @('--verify-unload')
     Invoke-Recipe '03-tiering' 03 TieringAudit @('loop') 'Payload bytes: 67633152'
+    Invoke-Recipe '03-inlining' 03 InliningBenchmarks @('--verify') 'same checksum'
     Invoke-Recipe '04-abstraction' 04 AbstractionBenchmarks @('--inspect')
     Invoke-Recipe '05-ownership' 05 DataOwnership @('--inspect')
     Invoke-Recipe '05-span' 05 SpanMigration @('--inspect')

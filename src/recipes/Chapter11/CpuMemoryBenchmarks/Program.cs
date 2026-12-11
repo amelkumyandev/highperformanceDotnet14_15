@@ -10,7 +10,11 @@ switch (args)
 {
     case ["--verify"]:
         foreach (int count in new[] { 4_096, 2_097_152 })
+        {
             new LayoutBenchmarks { Length = count }.SetUp();
+            new FieldOrderBenchmarks { Length = count }.Verify();
+        }
+        FieldOrderBenchmarks.PrintSizes();
 
         int genericLanes = Vector<uint>.Count;
         int avxLanes = Vector256<uint>.Count;

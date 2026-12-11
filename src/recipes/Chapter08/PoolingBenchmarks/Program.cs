@@ -12,6 +12,8 @@ else if (args is ["--verify"])
     foreach (int length in new[] { 1_024, 65_536 })
         new PoolingBenchmarks { Length = length }.CheckResults();
     Console.WriteLine("Pool results match at both buffer sizes.");
+    new LargeBufferBenchmarks().Verify();
+    Console.WriteLine("Large shared rental matches the owned buffer.");
 }
 else
     BenchmarkSwitcher.FromAssembly(typeof(PoolingBenchmarks).Assembly).Run(args);
