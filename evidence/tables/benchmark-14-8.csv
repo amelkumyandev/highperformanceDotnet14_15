@@ -1,0 +1,6 @@
+Method,Items/s,p95 (ms),CPU (ms/batch),Peak HTTP / CPU
+SequentialIo,"8,120",11.85,21.88,1 / 0
+Bounded4,"27,172",3.71,18.75,4 / 0
+Bounded8,"43,863",2.55,10.94,8 / 0
+Bounded16,"57,146",2.17,12.50,16 / 0
+Eager96,"37,931",2.78,10.94,10 / 0

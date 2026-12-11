@@ -1,0 +1,5 @@
+Method,Mean,Error,StdDev,Allocated
+SequentialMixed,215.02 ms,20.809 ms,31.146 ms,3.26 MB
+Fused8,55.47 ms,6.615 ms,9.696 ms,3.28 MB
+Staged8Io1Cpu,109.54 ms,14.591 ms,21.839 ms,3.29 MB
+Staged8Io4Cpu,66.41 ms,11.040 ms,16.524 ms,3.29 MB

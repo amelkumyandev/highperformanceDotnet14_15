@@ -1,0 +1,53 @@
+{
+  "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+  "sdk": "11.0.100",
+  "targetFramework": "net11.0",
+  "languageVersion": "15.0",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "configuration": "Release",
+  "job": {
+    "launchesPerCase": 3,
+    "warmupsPerLaunch": 4,
+    "iterationsPerLaunch": 10,
+    "iterationTargetMs": 200
+  },
+  "suites": {
+    "Io": {
+      "methods": [
+        "SequentialIo",
+        "Bounded4",
+        "Bounded8",
+        "Bounded16",
+        "Eager96"
+      ],
+      "originalConsoleSha256": "3b76b8a37e0775e33ea0a8b8dd5733782385441ce72ced41b6430e2dbfd26ec2"
+    },
+    "Mixed": {
+      "methods": [
+        "SequentialMixed",
+        "Fused8",
+        "Staged8Io1Cpu",
+        "Staged8Io4Cpu"
+      ],
+      "originalConsoleSha256": "bfd150fcd95279120cd98c4f6c870a58e60428f86174b42528778a3c93d61730"
+    }
+  },
+  "totals": {
+    "cases": 9,
+    "childLaunches": 27,
+    "warmupIterations": 108,
+    "measuredIterations": 270,
+    "instrumentedBatches": 180,
+    "instrumentedItemSamples": 17280
+  },
+  "instrumented": {
+    "warmupRoundsPerCase": 4,
+    "recordedRoundsPerCase": 20,
+    "itemsPerBatch": 96,
+    "recordedItemSamplesPerCase": 1920,
+    "caseOrder": "Rotated within each workload",
+    "cpuScope": "Combined client and server process",
+    "p95": "Nearest rank"
+  }
+}

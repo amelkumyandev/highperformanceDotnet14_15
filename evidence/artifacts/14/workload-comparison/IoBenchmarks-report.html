@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>IoBenchmarks-20261211-210231</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.16.0-preview.1, Windows 11 (10.0.26300.9974)
+Intel Core Ultra 7 255H 2.00GHz, 1 CPU, 16 logical and 16 physical cores
+Memory: 30.92 GB Total, 11.31 GB Available
+.NET SDK 11.0.100
+  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  Job-XJWRJM : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>IterationCount=10  IterationTime=200ms  LaunchCount=3  
+WarmupCount=4  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Gen1</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>SequentialIo</td><td>7.639 ms</td><td>0.4082 ms</td><td>0.5854 ms</td><td>1.00</td><td>0.00</td><td>270.8333</td><td>20.8333</td><td>3.26 MB</td><td>1.00</td>
+</tr><tr><td>Bounded4</td><td>2.187 ms</td><td>0.0796 ms</td><td>0.1090 ms</td><td>0.29</td><td>0.02</td><td>303.5714</td><td>71.4286</td><td>3.28 MB</td><td>1.00</td>
+</tr><tr><td>Bounded8</td><td>1.666 ms</td><td>0.1369 ms</td><td>0.2049 ms</td><td>0.22</td><td>0.03</td><td>312.5000</td><td>97.2222</td><td>3.28 MB</td><td>1.00</td>
+</tr><tr><td>Bounded16</td><td>2.657 ms</td><td>0.3887 ms</td><td>0.5697 ms</td><td>0.35</td><td>0.08</td><td>312.5000</td><td>100.0000</td><td>3.28 MB</td><td>1.01</td>
+</tr><tr><td>Eager96</td><td>5.254 ms</td><td>0.6458 ms</td><td>0.9666 ms</td><td>0.69</td><td>0.13</td><td>312.5000</td><td>83.3333</td><td>3.28 MB</td><td>1.01</td>
+</tr></tbody></table>
+</body>
+</html>

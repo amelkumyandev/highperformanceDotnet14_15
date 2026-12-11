@@ -137,3 +137,71 @@ Archived output for this exhibit. See the corresponding chapter for the capture 
 Archived inputs
 
 - [VolatilePublicationBenchmarks-report.csv](../artifacts/14/VolatilePublicationBenchmarks-report.csv)
+
+## Compare concurrency and CPU parallelism
+
+The fixture ran real HTTP and Brotli compression on .NET 11.0.0 (11.0.26.53018). The verification record covers nine BenchmarkDotNet cases, 27 child launches, and 180 separate instrumented batches. The archived console logs replace local checkout and artifact paths. The observation CSV retains each item sample. The screenshots come from the BenchmarkDotNet HTML reports.
+
+## Benchmark Result Table 14-6
+
+Consume 96 HTTP bodies with five fetch policies.
+
+[Exhibit or displayed table](../tables/benchmark-14-6.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [IoBenchmarks-report.csv](../artifacts/14/workload-comparison/IoBenchmarks-report.csv)
+- [IoBenchmarks-report.html](../artifacts/14/workload-comparison/IoBenchmarks-report.html)
+- [IoBenchmarks-console.log](../artifacts/14/workload-comparison/IoBenchmarks-console.log)
+- [IoBenchmarks-report.png](../artifacts/14/workload-comparison/IoBenchmarks-report.png)
+- [verify.txt](../artifacts/14/workload-comparison/verify.txt)
+- [verification.json](../artifacts/14/workload-comparison/verification.json)
+
+## Figure 14-8
+
+Actual BenchmarkDotNet report for the io comparison.
+
+[Exhibit or displayed table](../artifacts/14/workload-comparison/IoBenchmarks-report.png) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [IoBenchmarks-report.csv](../artifacts/14/workload-comparison/IoBenchmarks-report.csv)
+- [IoBenchmarks-report.html](../artifacts/14/workload-comparison/IoBenchmarks-report.html)
+
+## Benchmark Result Table 14-7
+
+Fetch and compress 96 bodies with four execution policies.
+
+[Exhibit or displayed table](../tables/benchmark-14-7.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [MixedBenchmarks-report.csv](../artifacts/14/workload-comparison/MixedBenchmarks-report.csv)
+- [MixedBenchmarks-report.html](../artifacts/14/workload-comparison/MixedBenchmarks-report.html)
+- [MixedBenchmarks-console.log](../artifacts/14/workload-comparison/MixedBenchmarks-console.log)
+- [MixedBenchmarks-report.png](../artifacts/14/workload-comparison/MixedBenchmarks-report.png)
+- [verify.txt](../artifacts/14/workload-comparison/verify.txt)
+- [verification.json](../artifacts/14/workload-comparison/verification.json)
+
+## Figure 14-9
+
+Actual BenchmarkDotNet report for the mixed comparison.
+
+[Exhibit or displayed table](../artifacts/14/workload-comparison/MixedBenchmarks-report.png) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [MixedBenchmarks-report.csv](../artifacts/14/workload-comparison/MixedBenchmarks-report.csv)
+- [MixedBenchmarks-report.html](../artifacts/14/workload-comparison/MixedBenchmarks-report.html)
+
+## Benchmark Result Table 14-8
+
+Observe I/O batch throughput, latency, CPU and in-flight work.
+
+[Exhibit or displayed table](../tables/benchmark-14-8.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [observations.csv](../artifacts/14/workload-comparison/observations.csv)
+- [verify.txt](../artifacts/14/workload-comparison/verify.txt)
+- [verification.json](../artifacts/14/workload-comparison/verification.json)
+
+## Benchmark Result Table 14-9
+
+Observe mixed batch throughput, latency, CPU and in-flight work.
+
+[Exhibit or displayed table](../tables/benchmark-14-9.csv) · [Measured source revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/2de64f65c682cb881a835762f81f3f765ddcd3f1/src/recipes/Chapter14/WorkloadComparison)
+
+- [observations.csv](../artifacts/14/workload-comparison/observations.csv)
+- [verify.txt](../artifacts/14/workload-comparison/verify.txt)
+- [verification.json](../artifacts/14/workload-comparison/verification.json)

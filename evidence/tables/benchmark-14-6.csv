@@ -1,0 +1,6 @@
+Method,Mean,Error,StdDev,Allocated
+SequentialIo,7.639 ms,0.4082 ms,0.5854 ms,3.26 MB
+Bounded4,2.187 ms,0.0796 ms,0.1090 ms,3.28 MB
+Bounded8,1.666 ms,0.1369 ms,0.2049 ms,3.28 MB
+Bounded16,2.657 ms,0.3887 ms,0.5697 ms,3.28 MB
+Eager96,5.254 ms,0.6458 ms,0.9666 ms,3.28 MB

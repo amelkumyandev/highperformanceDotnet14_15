@@ -1,0 +1,5 @@
+Method,Items/s,p95 (ms),CPU (ms/batch),Peak HTTP / CPU
+SequentialMixed,758,122.05,169.53,1 / 1
+Fused8,"2,761",33.50,278.91,8 / 8
+Staged8Io1Cpu,986,93.21,166.41,8 / 1
+Staged8Io4Cpu,"2,249",41.38,209.38,8 / 4

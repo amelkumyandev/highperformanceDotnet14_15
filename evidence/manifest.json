@@ -566,6 +566,88 @@
       "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
     },
     {
+      "id": "benchmark-14-6",
+      "label": "Benchmark Result Table 14-6",
+      "title": "Consume 96 HTTP bodies with five fetch policies",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/tables/benchmark-14-6.csv",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.csv",
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.html",
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-console.log",
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.png",
+        "evidence/artifacts/14/workload-comparison/verify.txt",
+        "evidence/artifacts/14/workload-comparison/verification.json"
+      ],
+      "interpretation": "Match the method and read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-14-8",
+      "label": "Figure 14-8",
+      "title": "Actual BenchmarkDotNet report for the io comparison",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.csv",
+        "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the BenchmarkDotNet HTML export, with surrounding whitespace cropped."
+    },
+    {
+      "id": "benchmark-14-7",
+      "label": "Benchmark Result Table 14-7",
+      "title": "Fetch and compress 96 bodies with four execution policies",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/tables/benchmark-14-7.csv",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.csv",
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.html",
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-console.log",
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.png",
+        "evidence/artifacts/14/workload-comparison/verify.txt",
+        "evidence/artifacts/14/workload-comparison/verification.json"
+      ],
+      "interpretation": "Match the method and read Mean, Error, StdDev, and Allocated directly from the BenchmarkDotNet CSV."
+    },
+    {
+      "id": "figure-14-9",
+      "label": "Figure 14-9",
+      "title": "Actual BenchmarkDotNet report for the mixed comparison",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.png",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.csv",
+        "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.html"
+      ],
+      "interpretation": "Screenshot of the BenchmarkDotNet HTML export, with surrounding whitespace cropped."
+    },
+    {
+      "id": "benchmark-14-8",
+      "label": "Benchmark Result Table 14-8",
+      "title": "Observe I/O batch throughput, latency, CPU and in-flight work",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/tables/benchmark-14-8.csv",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/observations.csv",
+        "evidence/artifacts/14/workload-comparison/verify.txt",
+        "evidence/artifacts/14/workload-comparison/verification.json"
+      ],
+      "interpretation": "Use each batch once for wall and mean process CPU time. Divide the item count by total wall time. Take nearest-rank p95 of item completion times from batch release. Take the maximum of observed peaks across the 20 batches."
+    },
+    {
+      "id": "benchmark-14-9",
+      "label": "Benchmark Result Table 14-9",
+      "title": "Observe mixed batch throughput, latency, CPU and in-flight work",
+      "recipeRevision": "2de64f65c682cb881a835762f81f3f765ddcd3f1",
+      "record": "evidence/tables/benchmark-14-9.csv",
+      "inputs": [
+        "evidence/artifacts/14/workload-comparison/observations.csv",
+        "evidence/artifacts/14/workload-comparison/verify.txt",
+        "evidence/artifacts/14/workload-comparison/verification.json"
+      ],
+      "interpretation": "Use each batch once for wall and mean process CPU time. Divide the item count by total wall time. Take nearest-rank p95 of item completion times from batch release. Take the maximum of observed peaks across the 20 batches."
+    },
+    {
       "id": "benchmark-15-1",
       "label": "Benchmark Result Table 15-1",
       "title": "Checksum of 64 values on .NET 11.0.0",
@@ -4778,6 +4860,51 @@
     },
     "evidence/artifacts/18/comparison/CommitBenchmarks-report.png": {
       "sha256": "2feb68c2f96031ce26eb5e0587d4d33af780cc25b5dedeeb29bd69367db85f50"
+    },
+    "evidence/tables/benchmark-14-6.csv": {
+      "sha256": "e2079af6df4262651b10632a2ebb8b6807d30567d15c1d0d34bc4ce6b6c6f561"
+    },
+    "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.csv": {
+      "sha256": "1dd536888f8cf551c78db8b39c68e3d2f03c513df0f04834239bc54e837cc6d8"
+    },
+    "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.html": {
+      "sha256": "3a90dc6c52e013279b49987ecd227ec8691f2c131dc0350fe5ba3e1c9aa6851a"
+    },
+    "evidence/artifacts/14/workload-comparison/IoBenchmarks-console.log": {
+      "sha256": "8e8fcbf584e6afd2fdca1f384f7c01fa785b465a83046ee71eaebe0404e49920"
+    },
+    "evidence/artifacts/14/workload-comparison/IoBenchmarks-report.png": {
+      "sha256": "c9438b64fa811843b3730f54290f21422005afc1677fe3141fedee079f651cb4"
+    },
+    "evidence/artifacts/14/workload-comparison/verify.txt": {
+      "sha256": "04c4bf0aa2802de26e34507dc1a7408b96a89b824baa0fbed94e1317329e7fa5"
+    },
+    "evidence/artifacts/14/workload-comparison/verification.json": {
+      "sha256": "5d9bf0974bfe7c23bc6a3ec25154edd19d98124545bb4a91d5f808e11f3b1271"
+    },
+    "evidence/tables/benchmark-14-7.csv": {
+      "sha256": "15b2cc4a55f494b0d0d29c49468c82e832f47540a83067037a4ca65fc8681315"
+    },
+    "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.csv": {
+      "sha256": "dfe7486d84f6d880c8ef10edb9e54f79a6bf75c849cddb9dda6047c545f8b89d"
+    },
+    "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.html": {
+      "sha256": "9a47cefbc2c3718eb81aa1c0fc5da6fda05fb648836f65026c367e0b6c7042ef"
+    },
+    "evidence/artifacts/14/workload-comparison/MixedBenchmarks-console.log": {
+      "sha256": "b53fbfa439fc185b6661b04d9762ee678c4526a4a272722202c5fb3f4419b8ef"
+    },
+    "evidence/artifacts/14/workload-comparison/MixedBenchmarks-report.png": {
+      "sha256": "c7f949fb813e9b0f55ba0c9f6f8e660543c167e033faee7141872833a3a06541"
+    },
+    "evidence/tables/benchmark-14-8.csv": {
+      "sha256": "7a721cfce3c1930650a8c1520e8861a2b5b24c1bf70e83d69434b6fde269cdd1"
+    },
+    "evidence/artifacts/14/workload-comparison/observations.csv": {
+      "sha256": "e0d96314ebf5fa010877aa041459d6fa44c410944c54150cfa71b206ab8da36a"
+    },
+    "evidence/tables/benchmark-14-9.csv": {
+      "sha256": "6ffd6b5a07c977322e03108a000c055e9605a66a09b8f3ee8c9c00e6bffb7d34"
     }
   }
 }
