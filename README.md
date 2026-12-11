@@ -207,6 +207,23 @@ dotnet-trace collect --output $trace --show-child-io `
 dotnet $app --read-trace $trace
 ```
 
+### Server Gen 2 with background GC off and on
+
+Use PowerShell 7, the x64 .NET 11.0.100 SDK with the .NET 11.0.0 runtime, and a host with at least four logical processors. This experiment uses the same warmed reference graph and checksummed traversal in both cases. The baseline disables background GC. The other case enables it. Each process requests a nonblocking Gen 2 collection, and the reader verifies the collection type from the trace. The script alternates case order and writes the raw `.nettrace` files, decoded events, worker settings, and `samples.csv` to a new output directory. [Microsoft’s background GC reference](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/background-gc) · [Microsoft’s GC events reference](https://learn.microsoft.com/en-us/dotnet/fundamentals/diagnostics/runtime-garbage-collection-events)
+
+```powershell
+$lab = 'src/recipes/Chapter08/MemoryPressureLab'
+$tools = Join-Path $env:TEMP 'chapter08-gen2-tools'
+dotnet tool install dotnet-trace --version 10.0.750501 --tool-path $tools --allow-roll-forward
+dotnet build $lab -c Release -p:LangVersion=15.0
+$app = "$lab/bin/Release/net11.0/MemoryPressureLab.dll"
+$output = Join-Path $env:TEMP ('chapter08-gen2-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+& "$lab/Compare-ServerGen2.ps1" -Dll $app -Output $output `
+  -DotNet (Get-Command dotnet).Source -TraceTool "$tools/dotnet-trace.exe" -Repeats 7
+```
+
+Both cases use `DOTNET_gcServer=1`, `DOTNET_PROCESSOR_COUNT=4`, `DOTNET_GCHeapCount=4`, `DOTNET_GCDynamicAdaptationMode=0`, and `GCLatencyMode.Interactive`. The baseline sets `DOTNET_gcConcurrent=0`. The background case sets `DOTNET_gcConcurrent=1`. `GcMs` measures `GCStart` through `GCStop`. `PauseMs` sums complete runtime suspension windows. `OverlapMs` is the intersection of the collection and traversal intervals. These are durations for an induced collection in a traced workload. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector) · [Microsoft’s `GC.Collect` reference](https://learn.microsoft.com/en-us/dotnet/api/system.gc.collect?view=net-11.0)
+
 `PoolingBenchmarks` compares owned, pooled, and cleared pooled arrays. Setup validates that all three return the same checksum. Keep the original BenchmarkDotNet reports with your results.
 
 ```powershell
