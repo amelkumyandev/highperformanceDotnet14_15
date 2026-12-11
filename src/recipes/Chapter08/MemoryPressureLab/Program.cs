@@ -18,13 +18,15 @@ switch (args)
         return 0;
     case ["--read-trace", var path] when File.Exists(path):
         return PauseReader.Run(path);
+    case ["--read-trace", var path, "--timeline"] when File.Exists(path):
+        return PauseReader.Run(path, timeline: true);
     case ["--server-gen2", var background] when background is "on" or "off":
         ServerGen2.Run(background == "on");
         return 0;
     case ["--read-server-gen2", var path, var background] when (background is "on" or "off") && File.Exists(path):
         return ServerGen2Trace.Run(path, background == "on");
     default:
-        Console.Error.WriteLine("Usage: MemoryPressureLab --mode-probe <mode> <blocks> | --ceiling | --stores old|young | --read-trace <file> | --server-gen2 on|off | --read-server-gen2 <file> on|off");
+        Console.Error.WriteLine("Usage: MemoryPressureLab --mode-probe <mode> <blocks> | --ceiling | --stores old|young | --read-trace <file> [--timeline] | --server-gen2 on|off | --read-server-gen2 <file> on|off");
         return 2;
 }
 

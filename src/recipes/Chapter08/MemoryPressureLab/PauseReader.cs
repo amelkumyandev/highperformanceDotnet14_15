@@ -2,7 +2,7 @@ using Microsoft.Diagnostics.Tracing;
 
 internal static class PauseReader
 {
-    public static int Run(string path)
+    public static int Run(string path, bool timeline = false)
     {
         using var trace = new EventPipeEventSource(path);
         var phases = new List<Phase>();
@@ -53,7 +53,7 @@ internal static class PauseReader
                 return;
             if (suspendedAt is double start && data.TimeStampRelativeMSec >= start)
             {
-                active.Suspensions.Add(data.TimeStampRelativeMSec - start);
+                active.Suspensions.Add((start - active.StartMs, data.TimeStampRelativeMSec - active.StartMs));
                 suspendedAt = null;
             }
             else
@@ -67,10 +67,20 @@ internal static class PauseReader
             return 1;
         }
 
+        if (timeline)
+        {
+            Console.WriteLine("phase,start_ms,end_ms,duration_ms");
+            foreach (Phase phase in phases)
+                foreach (var window in phase.Suspensions)
+                    Console.WriteLine(FormattableString.Invariant(
+                        $"{phase.Name},{window.Start:F6},{window.End:F6},{window.End - window.Start:F6}"));
+            return 0;
+        }
+
         Console.WriteLine("Complete suspension windows from GCSuspendEEStart to GCRestartEEStop.");
         foreach (Phase phase in phases)
         {
-            double[] sorted = phase.Suspensions.Order().ToArray();
+            double[] sorted = phase.Suspensions.Select(window => window.End - window.Start).Order().ToArray();
             Console.WriteLine(FormattableString.Invariant(
                 $"{phase.Name}: {phase.EndMs - phase.StartMs:F3} ms; {phase.Collections} GC starts; {sorted.Length} paired windows"));
             if (sorted.Length > 0)
@@ -90,6 +100,6 @@ internal static class PauseReader
     {
         public int Collections { get; set; }
         public double EndMs { get; set; }
-        public List<double> Suspensions { get; } = [];
+        public List<(double Start, double End)> Suspensions { get; } = [];
     }
 }

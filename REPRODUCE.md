@@ -4,7 +4,7 @@ Start with the chapter and the result label. The links below open the reproducti
 
 ## Install and pin the toolchain
 
-Use PowerShell on Windows x64 for the worked example. Install Git and allow the .NET CLI to restore the published packages. Start with a new run directory. The pinned SDK supplies both .NET 11.0.0 shared frameworks used by the example. [Microsoft's .NET install-script reference](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) · [SDK selection with global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)
+Use PowerShell 7 on Windows x64 for the worked example. Install Git and allow the .NET CLI to restore the published packages. Start with a new run directory. The pinned SDK supplies both .NET 11.0.0 shared frameworks used by the example. [Microsoft's .NET install-script reference](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) · [SDK selection with global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -41,6 +41,9 @@ $revision = 'fa22fcdccf73cae581a76f65c0b59812b2c9f7cd'
 git clone 'https://github.com/amelkumyandev/highperformanceDotnet14_15.git' $repo
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed.' }
 Set-Location $repo
+$checks = Join-Path $run 'checks'
+Copy-Item 'scripts/appendix-a' $checks -Recurse
+git rev-parse HEAD | Set-Content (Join-Path $evidence 'checks-revision.txt')
 git switch --detach $revision
 if ($LASTEXITCODE -ne 0) { throw 'Revision checkout failed.' }
 if ((git rev-parse HEAD) -ne $revision) { throw 'Wrong revision.' }
@@ -60,50 +63,40 @@ dotnet run --project $project -c Release --no-build -- --verify |
 if ($LASTEXITCODE -ne 0) { throw 'Fixture verification failed.' }
 ```
 
-Each suite uses its own process launches. The four jobs run 11 cases with three launches per case.
+Each suite uses a fresh artifacts directory. All eleven cases run three launches each with four warmups and twelve measured iterations. The feed uses one invocation per iteration. The other jobs use a 100 ms iteration target with automatic invocation counts.
 
 ```powershell
-dotnet run --project $project -c Release --no-build -- `
-  --filter '*FeedBenchmarks*' --launchCount 3 --warmupCount 4 `
-  --iterationCount 12 --invocationCount 1 --unrollFactor 1 |
-  Tee-Object (Join-Path $evidence 'Feed-run.log')
-if ($LASTEXITCODE -ne 0) { throw 'Feed benchmark failed.' }
-foreach ($suite in @('Codec', 'Transport', 'Search')) {
+foreach ($suite in @('Feed', 'Codec', 'Transport', 'Search')) {
+  $artifacts = Join-Path $evidence $suite
+  New-Item -ItemType Directory -Path $artifacts | Out-Null
+  $job = if ($suite -eq 'Feed') {
+    @('--invocationCount','1','--unrollFactor','1')
+  } else { @('--iterationTime','100') }
   dotnet run --project $project -c Release --no-build -- `
     --filter "*${suite}Benchmarks*" --launchCount 3 --warmupCount 4 `
-    --iterationCount 12 --iterationTime 100 |
-    Tee-Object (Join-Path $evidence "$suite-run.log")
+    --iterationCount 12 @job --artifacts $artifacts |
+    Tee-Object (Join-Path $artifacts 'console.log')
   if ($LASTEXITCODE -ne 0) { throw "$suite benchmark failed." }
 }
 ```
 
-Keep the raw reports and confirm that the expected cases ran. Benchmark time and allocation are fresh observations of your environment. Check the process runtime, exits, row names, units, workload sizes and job settings before comparing with the book.
+The verifier checks each method and parameter tuple against the case manifest. It checks the job settings, warmups, measured iterations, runtime and exit in each launch, then matches the CSV row to the console summary. It records the source revision and SHA-256 fingerprints of the console, CSV and HTML. Run the check before moving the evidence because the console names the original export paths.
 
 ```powershell
-$reports = Join-Path $repo 'BenchmarkDotNet.Artifacts'
-Copy-Item $reports (Join-Path $evidence 'BenchmarkDotNet.Artifacts') -Recurse
-$csv = Join-Path $reports 'results/CodecBenchmarks-report.csv'
+$csv = Join-Path $evidence 'Codec/results/CodecBenchmarks-report.csv'
 Import-Csv $csv | Select-Object Method, Mean, Error, StdDev, Allocated
-Select-String -Path (Join-Path $evidence '*-run.log') `
-  -Pattern '^// Runtime=', '^// GC=', 'has exited with code 0', 'MinIterationTime'
-
-$cases = [ordered]@{ Feed = 2; Codec = 3; Transport = 2; Search = 4 }
-foreach ($suite in $cases.Keys) {
-  $csv = Join-Path $reports "results/${suite}Benchmarks-report.csv"
-  $rows = @(Import-Csv $csv)
-  $log = Join-Path $evidence "$suite-run.log"
-  $exits = @(Select-String -Path $log 'has exited with code 0')
-  $runtime = @(Select-String -Path $log '^// Runtime=\.NET 11\.0\.0 \(11\.0\.0, 11\.0\.26\.53018\)')
-  if ($rows.Count -ne $cases[$suite] -or ($rows | Where-Object Mean -eq 'NA') -or
-      $exits.Count -ne 3 * $cases[$suite] -or $runtime.Count -ne $exits.Count) {
-    throw "Incomplete or mismatched $suite run."
-  }
-}
 ```
+
+```powershell
+& (Join-Path $checks 'Confirm-Chapter21Run.ps1') -Evidence $evidence
+Get-Content (Join-Path $evidence 'chapter21-verification.json')
+```
+
+Matched cases and settings make the timing comparison interpretable. Host load, processor operation and OS scheduling can still differ. The same JSON case averaged 35.00 µs in Chapter 21 and 71.49 µs in the original Appendix A replay, with 39.73 KB allocated in both. The measurements establish the variation.
 
 ## Capture the matching live heaps
 
-Install the pinned collector into the run directory. Run one worker mode at a time. The worker prints a PID and waits for Enter. Repeat with `$mode = 'protobuf'` after releasing the JSON worker. [Microsoft's dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+Install the pinned collector into the run directory. The worker opens in its own window, prints READY and its PID, and waits for Enter. The launcher records its PID, full DLL path and UTC start time. Repeat with `$mode = 'protobuf'` after releasing the JSON worker. [Microsoft's dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
 ```powershell
 $tools = Join-Path $run 'tools'
@@ -113,14 +106,20 @@ $dumper = Join-Path $tools 'dotnet-dump.exe'
 & $dumper --version | Tee-Object (Join-Path $evidence 'dotnet-dump-version.txt')
 
 $mode = 'json'
-$caseBuild = Split-Path -Parent $project
-$dll = Join-Path $caseBuild 'bin/Release/net11.0/CaseStudyBenchmarks.dll'
-dotnet exec --fx-version 11.0.0 $dll --hold $mode
+$dll = (Get-Item (Join-Path (Split-Path -Parent $project) `
+  'bin/Release/net11.0/CaseStudyBenchmarks.dll')).FullName
+$arguments = @('exec','--fx-version','11.0.0',('"{0}"' -f $dll),'--hold',$mode)
+$held = Start-Process (Join-Path $sdk 'dotnet.exe') -ArgumentList $arguments -PassThru
+[ordered]@{
+  Pid = $held.Id; Dll = $dll; Mode = $mode
+  StartedUtcTicks = $held.StartTime.ToUniversalTime().Ticks
+} | ConvertTo-Json | Set-Content (Join-Path $evidence "$mode-worker.json")
 ```
 
-In a second PowerShell window, enter the printed run directory, the running mode and the worker PID. Wait for the collection to finish before pressing Enter in the worker.
+In a second PowerShell window, enter the printed run directory and mode. Match the READY PID to the launch receipt. The check verifies the live process start time, full DLL path and mode immediately before collection. Keep the worker waiting until collection finishes. [Win32_Process](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process) · [Process.StartTime](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.starttime)
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $run = Read-Host 'Run directory printed above'
 $sdk = Join-Path $run 'dotnet'
 $env:DOTNET_ROOT = $sdk
@@ -128,12 +127,12 @@ $env:DOTNET_ROOT_X64 = $sdk
 $evidence = Join-Path $run 'evidence'
 $dumper = Join-Path $run 'tools/dotnet-dump.exe'
 $mode = Read-Host 'Mode (json or protobuf)'
-if ($mode -notin @('json', 'protobuf')) { throw 'Unknown hold mode.' }
-$samplePid = [int](Read-Host 'PID printed by the waiting worker')
-$worker = Get-CimInstance Win32_Process -Filter "ProcessId = $samplePid"
-if ($worker.CommandLine -notmatch "CaseStudyBenchmarks[.]dll.*--hold\s+$mode\b") {
-  throw 'PID does not match the expected sample and mode.'
-}
+if ($mode -notin @('json','protobuf')) { throw 'Unknown hold mode.' }
+$held = Get-Content (Join-Path $evidence "$mode-worker.json") -Raw | ConvertFrom-Json
+$samplePid = [int](Read-Host 'PID printed by the READY worker')
+if ($samplePid -ne $held.Pid -or $mode -ne $held.Mode) { throw 'Worker differs from receipt.' }
+$check = Join-Path $run 'checks/Confirm-HeapWorker.ps1'
+& $check -SamplePid $samplePid -Dll $held.Dll -Mode $mode -StartedUtcTicks $held.StartedUtcTicks
 $dumpFile = Join-Path $evidence "$mode.dmp"
 & $dumper collect -p $samplePid --type Heap -o $dumpFile
 if ($LASTEXITCODE -ne 0) { throw 'Heap capture failed.' }
@@ -181,6 +180,8 @@ $caseBuild = Split-Path -Parent $project
 Copy-Item (Join-Path $caseBuild 'obj/project.assets.json') $evidence
 Copy-Item (Join-Path $caseBuild 'bin/Release/net11.0/CaseStudyBenchmarks.runtimeconfig.json') $evidence
 ```
+
+Read the outputs with the [Appendix B artifact walkthrough](READ-ARTIFACTS.md).
 
 ## Chapter commands
 
