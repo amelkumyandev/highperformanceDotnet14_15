@@ -1,0 +1,12 @@
+ReadTask: flags 8200 (0x2008); state machine (none); IL bytes 15.
+ReadValueTask: flags 8200 (0x2008); state machine (none); IL bytes 15.
+StackEntry: flags 8200 (0x2008); state machine (none); IL bytes 22.
+StackChild: flags 8200 (0x2008); state machine (none); IL bytes 18.
+Live managed stack inside the resumed operation:
+   at AsyncOperations.PrintLiveStack()
+   at AsyncOperations.StackChild(Task`1 gate)
+   at System.Threading.ThreadPoolWorkQueue.Dispatch()
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerDoWork(PortableThreadPool threadPoolInstance)
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
+   at System.Threading.Thread.StartCallback(Thread* pThread)
+

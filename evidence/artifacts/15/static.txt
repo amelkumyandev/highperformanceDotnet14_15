@@ -1,0 +1,13 @@
+Loading core dump: sample.dmp ...
+Class Name:      InteropProbe
+mdToken:         0000000002000003
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter15-review\stage\InteropBenchmarks\bin\Release\net11.0\InteropBenchmarks.dll
+Parent:    00007ff8e4b047b0
+Module:          00007ff8e4ddd7b8
+Method Table:    00007ff8e4e0c450
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     2
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e61c38 04000005        8      System.UInt32[]   No   static 0000020c65896aa0 retainedPinned
+00007ff8e4e64570 04000006       10         NativeBuffer   No   static 0000000000000000 retainedNative

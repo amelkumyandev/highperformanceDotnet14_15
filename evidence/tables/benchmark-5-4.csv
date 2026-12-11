@@ -1,0 +1,6 @@
+Method,Mean,Error,StdDev,Allocated,"Gen0 / 1,000"
+Classes,1.541 μs,0.0814 μs,0.0871 μs,16.02 KB,1.2952
+RecordClasses,1.621 μs,0.1182 μs,0.1214 μs,16.02 KB,1.3017
+Structs,2.613 μs,0.1845 μs,0.1974 μs,4.02 KB,0.3263
+RecordStructs,2.350 μs,0.0504 μs,0.0539 μs,4.02 KB,0.2975
+BoxedStructs,1.384 μs,0.0501 μs,0.0514 μs,16.02 KB,1.2958

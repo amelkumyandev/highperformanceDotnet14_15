@@ -1,0 +1,12 @@
+Loading core dump: dictionary.dmp ...
+Class Name:      SnapshotProbe
+mdToken:         0000000002000007
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter09\net11.0\CollectionBenchmarks\bin\Release\net11.0\CollectionBenchmarks.dll
+Parent:    00007ffc4e6b47b0
+Module:          00007ffc4e98d7b8
+Method Table:    00007ffc4ea10b70
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc4e9b1ba0 0400000e        8 ...Private.CoreLib]]   No   static 0000020056102a68 retained

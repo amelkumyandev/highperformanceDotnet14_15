@@ -1,0 +1,12 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter20-review\final-diagnostics\dump-all\sample.dmp ...
+Class Name:      RetentionBenchmarks
+mdToken:         0000000002000006
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter20-review\stage\RegressionBenchmarks\bin\Release\net11.0\RegressionBenchmarks.dll
+Parent:    00007ff8e4b147b0
+Module:          00007ff8e4ded7b8
+Method Table:    00007ff8e4e15648
+Class Attributes:    00100001  
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e1ffb0 0400000a        8           ReplyStore   No   static 0000024e07837ef0 retained

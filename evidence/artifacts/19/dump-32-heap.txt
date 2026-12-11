@@ -1,0 +1,6 @@
+Loading core dump: sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e4e4ca28     1       280 RetainedDelivery[]
+7ff8e4e48e48    32     1,024 RetainedDelivery
+Total 33 objects, 1,304 bytes

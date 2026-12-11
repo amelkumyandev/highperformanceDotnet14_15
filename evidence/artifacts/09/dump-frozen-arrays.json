@@ -1,0 +1,26 @@
+[
+  {
+    "Field": "_keys",
+    "Address": "000002507010b280",
+    "Bytes": 131096,
+    "Length": 16384
+  },
+  {
+    "Field": "_values",
+    "Address": "000002506f502b50",
+    "Bytes": 65560,
+    "Length": 16384
+  },
+  {
+    "Field": "_buckets",
+    "Address": "000002507019e860",
+    "Bytes": 349040,
+    "Length": 43627
+  },
+  {
+    "Field": "HashCodes",
+    "Address": "000002506f5250a0",
+    "Bytes": 65560,
+    "Length": 16384
+  }
+]

@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/packages.lock.json')">
+    <RestoreLockedMode Condition="'$(RestoreLockedMode)' == ''">true</RestoreLockedMode>
+    <RuntimeFrameworkVersion Condition="'$(RuntimeFrameworkVersion)' == ''">11.0.0</RuntimeFrameworkVersion>
+    <RollForward Condition="'$(RollForward)' == ''">Disable</RollForward>
+  </PropertyGroup>
+</Project>

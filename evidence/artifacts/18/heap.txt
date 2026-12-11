@@ -1,0 +1,19 @@
+Loading core dump: sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e5c489b8     1        24 Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache+<>c__3<System.Collections.Generic.IAsyncEnumerable<OrderSummary>>
+7ff8e6221ef8     1        24 Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable<OrderSummary>+AsyncEnumerator+<>c
+7ff8e64c9198     1        24 System.Collections.Generic.GenericEqualityComparer<OrderSummary>
+7ff8e5c02680     1        32 System.Linq.Expressions.Expression1<System.Func<Order, OrderSummary>>
+7ff8e5c02968     1        32 Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable<OrderSummary>
+7ff8e4e7bf28     1        32 System.Collections.Generic.List<OrderSummary>
+7ff8e5c45478     1        56 System.Func<Microsoft.EntityFrameworkCore.Query.QueryContext, System.Collections.Generic.IAsyncEnumerable<OrderSummary>>
+7ff8e61e66a0     1        56 System.Func<Microsoft.EntityFrameworkCore.Query.QueryContext, System.Data.Common.DbDataReader, Microsoft.EntityFrameworkCore.Query.Internal.ResultContext, Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryResultCoordinator, OrderSummary>
+7ff8e6222010     1        56 System.Func<Microsoft.EntityFrameworkCore.DbContext, Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable<OrderSummary>+AsyncEnumerator, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.Boolean>>
+7ff8e64c4df0     1        56 System.Func<System.Int32, OrderSummary>
+7ff8e621b400     1       136 Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable<OrderSummary>+AsyncEnumerator
+7ff8e62fcbf0     1       136 System.Runtime.CompilerServices.AsyncTaskMethodBuilder<System.Boolean>+AsyncStateMachineBox<Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable<OrderSummary>+AsyncEnumerator+<MoveNextAsync>d__20>
+7ff8e62fd9e0     1       168 System.Runtime.CompilerServices.AsyncTaskMethodBuilder<System.Collections.Generic.List<OrderSummary>>+AsyncStateMachineBox<Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions+<ToListAsync>d__69<OrderSummary>>
+7ff8e5c09048     2    16,432 OrderSummary[]
+7ff8e4e7bdb0 2,048    65,536 OrderSummary
+Total 2,063 objects, 82,800 bytes

@@ -1,0 +1,12 @@
+Loading core dump: worker.dmp ...
+Class Name:      DeploymentWorker
+mdToken:         0000000002000003
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter06\net11.0\SCD-JIT\DeploymentWorker.dll
+Parent:    00007ffc417947b0
+Module:          00007ffc41a6d7b8
+Method Table:    00007ffc41a6f618
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc41a92210 04000004        8     DeploymentItem[]   No   static 0000022a4d84aa08 latest

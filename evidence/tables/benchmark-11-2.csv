@@ -1,0 +1,7 @@
+Method,Values,Mean,StdDev,Allocated
+Scalar,"16,384","3,419.4 ns",100.96 ns,0 B
+PortableVector,"16,384",702.1 ns,54.94 ns,0 B
+Dispatched,"16,384",588.9 ns,37.94 ns,0 B
+Scalar,"16,387","3,477.4 ns",136.50 ns,0 B
+PortableVector,"16,387",694.3 ns,42.72 ns,0 B
+Dispatched,"16,387",602.0 ns,13.51 ns,0 B

@@ -1,0 +1,5 @@
+Method,Cells,Mean,StdDev,Allocated
+ShortPin,"4,096",236.0 ns,4.53 ns,4.02 KB
+DirectPinnedAllocation,"4,096","1,899.5 ns",68.99 ns,4.02 KB
+ShortPin,"16,384","1,031.5 ns",122.89 ns,16.02 KB
+DirectPinnedAllocation,"16,384","7,457.9 ns",406.08 ns,16.03 KB

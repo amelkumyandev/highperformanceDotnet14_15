@@ -1,0 +1,5 @@
+Records,Method,Mean (ns),StdDev (ns),Allocated (B)
+16,Substring,112.57,4.964,640
+16,Span,63.82,4.062,0
+256,Substring,"1,600.25",79.939,"10,240"
+256,Span,"1,230.47",82.480,0

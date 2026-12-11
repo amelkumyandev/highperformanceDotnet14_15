@@ -1,0 +1,13 @@
+Loading core dump: sample.dmp ...
+Class Name:      HeapProbe
+mdToken:         0000000002000005
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter12-reviewed\net11-default\AsyncBenchmarks.Net11\bin\Release\net11.0\AsyncBenchmarks.Net11.dll
+Parent:    00007ffc833b47b0
+Module:          00007ffc8368d7b8
+Method Table:    00007ffc837132e0
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     2
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc836b6b48 04000008        8 ...Private.CoreLib]]   No   static 0000020306c3e9d0 retained
+00007ffc83487c98 04000009        8         System.Int32  Yes   static                2 resumedThreadId

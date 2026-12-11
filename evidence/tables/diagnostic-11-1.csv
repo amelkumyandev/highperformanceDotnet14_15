@@ -1,0 +1,8 @@
+Layout,Object or field,Elements,Bytes,Reachable via
+Rows,Chapter11Sample[],"65,536","2,097,176",Static
+Columns,SampleColumns,,56,Static
+Columns,Values,"65,536","262,168",Holder
+Columns,Statuses,"65,536","262,168",Holder
+Columns,Timestamps,"65,536","524,312",Holder
+Columns,SensorIds,"65,536","524,312",Holder
+Columns,Sequences,"65,536","524,312",Holder

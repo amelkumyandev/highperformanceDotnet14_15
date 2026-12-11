@@ -1,0 +1,6 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e4dbd7b8
+Assembly:    InteropBenchmarks.dll
+Token:       0000000002000003
+MethodTable: 00007ff8e4dec450
+Name:        InteropProbe

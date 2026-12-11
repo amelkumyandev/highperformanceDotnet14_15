@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored <user-home>\AppData\Local\Temp\hpnet-chapter03-listings-review\net11.0\TieringAudit\TieringAudit.csproj (in 5.41 sec).
+  TieringAudit -> <user-home>\AppData\Local\Temp\hpnet-chapter03-listings-review\net11.0\TieringAudit\bin\Release\net11.0\win-x64\TieringAudit.dll
+  TieringAudit -> <user-home>\AppData\Local\Temp\hpnet-chapter03-listings-review\net11.0\r2r-win-x64\

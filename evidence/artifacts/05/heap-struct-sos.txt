@@ -1,0 +1,18 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-foundations-20261211\runs\heap-struct\sample.dmp ...
+11.0.26.53018 free
+Workstation mode
+SOS Version: 10.0.15.501 retail build
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e5c59b30     1        24 RepresentationBenchmarks
+7ff8e5c5c7a8     1        24 RepresentationBenchmarks+<>c
+7ff8e5c5e450     1        56 System.Func<System.Int32, RepresentationBenchmarks+ReferenceCell>
+7ff8e5c5cfc0     1        56 System.Func<RepresentationBenchmarks+ReferenceCell, System.ValueTuple<System.Int32, System.Int32>>
+7ff8e5c5ed88     1        56 System.Func<System.Int32, RepresentationBenchmarks+ReferenceRecord>
+7ff8e5c5d600     1        56 System.Func<RepresentationBenchmarks+ReferenceRecord, System.ValueTuple<System.Int32, System.Int32>>
+7ff8e5c5eff0     1        56 System.Func<System.Int32, RepresentationBenchmarks+Cell>
+7ff8e5c5d808     1        56 System.Func<RepresentationBenchmarks+Cell, System.ValueTuple<System.Int32, System.Int32>>
+7ff8e5c5f4e8     1        56 System.Func<System.Int32, RepresentationBenchmarks+ValueRecord>
+7ff8e5c5df40     1        56 System.Func<RepresentationBenchmarks+ValueRecord, System.ValueTuple<System.Int32, System.Int32>>
+7ff8e5c5c2b8     1     4,120 RepresentationBenchmarks+Cell[]
+Total 11 objects, 4,616 bytes

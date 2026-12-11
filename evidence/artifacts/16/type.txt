@@ -1,0 +1,10 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e4dbd7b8
+Assembly:    IoBenchmarks.dll
+Token:       0000000002000008
+MethodTable: 00007ff8e4e43678
+Name:        PipelineProbe
+-----------------------
+Token:       000000000200001c
+MethodTable: 00007ff8e4e46ff0
+Name:        PipelineProbe+<HoldAsync>d__1

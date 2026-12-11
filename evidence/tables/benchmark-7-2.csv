@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+SpanSum,223.9 ns,5.95 ns,6.11 ns,0 B
+FixedPointerSum,317.9 ns,14.26 ns,14.65 ns,0 B

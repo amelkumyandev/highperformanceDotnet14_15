@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+RebuildLookup,246.9 μs,2.50 μs,3.89 μs,791.8 KB
+ReuseLookup,189.4 μs,4.70 μs,7.32 μs,30.98 KB

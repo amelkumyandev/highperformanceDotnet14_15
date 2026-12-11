@@ -1,0 +1,6 @@
+Loading core dump: dictionary.dmp ...
+Module:      00007ffc4e98d7b8
+Assembly:    CollectionBenchmarks.dll
+Token:       0000000002000007
+MethodTable: 00007ffc4ea10b70
+Name:        SnapshotProbe

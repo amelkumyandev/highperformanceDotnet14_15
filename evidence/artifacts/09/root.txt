@@ -1,0 +1,10 @@
+Loading core dump: dictionary.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    00000200539c13e8 (strong handle)
+          -> 020054000028     System.Object[] 
+          -> 020056102a68     System.Collections.Generic.Dictionary<System.String, System.Int32> (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

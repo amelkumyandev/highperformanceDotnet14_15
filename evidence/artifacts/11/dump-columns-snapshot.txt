@@ -1,0 +1,12 @@
+Loading core dump: columns.dmp ...
+Name:        SampleColumns
+MethodTable: 00007ffc64c17870
+Size:        56(0x38) bytes
+File:        <user-home>\AppData\Local\Temp\hpnet-chapter11\net11.0\CpuMemoryBenchmarks\bin\Release\net11.0\CpuMemoryBenchmarks.dll
+Fields:
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc64b4f5d0 0400000b        8      System.UInt32[]   No instance 000002a869200080 Values
+00007ffc64b4f5d0 0400000c       10      System.UInt32[]   No instance 000002a8692400b8 Statuses
+00007ffc64c18388 0400000d       18       System.Int64[]   No instance 000002a8692800f0 Timestamps
+00007ffc64c18388 0400000e       20       System.Int64[]   No instance 000002a869300128 SensorIds
+00007ffc64c18388 0400000f       28       System.Int64[]   No instance 000002a869380160 Sequences

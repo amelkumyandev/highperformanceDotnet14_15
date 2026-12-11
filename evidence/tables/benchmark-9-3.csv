@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+LockedDictionary,"1,435.7 μs",479.17 μs,492.07 μs,3.84 KB
+ConcurrentUpdates,779.6 μs,30.43 μs,32.56 μs,5.58 KB

@@ -1,0 +1,14 @@
+[
+  {
+    "Field": "_buckets",
+    "Address": "0000020056102ab8",
+    "Bytes": 70100,
+    "Length": 17519
+  },
+  {
+    "Field": "_entries",
+    "Address": "0000020056c40080",
+    "Bytes": 420480,
+    "Length": 17519
+  }
+]

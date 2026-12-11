@@ -1,0 +1,5 @@
+Method,Input rows,Mean,StdDev,Allocated
+ManualArray,256,171.5 ns,13.59 ns,928 B
+LinqArray,256,151.9 ns,5.17 ns,384 B
+ManualArray,"16,384","7,324.9 ns",494.91 ns,49456 B
+LinqArray,"16,384","6,187.2 ns",355.96 ns,16512 B

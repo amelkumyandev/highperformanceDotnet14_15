@@ -2,15 +2,25 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with the .NET 11 SDK. All companion projects target net11.0. Use the documented .NET 11 SDK and runtime patch for the timing runs. Each experiment holds that runtime fixed and compares implementations, workload conditions, or settings.
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The root `global.json` pins the SDK and disables SDK roll-forward. All 29 projects target net11.0 and restore against checked-in NuGet lock files. The projects request runtime 11.0.0 with runtime roll-forward disabled. The verifier checks build 11.0.26.53018. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
 Use the [artifact walkthrough](READ-ARTIFACTS.md) to read the GC timeline, request trace, heap, and SQL plan examples.
+Find each result by its label in the [evidence index](EVIDENCE.md).
 The [GC, representation, and threading comparisons](#gc-representation-and-threading-comparisons) run additional cases for Chapters 5, 7, 8, 9, 12, and 14.
 
-```sh
-dotnet build HighPerformanceDotNet.slnx -c Release
+```powershell
+pwsh -NoProfile -File ./Verify.ps1
 ```
+
+On Windows x64, the verifier uses PowerShell 7, runs a locked restore and Release build, then checks the recipes and evidence hashes. The report records passes, failures, and missing prerequisites for local SQL Server, RabbitMQ, Visual C++, and QUIC. It records a real pinning trace using the tool version pinned in `.config/dotnet-tools.json`. Run with `-RequireAll` to treat skipped checks as a failed verification. Use `-DotNet PATH` with the isolated SDK if it sits outside PATH. For a four-case BenchmarkDotNet smoke run, add `-BenchmarkSmoke` from a comma-free checkout. The book's timing jobs use the settings in their chapter sections.
+
+```sh
+dotnet restore HighPerformanceDotNet.slnx --locked-mode
+dotnet build HighPerformanceDotNet.slnx -c Release --no-restore
+```
+
+When intentionally changing a package, regenerate and review the lock files with `dotnet restore HighPerformanceDotNet.slnx --use-lock-file --force-evaluate -p:RestoreLockedMode=false`, then run the verifier again. [NuGet locked mode](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-restore#options)
 
 ## Chapter 1. Decide What Performance Means for the System
 

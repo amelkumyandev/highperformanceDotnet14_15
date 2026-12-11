@@ -1,0 +1,66 @@
+{
+  "8": {
+    "p99_ms": 3.2447,
+    "stages": [
+      {
+        "stage": "before",
+        "retained": 8,
+        "pooled": 1048576,
+        "allocations": 8,
+        "discards": 0,
+        "working_set": 56049664,
+        "gen2": 0
+      },
+      {
+        "stage": "drained",
+        "retained": 8,
+        "pooled": 1048576,
+        "allocations": 8,
+        "discards": 0,
+        "working_set": 66588672,
+        "gen2": 1
+      },
+      {
+        "stage": "idle-1000ms",
+        "retained": 8,
+        "pooled": 1048576,
+        "allocations": 8,
+        "discards": 0,
+        "working_set": 68796416,
+        "gen2": 1
+      }
+    ]
+  },
+  "2": {
+    "p99_ms": 3.564,
+    "stages": [
+      {
+        "stage": "before",
+        "retained": 2,
+        "pooled": 262144,
+        "allocations": 50,
+        "discards": 48,
+        "working_set": 62029824,
+        "gen2": 2
+      },
+      {
+        "stage": "drained",
+        "retained": 2,
+        "pooled": 262144,
+        "allocations": 818,
+        "discards": 816,
+        "working_set": 62349312,
+        "gen2": 34
+      },
+      {
+        "stage": "idle-1000ms",
+        "retained": 2,
+        "pooled": 262144,
+        "allocations": 818,
+        "discards": 816,
+        "working_set": 63053824,
+        "gen2": 34
+      }
+    ]
+  }
+}

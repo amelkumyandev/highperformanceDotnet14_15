@@ -1,0 +1,7 @@
+Loading core dump: columns.dmp ...
+Name:        System.UInt32[]
+MethodTable: 00007ffc64b4f5d0
+Size:        262168(0x40018) bytes
+Array:       Rank 1, Number of elements 65536, Type UInt32
+Fields:
+None

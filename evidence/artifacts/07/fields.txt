@@ -1,0 +1,15 @@
+Loading core dump: pinning.dmp ...
+Class Name:      PinningProbe
+mdToken:         0000000002000006
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter07\net11.0\PinningBenchmarks\bin\Release\net11.0\PinningBenchmarks.dll
+Parent:    00007ffc4d3847b0
+Module:          00007ffc4d65d7b8
+Method Table:    00007ffc4d68c888
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     4
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc4d68d7c8 04000004        8      Chapter07Cell[]   No   static 00000220fa096158 ordinary
+00007ffc4d68d7c8 04000005       10      Chapter07Cell[]   No   static 00000220f7802020 pinned
+00007ffc4d68d7c8 04000006       18      Chapter07Cell[]   No   static 00000220f983e9f0 belowThreshold
+00007ffc4d68d7c8 04000007       20      Chapter07Cell[]   No   static 00000220fa400048 aboveThreshold

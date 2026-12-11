@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+NoListener,11.88 ns,0.474 ns,0.765 ns,0 B
+OneInSixteen,358.85 ns,44.384 ns,72.924 ns,496 B
+EveryRequest,"3,341.86 ns",163.833 ns,264.560 ns,7936 B

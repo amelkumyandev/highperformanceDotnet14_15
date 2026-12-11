@@ -7,6 +7,12 @@ if (args is ["--hold", "owned"])
     RetentionProbe.Run(usePool: false);
 else if (args is ["--hold", "pooled"])
     RetentionProbe.Run(usePool: true);
+else if (args is ["--verify"])
+{
+    foreach (int length in new[] { 1_024, 65_536 })
+        new PoolingBenchmarks { Length = length }.CheckResults();
+    Console.WriteLine("Pool results match at both buffer sizes.");
+}
 else
     BenchmarkSwitcher.FromAssembly(typeof(PoolingBenchmarks).Assembly).Run(args);
 

@@ -1,0 +1,6 @@
+Loading core dump: sample.dmp ...
+Module:      00007ffc673ed7b8
+Assembly:    ParallelBenchmarks.dll
+Token:       0000000002000005
+MethodTable: 00007ffc67484ed8
+Name:        CounterProbe

@@ -1,0 +1,4 @@
+Measurement,Unit,Samples,Median,Min–max
+Process ready,ms,25,43.514,39.940–57.717
+Warm batch,ms,5,13.720,13.318–13.964
+Warm call average,µs,5,0.274,0.266–0.279

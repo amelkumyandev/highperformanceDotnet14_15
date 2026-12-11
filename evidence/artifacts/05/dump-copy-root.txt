@@ -1,0 +1,18 @@
+Loading core dump: copy.dmp ...
+Name:        Chapter05Cell[]
+MethodTable: 00007ffc4ea32490
+Size:        56(0x38) bytes
+Array:       Rank 1, Number of elements 32, Type VALUETYPE
+Fields:
+None
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000017cbd1213e8 (strong handle)
+          -> 017cbec00028     System.Object[] 
+          -> 017cc0c3e0d8     Chapter05Header[] (static variable: System.String.s_systemDirectory)
+          -> 017cc0c3e1c0     Chapter05Header 
+          -> 017cc0c3e188     Chapter05Cell[] 
+
+Found 1 unique roots.

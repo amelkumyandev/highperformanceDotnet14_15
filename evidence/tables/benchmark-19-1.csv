@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+IndependentRefresh,13.94 ms,0.294 ms,0.483 ms,90.92 KB
+CoalescedRefresh,14.36 ms,0.201 ms,0.331 ms,18.36 KB

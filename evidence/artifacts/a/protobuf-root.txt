@@ -1,0 +1,12 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-appendix-audit-20261211\worked\evidence\protobuf.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000001aee01013e8 (strong handle)
+          -> 01aee1800028     System.Object[] 
+          -> 01aee3841730     WireBuffer[] (static variable: Reading[].Input)
+          -> 01aee3842b50     WireBuffer 
+          -> 01aee3841cd0     System.Byte[] 
+
+Found 1 unique roots.

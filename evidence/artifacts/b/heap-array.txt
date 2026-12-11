@@ -1,0 +1,8 @@
+Loading core dump: sample.dmp ...
+Name:        System.Byte[]
+MethodTable: 00007ff942f10088
+Size:        8216(0x2018) bytes
+Array:       Rank 1, Number of elements 8192, Type Byte
+Content:     ................................................................................................................................
+Fields:
+None

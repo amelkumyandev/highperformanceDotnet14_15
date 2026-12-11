@@ -1,0 +1,2 @@
+Completion-paced: 7 submitted, 6 complete by cutoff, p99 after drain = 15 ms
+Fixed arrivals: 10 submitted, 6 complete by cutoff, p99 after drain = 60 ms

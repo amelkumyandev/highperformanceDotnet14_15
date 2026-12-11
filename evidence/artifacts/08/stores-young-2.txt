@@ -1,0 +1,3 @@
+Target generation: 2; source generation: 0; stores: 4194304
+Store ms: 6.322; allocated bytes: 0; collections during stores: 0
+Separate Gen0 collection wall ms: 0.162

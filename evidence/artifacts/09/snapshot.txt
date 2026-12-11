@@ -1,0 +1,17 @@
+Loading core dump: dictionary.dmp ...
+Name:        System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[System.Int32, System.Private.CoreLib]]
+MethodTable: 00007ffc4e9b10a8
+Size:        80(0x50) bytes
+File:        <user-home>\AppData\Local\Temp\hpnet-chapter01-sdk-11-0-100\dotnet\shared\Microsoft.NETCore.App\11.0.0\System.Private.CoreLib.dll
+Fields:
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc4e7bcc48 040023ac        8       System.Int32[]   No instance 0000020056102ab8 _buckets
+00007ffc4ea32100 040023ad       10 ...ivate.CoreLib]][]   No instance 0000020056c40080 _entries
+00007ffc4e7acf58 040023ae       30        System.UInt64  Yes instance 1052956451493211 _fastModMultiplier
+00007ffc4e787c98 040023af       38         System.Int32  Yes instance            16384 _count
+00007ffc4e787c98 040023b0       3c         System.Int32  Yes instance               -1 _freeList
+00007ffc4e787c98 040023b1       40         System.Int32  Yes instance                0 _freeCount
+00007ffc4e787c98 040023b2       44         System.Int32  Yes instance            16384 _version
+00007ffc4e854a28 040023b3       18 ...Private.CoreLib]]   No instance 0000020056001000 _comparer
+0000000000000000 040023b4       20                        No instance 0000000000000000 _keys
+0000000000000000 040023b5       28                        No instance 0000000000000000 _values

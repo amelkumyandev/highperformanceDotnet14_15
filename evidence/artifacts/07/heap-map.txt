@@ -1,0 +1,26 @@
+Loading core dump: pinning.dmp ...
+
+DATAS = 
+========================================
+Number of GC Heaps: 1
+----------------------------------------
+Small object heap
+         segment            begin        allocated        committed allocated size   committed size  
+generation 0:
+    022084d56458     0220fa000028     0220fa097170     0220fa0b1000 0x97148 (618824) 0xb1000 (724992)
+generation 1:
+    022084d56308     0220f9800028     0220f98541d8     0220f9864000 0x541b0 (344496) 0x64000 (409600)
+generation 2:
+    022084d56a40     0220fc400028     0220fc400028     0220fc401000                  0x1000 (4096)   
+NonGC heap
+         segment            begin        allocated        committed allocated size   committed size  
+    0220f57abcc0     0220a3e90008     0220a3e964f0     0220a3ea0000 0x64e8 (25832)   0x10000 (65536) 
+Large object heap
+         segment            begin        allocated        committed allocated size   committed size  
+    022084d56500     0220fa400028     0220fa415050     0220fa416000 0x15028 (86056)  0x16000 (90112) 
+Pinned object heap
+         segment            begin        allocated        committed allocated size   committed size  
+    022084d55dc8     0220f7800028     0220f7803038     0220f7811000 0x3010 (12304)   0x11000 (69632) 
+------------------------------
+GC Allocated Heap Size:    Size: 0x109818 (1087512) bytes.
+GC Committed Heap Size:    Size: 0x14d000 (1363968) bytes.

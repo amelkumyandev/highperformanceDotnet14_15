@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000021292a013e8 (strong handle)
+          -> 021294800028     System.Object[] 
+          -> 02129683df58     BurstBufferPool (static variable: System.Threading.AsyncLocal<T1>.s_asyncLocalPrincipal)
+          -> 02129683dfa8     System.Byte[][] 
+          -> 021297480128     System.Byte[] 
+
+Found 1 unique roots.

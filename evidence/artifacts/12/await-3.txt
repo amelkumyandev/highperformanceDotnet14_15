@@ -1,0 +1,2 @@
+READY PID 1120 mode await; probe completed before release: True; workers: 4; queued: 0.
+Probe queue delay: 1.178 ms; workers verified: 4.

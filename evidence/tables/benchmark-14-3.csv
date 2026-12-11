@@ -1,0 +1,9 @@
+Method,Mean,Error,StdDev,Allocated
+MonitorLock,562.15 μs,150.66 μs,161.21 μs,2.21 KB
+LockScope,533.31 μs,164.28 μs,175.78 μs,2.2 KB
+MutexGate,"16,132.47 μs","4,190.04 μs","4,302.87 μs",2.3 KB
+SemaphoreSlimGate,292.17 μs,25.48 μs,27.27 μs,2.22 KB
+SemaphoreGate,"12,501.59 μs",675.75 μs,693.95 μs,2.19 KB
+ReaderWriterWrite,108.96 μs,25.82 μs,25.36 μs,2.16 KB
+SpinGate,"5,681.65 μs","1,811.09 μs","1,778.73 μs",2.19 KB
+AtomicIncrement,79.01 μs,31.41 μs,30.85 μs,2.12 KB

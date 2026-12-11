@@ -1,0 +1,10 @@
+Loading core dump: materialized.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000012e0f4613e8 (strong handle)
+          -> 012e11400028     System.Object[] 
+          -> 012e1345e598     System.Int32[] (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

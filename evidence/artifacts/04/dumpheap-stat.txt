@@ -1,0 +1,5 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter04\retention-sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc1a25f7a8 4,096    98,304 Chapter04Reading
+Total 4,096 objects, 98,304 bytes

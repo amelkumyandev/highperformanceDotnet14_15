@@ -1,0 +1,4 @@
+Goodput: 805 events/s (met)
+On time: 99.00 % (met)
+CPU: 13.50/14.00 core-seconds (met)
+CPU per completion: 1.68 ms (target: 1.75 ms)

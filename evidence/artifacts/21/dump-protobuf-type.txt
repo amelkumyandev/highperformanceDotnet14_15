@@ -1,0 +1,14 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter21-review\dump-protobuf\sample.dmp ...
+Module:      00007ff8e4ded7b8
+Assembly:    CaseStudyBenchmarks.dll
+Token:       0000000002000002
+MethodTable: 00007ff8e4e15488
+Name:        CodecBenchmarks
+-----------------------
+Token:       0000000002000018
+MethodTable: 00007ff8e4e711e8
+Name:        CodecBenchmarks+<>c
+-----------------------
+Token:       0000000002000019
+MethodTable: 00007ff8e4ef3498
+Name:        CodecBenchmarks+<>c__DisplayClass9_0

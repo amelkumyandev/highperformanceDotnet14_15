@@ -1,0 +1,13 @@
+Loading core dump: deferred.dmp ...
+Name:        System.Linq.Enumerable+ArrayWhereSelectIterator`2[[Chapter10Reading, LinqBenchmarks],[System.Int32, System.Private.CoreLib]]
+MethodTable: 00007ffc637844a8
+Size:        56(0x38) bytes
+File:        <user-home>\AppData\Local\Temp\hpnet-chapter01-sdk-11-0-100\dotnet\shared\Microsoft.NETCore.App\11.0.0\System.Linq.dll
+Fields:
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc634c7c98 04000035        8         System.Int32  Yes instance                2 _threadId
+00007ffc634c7c98 04000036        c         System.Int32  Yes instance                0 _state
+00007ffc634c7c98 04000037       10         System.Int32  Yes instance                0 _current
+00007ffc6373ba90 04000095       18   Chapter10Reading[]   No instance 0000029d76800048 _source
+00007ffc63770c88 04000096       20 ...Private.CoreLib]]   No instance 0000029d75c3e118 _predicate
+00007ffc63770f30 04000097       28 ...Private.CoreLib]]   No instance 0000029d75c3e150 _selector

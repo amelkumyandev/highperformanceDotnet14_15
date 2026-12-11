@@ -1,0 +1,10 @@
+Loading core dump: rows.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000001e8626d13e8 (strong handle)
+          -> 01e864400028     System.Object[] 
+          -> 01e867000048     Chapter11Sample[] (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

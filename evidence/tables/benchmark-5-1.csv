@@ -1,0 +1,4 @@
+Method,Mean,StdDev,Allocated
+PinnedEnumerable,42.80 ns,1.010 ns,0 B
+PinnedSpan,41.10 ns,1.797 ns,0 B
+ImplicitReceiver,39.34 ns,1.451 ns,0 B

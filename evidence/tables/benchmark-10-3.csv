@@ -1,0 +1,5 @@
+Method,Rounds,Mean,StdDev,Allocated
+SequentialSum,0,2.788 μs,0.0830 μs,48 B
+ParallelSum,0,4.687 μs,0.1549 μs,4224 B
+SequentialSum,192,873.625 μs,4.8382 μs,48 B
+ParallelSum,192,248.333 μs,6.4862 μs,4343 B

@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      ChannelProbe
+mdToken:         0000000002000006
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter14-reviewed\net11.0\ConcurrencyBenchmarks\bin\Release\net11.0\ConcurrencyBenchmarks.dll
+Parent:    00007ff8e5f647b0
+Module:          00007ff8e623d7b8
+Method Table:    00007ff8e62c6f10
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e62c8758 04000003        8 ...rencyBenchmarks]]   No   static 0000018654c3e1f8 retained

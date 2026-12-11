@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      DeliveryProbe
+mdToken:         0000000002000007
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter19-review\stage\BoundaryBenchmarks\bin\Release\net11.0\BoundaryBenchmarks.dll
+Parent:    00007ff8e4ae47b0
+Module:          00007ff8e4dbd7b8
+Method Table:    00007ff8e4e43500
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e4ca28 04000016        8   RetainedDelivery[]   No   static 000001d7a61653e8 retained

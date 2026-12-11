@@ -1,0 +1,10 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e4dcd7b8
+Assembly:    RequestBenchmarks.dll
+Token:       0000000002000005
+MethodTable: 00007ff8e4e53400
+Name:        BurstProbe
+-----------------------
+Token:       0000000002000012
+MethodTable: 00007ff8e4e54a18
+Name:        BurstProbe+<HoldAsync>d__1

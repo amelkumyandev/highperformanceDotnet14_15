@@ -1,0 +1,14 @@
+{
+  "name": "JsonParameter-8",
+  "rows": 8,
+  "columns": 2,
+  "sameText": true,
+  "parameters": [
+    {
+      "ParameterName": "@ids",
+      "Type": "Json",
+      "Size": 36,
+      "Value": "[173,346,519,692,865,1038,1211,1384]"
+    }
+  ]
+}

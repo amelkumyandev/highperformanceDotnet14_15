@@ -1,0 +1,10 @@
+PIPE chunk=1024 bytes=131783 segments=129 split-records=127 records=2048 checksum=65997307
+PIPE chunk=16384 bytes=131783 segments=9 split-records=8 records=2048 checksum=65997307
+PIPE both readers verified delayed continuation, malformed and truncated records, oversize rejection, and cancellation
+HTTP bytes=8192 close=0HNQMSAIQK4CN,0HNQMSAIQK4CO reuse=0HNQMSAIQK4CP,0HNQMSAIQK4CP
+CODEC workload=Repetitive codec=Gzip input=65536 encoded=854
+CODEC workload=Repetitive codec=Brotli input=65536 encoded=76
+CODEC workload=Repetitive codec=Zstandard input=65536 encoded=66
+CODEC workload=Pseudorandom codec=Gzip input=65536 encoded=69173
+CODEC workload=Pseudorandom codec=Brotli input=65536 encoded=65540
+CODEC workload=Pseudorandom codec=Zstandard input=65536 encoded=65545

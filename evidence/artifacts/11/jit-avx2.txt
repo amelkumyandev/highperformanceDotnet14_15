@@ -1,0 +1,66 @@
+; Assembly listing for method SimdChecksums:SumAvx2(System.ReadOnlySpan`1[uint]):uint (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; fully interruptible
+; No PGO data
+; 0 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbx
+       sub      rsp, 48
+       xor      eax, eax
+       mov      qword ptr [rsp+0x20], rax
+       mov      qword ptr [rsp+0x28], rax
+ 
+G_M000_IG02:                ;; offset=0x0011
+       mov      rax, bword ptr [rcx]
+       mov      ecx, dword ptr [rcx+0x08]
+       vxorps   ymm0, ymm0, ymm0
+       xor      edx, edx
+       lea      r8d, [rcx-0x08]
+       test     r8d, r8d
+       jl       SHORT G_M000_IG04
+       align    [0 bytes for IG03]
+ 
+G_M000_IG03:                ;; offset=0x0026
+       movsxd   r10, edx
+       vpaddd   ymm0, ymm0, ymmword ptr [rax+4*r10]
+       add      edx, 8
+       cmp      edx, r8d
+       jle      SHORT G_M000_IG03
+ 
+G_M000_IG04:                ;; offset=0x0037
+       vextracti128 xmm1, ymm0
+       vpaddd   xmm0, xmm1, xmm0
+       vpsrldq  xmm1, xmm0, 8
+       vpaddd   xmm0, xmm1, xmm0
+       vpsrldq  xmm1, xmm0, 4
+       vpaddd   xmm0, xmm1, xmm0
+       vmovd    ebx, xmm0
+       cmp      edx, ecx
+       ja       SHORT G_M000_IG06
+       mov      r8d, edx
+       lea      rax, bword ptr [rax+4*r8]
+       sub      ecx, edx
+       mov      bword ptr [rsp+0x20], rax
+       mov      dword ptr [rsp+0x28], ecx
+       lea      rcx, [rsp+0x20]
+       call     [SimdChecksums:SumScalar(System.ReadOnlySpan`1[uint]):uint]
+       add      eax, ebx
+ 
+G_M000_IG05:                ;; offset=0x007A
+       vzeroupper 
+       add      rsp, 48
+       pop      rbx
+       ret      
+ 
+G_M000_IG06:                ;; offset=0x0083
+       call     [System.ThrowHelper:ThrowArgumentOutOfRangeException()]
+       int3     
+ 
+; Total bytes of code 138
+
+Architecture: X64; Vector accelerated: True; UInt32 lanes: 8; AVX2: True; AdvSimd: False; selected: AVX2.
+All layout fields and SIMD checksums verified, including empty, tail and offset slices.

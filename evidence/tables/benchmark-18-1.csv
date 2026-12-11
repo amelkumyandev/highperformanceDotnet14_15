@@ -1,0 +1,7 @@
+Method,IDs,Mean,StdDev,Allocated
+PaddedScalars,8,162.8 μs,14.38 μs,68.96 KB
+JsonParameter,8,234.6 μs,58.36 μs,55.7 KB
+InlineConstants,8,165.0 μs,29.89 μs,60.97 KB
+PaddedScalars,40,301.7 μs,47.42 μs,108.56 KB
+JsonParameter,40,449.5 μs,48.71 μs,64.13 KB
+InlineConstants,40,194.7 μs,22.38 μs,75.19 KB

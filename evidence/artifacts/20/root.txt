@@ -1,0 +1,14 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter20-review\final-diagnostics\dump-all\sample.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000024e037c13e8 (strong handle)
+          -> 024e05800028     System.Object[] 
+          -> 024e07837ef0     ReplyStore (static variable: Object.s_asyncLocalPrincipal)
+          -> 024e07837f10     System.Collections.Generic.Dictionary<System.Int32, OwnedReply> 
+          -> 024e08400048     System.Collections.Generic.Dictionary<System.Int32, OwnedReply>+Entry[] 
+          -> 024e07839f78     OwnedReply 
+          -> 024e07837f60     System.Byte[] 
+
+Found 1 unique roots.

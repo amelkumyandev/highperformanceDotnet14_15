@@ -1,0 +1,4 @@
+"Event","OfferMs","DurableMs","Goodput","OfferedCohort","OnTime"
+"E-101","-30","40","True","False","False"
+"E-102","9950","10030","False","True","True"
+"E-103","9800","9950","True","True","False"

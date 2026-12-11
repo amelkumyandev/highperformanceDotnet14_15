@@ -1,0 +1,12 @@
+Loading core dump: copy.dmp ...
+Class Name:      HeaderCache
+mdToken:         000000000200000A
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter05\ownership-cs15\bin\Release\net11.0\DataOwnership.dll
+Parent:    00007ffc4e6b47b0
+Module:          00007ffc4e98d7b8
+Method Table:    00007ffc4e9fba98
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc4e9fcb58 04000008        8    Chapter05Header[]   No   static 0000017cc0c3e0d8 headers

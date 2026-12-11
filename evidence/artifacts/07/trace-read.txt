@@ -1,0 +1,7 @@
+34.957 ms  BeforeCollection
+35.012 ms  GCStart #1, depth 2, InducedCompacting
+35.502 ms  PinObjectAtGCTime 0x1DD6B496318, 4120 B, Chapter07Cell[]
+35.504 ms  PinObjectAtGCTime 0x1DD6B4001F0, 24 B, System.Object
+35.893 ms  GCHeapStats: 2 pinned; LOH 86056 B; POH 12304 B
+35.922 ms  AfterCollection
+Selected interval: 1 GC start event(s), 2 pin event(s).

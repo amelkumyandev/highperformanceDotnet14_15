@@ -1,0 +1,13 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter21-review\dump-protobuf\sample.dmp ...
+Class Name:      CodecBenchmarks
+mdToken:         0000000002000002
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter21-review\stage\CaseStudyBenchmarks\bin\Release\net11.0\CaseStudyBenchmarks.dll
+Parent:    00007ff8e4b147b0
+Module:          00007ff8e4ded7b8
+Method Table:    00007ff8e4e15488
+Class Attributes:    00100001  
+NumInstanceFields:   0
+NumStaticFields:     2
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e70d80 04000002        8            Reading[]   No   static 0000015ff683e330 Input
+00007ff8e4e70830 04000003       10         WireBuffer[]   No   static 0000015ff6841650 retained

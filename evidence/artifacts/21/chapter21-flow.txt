@@ -1,0 +1,2 @@
+FLOW capacity=2 blocked-third=True journal=8 confirmed=8 ready=8
+FLOW redelivered=1 flag=True acknowledged=8 ready=0 grpc-slow=8 configured-delay-ms=5 elapsed-ms=196.748

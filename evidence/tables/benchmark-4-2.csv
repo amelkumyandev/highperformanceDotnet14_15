@@ -1,0 +1,5 @@
+Method,Mean,Allocated
+BoxedInterface,2.973 ns,24 B
+ConstrainedGeneric,1.574 ns,0 B
+InMutableMember,1.586 ns,0 B
+InReadonlyMember,1.779 ns,0 B

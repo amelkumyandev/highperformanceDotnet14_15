@@ -1,0 +1,5 @@
+Field or role,Cells,Shallow bytes,Placement
+Ordinary + handle,"4,096","4,120",Gen 0 (SOH)
+Directly pinned,"4,096","4,120",POH
+Below threshold,"84,000","84,024",Gen 1 (SOH)
+Above threshold,"86,000","86,024",LOH

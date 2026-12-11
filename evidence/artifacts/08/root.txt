@@ -1,0 +1,20 @@
+Loading core dump: pooled.dmp ...
+Name:        Chapter08Cell[]
+MethodTable: 00007ffc4d11b9d8
+Size:        65560(0x10018) bytes
+Array:       Rank 1, Number of elements 65536, Type VALUETYPE
+Fields:
+None
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000001d93e3113e8 (strong handle)
+          -> 01d940000028     System.Object[] 
+          -> 01d94203e108     System.Buffers.ConfigurableArrayPool<Chapter08Cell> (static variable: System.String.s_systemDirectory)
+          -> 01d94203e120     System.Buffers.ConfigurableArrayPool<Chapter08Cell>+Bucket[] 
+          -> 01d94203e620     System.Buffers.ConfigurableArrayPool<Chapter08Cell>+Bucket 
+          -> 01d94203e648     Chapter08Cell[][] 
+          -> 01d94203e698     Chapter08Cell[] 
+
+Found 1 unique roots.

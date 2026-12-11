@@ -1,0 +1,124 @@
+; Assembly listing for method PacketAccounting:SumPayloadBytes(int[]):long (Instrumented Tier0)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; Instrumented Tier0 code
+; rbp based frame
+; fully interruptible
+; compiling with minopt
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rbp
+       sub      rsp, 112
+       lea      rbp, [rsp+0x70]
+       xor      eax, eax
+       mov      qword ptr [rbp-0x40], rax
+       mov      dword ptr [rbp-0x44], eax
+       mov      gword ptr [rbp+0x10], rcx
+ 
+G_M000_IG02:                ;; offset=0x0017
+       mov      dword ptr [rbp-0x48], 0x3E8
+       xor      eax, eax
+       mov      qword ptr [rbp-0x40], rax
+       xor      eax, eax
+       mov      dword ptr [rbp-0x44], eax
+       jmp      SHORT G_M000_IG04
+ 
+G_M000_IG03:                ;; offset=0x002B
+       mov      rcx, 0x7FF8E4897440
+       call     CORINFO_HELP_COUNTPROFILE32
+       mov      rax, gword ptr [rbp+0x10]
+       mov      ecx, dword ptr [rbp-0x44]
+       cmp      ecx, dword ptr [rax+0x08]
+       jae      SHORT G_M000_IG08
+       mov      edx, ecx
+       lea      rax, bword ptr [rax+4*rdx+0x10]
+       movsxd   rax, dword ptr [rax]
+       add      rax, qword ptr [rbp-0x40]
+       mov      qword ptr [rbp-0x40], rax
+       mov      eax, dword ptr [rbp-0x44]
+       inc      eax
+       mov      dword ptr [rbp-0x44], eax
+ 
+G_M000_IG04:                ;; offset=0x0060
+       mov      eax, dword ptr [rbp-0x48]
+       dec      eax
+       mov      dword ptr [rbp-0x48], eax
+       cmp      dword ptr [rbp-0x48], 0
+       jg       SHORT G_M000_IG06
+ 
+G_M000_IG05:                ;; offset=0x006E
+       lea      rcx, [rbp-0x48]
+       mov      edx, 18
+       call     CORINFO_HELP_PATCHPOINT
+       jmp      rax
+ 
+G_M000_IG06:                ;; offset=0x007E
+       mov      rax, gword ptr [rbp+0x10]
+       mov      eax, dword ptr [rax+0x08]
+       cmp      eax, dword ptr [rbp-0x44]
+       jg       SHORT G_M000_IG03
+       mov      rcx, 0x7FF8E4897444
+       call     CORINFO_HELP_COUNTPROFILE32
+       mov      rax, qword ptr [rbp-0x40]
+ 
+G_M000_IG07:                ;; offset=0x009D
+       add      rsp, 112
+       pop      rbp
+       ret      
+ 
+G_M000_IG08:                ;; offset=0x00A3
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3     
+ 
+; Total bytes of code 169
+
+; Assembly listing for method PacketAccounting:SumPayloadBytes(int[]):long (Tier1-OSR)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; Tier1-OSR code
+; OSR variant for entry point 0x12
+; optimized code
+; optimized using Synthesized PGO
+; rsp based frame
+; fully interruptible
+; with Synthesized PGO: fgCalledCount is 1
+
+G_M000_IG01:                ;; offset=0x0000
+       push     rax
+       sub      rsp, 40
+       mov      rax, gword ptr [rsp+0xB0]
+       mov      rcx, qword ptr [rsp+0x60]
+       mov      edx, dword ptr [rsp+0x5C]
+ 
+G_M000_IG02:                ;; offset=0x0016
+       mov      r8d, dword ptr [rax+0x08]
+       cmp      r8d, edx
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG03:                ;; offset=0x001F
+       mov      edx, edx
+       align    [0 bytes for IG04]
+ 
+G_M000_IG04:                ;; offset=0x0021
+       cmp      edx, r8d
+       jae      SHORT G_M000_IG07
+       movsxd   r10, dword ptr [rax+4*rdx+0x10]
+       add      rcx, r10
+       inc      edx
+       cmp      r8d, edx
+       jg       SHORT G_M000_IG04
+ 
+G_M000_IG05:                ;; offset=0x0035
+       mov      rax, rcx
+ 
+G_M000_IG06:                ;; offset=0x0038
+       add      rsp, 160
+       pop      rbp
+       ret      
+ 
+G_M000_IG07:                ;; offset=0x0041
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3     
+ 
+; Total bytes of code 71
+
+.NET 11.0.0, X64
+Mode: loop. Calls: 1. Records per call: 1048576. Payload bytes: 67633152.

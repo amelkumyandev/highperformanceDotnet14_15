@@ -1,0 +1,5 @@
+Loading core dump: borrow.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc4ea02490    16 1,048,960 Chapter05Cell[]
+Total 16 objects, 1,048,960 bytes

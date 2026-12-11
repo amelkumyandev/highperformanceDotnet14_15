@@ -1,0 +1,18 @@
+Loading core dump: borrow.dmp ...
+Name:        Chapter05Cell[]
+MethodTable: 00007ffc4ea02490
+Size:        65560(0x10018) bytes
+Array:       Rank 1, Number of elements 65536, Type VALUETYPE
+Fields:
+None
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000024427f113e8 (strong handle)
+          -> 024429c00028     System.Object[] 
+          -> 02442c496138     Chapter05Header[] (static variable: System.String.s_systemDirectory)
+          -> 02442c4a6200     Chapter05Header 
+          -> 02442c4961e8     Chapter05Cell[] 
+
+Found 1 unique roots.

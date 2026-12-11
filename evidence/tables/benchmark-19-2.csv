@@ -1,0 +1,5 @@
+Method,Fault,Mean,StdDev,Allocated
+StackedRetries,BriefFault,143.1 μs,39.32 μs,7.75 KB
+SharedBudget,BriefFault,231.5 μs,22.12 μs,7.76 KB
+StackedRetries,PersistentFault,954.3 μs,86.06 μs,28.05 KB
+SharedBudget,PersistentFault,538.5 μs,440.06 μs,9.65 KB

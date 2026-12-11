@@ -1,0 +1,14 @@
+Loading core dump: sample.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000017e238b13e8 (strong handle)
+          -> 017e25800028     System.Object[] 
+          -> 017e27837ef8     ReplyStore (static variable: Object.s_asyncLocalPrincipal)
+          -> 017e27837f18     System.Collections.Generic.Dictionary<System.Int32, OwnedReply> 
+          -> 017e27838018     System.Collections.Generic.Dictionary<System.Int32, OwnedReply>+Entry[] 
+          -> 017e27c02250     OwnedReply 
+          -> 017e27c00238     System.Byte[] 
+
+Found 1 unique roots.

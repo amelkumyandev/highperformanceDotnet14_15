@@ -1,0 +1,31 @@
+Loading core dump: <local path> ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc1a25f7a8 4,096    98,304 Chapter04Reading
+Total 4,096 objects, 98,304 bytes
+
+Loading core dump: <local path> ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    00000266274313e8 (strong handle)
+          -> 026629000028     System.Object[] 
+          -> 02662b896120     IPayloadReading[] (static variable: System.String.s_systemDirectory)
+          -> 02662b89e138     Chapter04Reading 
+
+Found 1 unique roots.
+
+Loading core dump: <local path> ...
+Class Name:      RetentionSample
+mdToken:         0000000002000009
+File:            <local path>
+Parent:    00007ffc19f847b0
+Module:          00007ffc1a25d7b8
+Method Table:    00007ffc1a2cb100
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc1a2cb7f8 04000008        8    IPayloadReading[]   No   static 000002662b896120 retained
+Parent:              00007ffc19f847b0

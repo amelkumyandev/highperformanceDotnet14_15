@@ -1,0 +1,38 @@
+Loading core dump: sample.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000002c47c231348 (strong handle)
+          -> 02c48003fd88     System.Threading.ThreadPoolBoundHandleOverlapped 
+          -> 02c48003fcc0     System.Runtime.CompilerServices.StrongBox<System.Net.Sockets.SocketAsyncEventArgs> 
+          -> 02c48003fb20     System.Net.Sockets.Socket+AwaitableSocketAsyncEventArgs 
+          -> 02c4800472f8     System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder<System.IO.Pipelines.ReadResult>+StateMachineBox<System.IO.Pipelines.StreamPipeReader+<<ReadInternalAsync>g__Core|39_0>d> 
+          -> 02c48016af60     System.Runtime.CompilerServices.AsyncTaskMethodBuilder<System.Threading.Tasks.VoidTaskResult>+AsyncStateMachineBox<RabbitMQ.Client.Impl.InboundFrame+<ReadFromPipeAsync>d__14> 
+          -> 02c48004d798     System.Runtime.CompilerServices.AsyncTaskMethodBuilder<System.Threading.Tasks.VoidTaskResult>+AsyncStateMachineBox<RabbitMQ.Client.Framing.Connection+<ReceiveLoopAsync>d__129> 
+          -> 02c4800452f8     RabbitMQ.Client.Framing.Connection 
+          -> 02c4800556b8     RabbitMQ.Client.Events.AsyncEventHandler<RabbitMQ.Client.Events.ShutdownEventArgs> 
+          -> 02c480055690     System.Delegate+Wrapper[] 
+          -> 02c480055658     RabbitMQ.Client.Events.AsyncEventHandler<RabbitMQ.Client.Events.ShutdownEventArgs> 
+          -> 02c480055600     RabbitMQ.Client.Impl.Session 
+          -> 02c4800574b0     RabbitMQ.Client.Impl.CommandReceivedAction 
+          -> 02c4800557b0     RabbitMQ.Client.Impl.Channel 
+          -> 02c480055e90     RabbitMQ.Client.ConsumerDispatching.AsyncConsumerDispatcher 
+          -> 02c480055f18     System.Collections.Concurrent.ConcurrentDictionary<System.String, RabbitMQ.Client.IAsyncBasicConsumer> 
+          -> 02c4800562d8     System.Collections.Concurrent.ConcurrentDictionary<System.String, RabbitMQ.Client.IAsyncBasicConsumer>+Tables 
+          -> 02c480056198     System.Collections.Concurrent.ConcurrentDictionary<System.String, RabbitMQ.Client.IAsyncBasicConsumer>+VolatileNode[] 
+          -> 02c480162620     System.Collections.Concurrent.ConcurrentDictionary<System.String, RabbitMQ.Client.IAsyncBasicConsumer>+Node 
+          -> 02c480162448     RabbitMQ.Client.Events.AsyncEventingBasicConsumer 
+          -> 02c480162538     RabbitMQ.Client.Events.AsyncEventHandler<RabbitMQ.Client.Events.BasicDeliverEventArgs> 
+          -> 02c48003d658     DeliveryProbe+<>c__DisplayClass2_0 
+          -> 02c4801623d0     RetainedDelivery[] 
+          -> 02c480166858     RetainedDelivery 
+          -> 02c480168eb8     System.Byte[] 
+
+    000002c47c2313e8 (strong handle)
+          -> 02c47e000028     System.Object[] 
+          -> 02c4801623d0     RetainedDelivery[] (static variable: System.Threading.AsyncLocal<T1>.s_asyncLocalPrincipal)
+          -> 02c480166858     RetainedDelivery 
+          -> 02c480168eb8     System.Byte[] 
+
+Found 2 unique roots.

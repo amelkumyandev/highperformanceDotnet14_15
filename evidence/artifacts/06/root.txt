@@ -1,0 +1,16 @@
+Loading core dump: worker.dmp ...
+Name:        DeploymentItem[]
+MethodTable: 00007ffc41a92210
+Size:        56(0x38) bytes
+Array:       Rank 1, Number of elements 4, Type VALUETYPE
+Fields:
+None
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000022a495213e8 (strong handle)
+          -> 022a4b800028     System.Object[] 
+          -> 022a4d84aa08     DeploymentItem[] (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

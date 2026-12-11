@@ -1,0 +1,2 @@
+Architecture: X64; Vector accelerated: True; UInt32 lanes: 8; AVX2: True; AdvSimd: False; selected: AVX2.
+All layout fields and SIMD checksums verified, including empty, tail and offset slices.

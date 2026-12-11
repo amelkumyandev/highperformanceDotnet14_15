@@ -1,0 +1,7 @@
+Method,Values,Mean,StdDev,Allocated
+ManagedLoop,4096,854.489 ns,21.5713 ns,0 B
+DllImportPerItem,4096,"5,608.004 ns",272.3033 ns,0 B
+LibraryImportPerItem,4096,"5,391.424 ns",149.3973 ns,0 B
+DllImportBatchPinned,4096,132.417 ns,6.8911 ns,0 B
+LibraryImportBatchPinned,4096,130.418 ns,3.8465 ns,0 B
+LibraryImportBatchCopy,4096,203.418 ns,8.3652 ns,0 B

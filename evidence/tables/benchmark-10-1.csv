@@ -1,0 +1,9 @@
+Method,Source / probe,Mean,StdDev,Allocated
+Scan,List / First,1.109 ns,0.0583 ns,0 B
+LinqContains,List / First,1.731 ns,0.0857 ns,0 B
+Scan,List / Missing,"1,483.017 ns",59.4529 ns,0 B
+LinqContains,List / Missing,129.312 ns,5.4549 ns,0 B
+Scan,Projected / First,5.893 ns,0.3207 ns,48 B
+LinqContains,Projected / First,1.489 ns,0.0672 ns,0 B
+Scan,Projected / Missing,"2,441.047 ns",66.0017 ns,48 B
+LinqContains,Projected / Missing,"1,054.322 ns",14.2552 ns,0 B

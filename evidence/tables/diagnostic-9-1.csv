@@ -1,0 +1,9 @@
+Snapshot,Field,Elements,Bytes,Kind
+Dictionary,_buckets,"17,519","70,100",Array
+Dictionary,_entries,"17,519","420,480",Array
+Dictionary,Snapshot,,80,Object
+Frozen,_keys,"16,384","131,096",Array
+Frozen,_values,"16,384","65,560",Array
+Frozen,_buckets,"43,627","349,040",Array
+Frozen,HashCodes,"16,384","65,560",Array
+Frozen,Snapshot,,80,Object

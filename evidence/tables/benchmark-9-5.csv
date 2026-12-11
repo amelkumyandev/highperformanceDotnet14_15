@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+HashMembership,53.57 μs,1.825 μs,1.875 μs,0 B
+FrozenMembership,22.45 μs,1.120 μs,1.150 μs,0 B

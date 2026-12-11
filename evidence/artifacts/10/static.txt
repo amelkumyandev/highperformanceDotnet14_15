@@ -1,0 +1,12 @@
+Loading core dump: deferred.dmp ...
+Class Name:      PipelineProbe
+mdToken:         0000000002000008
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter10\net11.0\LinqBenchmarks\bin\Release\net11.0\LinqBenchmarks.dll
+Parent:    00007ffc633f47b0
+Module:          00007ffc636cd7b8
+Method Table:    00007ffc63739840
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc633f47b0 04000012        8        System.Object   No   static 0000029d75c3e1a0 retained

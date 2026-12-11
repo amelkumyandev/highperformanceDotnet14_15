@@ -1,0 +1,14 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e4dbd7b8
+Assembly:    BoundaryBenchmarks.dll
+Token:       0000000002000007
+MethodTable: 00007ff8e4e43500
+Name:        DeliveryProbe
+-----------------------
+Token:       0000000002000025
+MethodTable: 00007ff8e4e490a8
+Name:        DeliveryProbe+<>c__DisplayClass2_0
+-----------------------
+Token:       0000000002000026
+MethodTable: 00007ff8e4e44bf0
+Name:        DeliveryProbe+<HoldAsync>d__2

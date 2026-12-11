@@ -1,0 +1,9 @@
+Method,Keys / hits,Mean,StdDev,Allocated
+DictionaryLookup,256 / 50%,9.676 ns,0.5371 ns,0 B
+FrozenLookup,256 / 50%,5.219 ns,0.2690 ns,0 B
+DictionaryLookup,256 / 100%,10.334 ns,0.5231 ns,0 B
+FrozenLookup,256 / 100%,6.155 ns,0.3102 ns,0 B
+DictionaryLookup,"16,384 / 50%",13.151 ns,0.6682 ns,0 B
+FrozenLookup,"16,384 / 50%",8.019 ns,0.4139 ns,0 B
+DictionaryLookup,"16,384 / 100%",14.771 ns,0.6962 ns,0 B
+FrozenLookup,"16,384 / 100%",11.564 ns,0.7184 ns,0 B

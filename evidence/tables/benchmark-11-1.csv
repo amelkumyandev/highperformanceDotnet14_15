@@ -1,0 +1,5 @@
+Method,Records,Mean,StdDev,Allocated
+ArrayOfStructs,"4,096",955.9 ns,76.26 ns,0 B
+StructOfArrays,"4,096",869.0 ns,25.48 ns,0 B
+ArrayOfStructs,"2,097,152","2,653,486.5 ns","77,398.24 ns",0 B
+StructOfArrays,"2,097,152","463,386.1 ns","13,739.22 ns",0 B

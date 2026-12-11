@@ -1,0 +1,4146 @@
+{
+  "runtime": ".NET 11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "sdk": "11.0.100",
+  "records": [
+    {
+      "id": "benchmark-2-1",
+      "label": "Benchmark Result Table 2-1",
+      "title": "Fixed-width field parsing per batch",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-2-1.csv",
+      "inputs": [
+        "evidence/artifacts/02/FieldParsingBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-2-2",
+      "label": "Benchmark Result Table 2-2",
+      "title": "Process readiness and warmed array sums on .NET 11.0.0",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-2-2.csv",
+      "inputs": [
+        "evidence/artifacts/02/startup-1.txt",
+        "evidence/artifacts/02/startup-2.txt",
+        "evidence/artifacts/02/startup-3.txt",
+        "evidence/artifacts/02/startup-4.txt",
+        "evidence/artifacts/02/startup-5.txt"
+      ],
+      "interpretation": "Group 25 first-ready observations by the five parent runs. Report the median and range, and the five warm batch and per-call means."
+    },
+    {
+      "id": "diagnostic-3-1",
+      "label": "Diagnostic Result Table 3-1",
+      "title": "Native body sizes in bytes on .NET 11.0.0, Windows x64",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/diagnostic-3-1.csv",
+      "inputs": [
+        "evidence/artifacts/03/loop-default.txt",
+        "evidence/artifacts/03/loop-no-tier.txt",
+        "evidence/artifacts/03/r2r-win-x64-default.txt",
+        "evidence/artifacts/03/r2r-win-x64-disabled.txt",
+        "evidence/artifacts/03/r2r-win-x64-publish.txt",
+        "evidence/artifacts/03/calls-default.txt"
+      ],
+      "interpretation": "Read emitted native bytes from the named JIT body headers. The lane and tier belong to each captured process."
+    },
+    {
+      "id": "benchmark-4-1",
+      "label": "Benchmark Result Table 4-1",
+      "title": "Array iteration, two passes per operation",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-4-1.csv",
+      "inputs": [
+        "evidence/artifacts/04/array.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-4-2",
+      "label": "Benchmark Result Table 4-2",
+      "title": "Interface and readonly calls",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-4-2.csv",
+      "inputs": [
+        "evidence/artifacts/04/boxing.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-4-3",
+      "label": "Benchmark Result Table 4-3",
+      "title": "Local and field-retained charge",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-4-3.csv",
+      "inputs": [
+        "evidence/artifacts/04/escape.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-5-1",
+      "label": "Benchmark Result Table 5-1",
+      "title": "Explicit and implicit overload calls on .NET 11",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-5-1.csv",
+      "inputs": [
+        "evidence/artifacts/05/span.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-5-2",
+      "label": "Benchmark Result Table 5-2",
+      "title": "Building a case-insensitive set",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-5-2.csv",
+      "inputs": [
+        "evidence/artifacts/05/sets.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-5-3",
+      "label": "Benchmark Result Table 5-3",
+      "title": "Creating and matching 256 delivery outcomes",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-5-3.csv",
+      "inputs": [
+        "evidence/artifacts/05/unions.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-5-4",
+      "label": "Benchmark Result Table 5-4",
+      "title": "Build one batch of 512 equivalent cells on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-5-4.csv",
+      "inputs": [
+        "evidence/artifacts/05/RepresentationBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-6-1",
+      "label": "Benchmark Result Table 6-1",
+      "title": "Publish wall time and payload size",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "record": "evidence/tables/benchmark-6-1.csv",
+      "inputs": [
+        "evidence/artifacts/06/publish.csv",
+        "evidence/artifacts/06/pe-checks.csv"
+      ],
+      "interpretation": "One publish per mode. Convert bytes to MiB and milliseconds to seconds and round to the displayed precision."
+    },
+    {
+      "id": "benchmark-6-2",
+      "label": "Benchmark Result Table 6-2",
+      "title": "Median process results on .NET 11",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "record": "evidence/tables/benchmark-6-2.csv",
+      "inputs": [
+        "evidence/artifacts/06/launches.csv",
+        "evidence/artifacts/06/launches.txt"
+      ],
+      "interpretation": "Take the median of eight process launches per mode. Scale working-set bytes by 1,048,576."
+    },
+    {
+      "id": "benchmark-7-1",
+      "label": "Benchmark Result Table 7-1",
+      "title": "Copy and native comparison on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-7-1.csv",
+      "inputs": [
+        "evidence/artifacts/07/pinning.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "diagnostic-7-1",
+      "label": "Diagnostic Result Table 7-1",
+      "title": "Array placement verified by static field and SOS",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/diagnostic-7-1.csv",
+      "inputs": [
+        "evidence/artifacts/07/dump.sha256",
+        "evidence/artifacts/07/type.txt",
+        "evidence/artifacts/07/fields.txt",
+        "evidence/artifacts/07/field-addresses.csv",
+        "evidence/artifacts/07/heap-map.txt",
+        "evidence/artifacts/07/ordinary.txt",
+        "evidence/artifacts/07/pinned.txt",
+        "evidence/artifacts/07/aboveThreshold.txt",
+        "evidence/artifacts/07/belowThreshold.txt"
+      ],
+      "interpretation": "Match the fixture's static field addresses to the heap segment and SOS object sizes."
+    },
+    {
+      "id": "benchmark-7-2",
+      "label": "Benchmark Result Table 7-2",
+      "title": "Sum 1,024 existing values through a span or a fixed pointer",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-7-2.csv",
+      "inputs": [
+        "evidence/artifacts/07/PointerAccessBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-8-1",
+      "label": "Benchmark Result Table 8-1",
+      "title": "Allocation burst under three GC heap budgets",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-8-1.csv",
+      "inputs": [
+        "evidence/artifacts/08/Cap24MiB.txt",
+        "evidence/artifacts/08/Cap64MiB.txt",
+        "evidence/artifacts/08/Default.txt"
+      ],
+      "interpretation": "Use one observation per effective heap cap. The 24 MiB time ends at allocation failure. Divide working-set bytes by 1,048,576."
+    },
+    {
+      "id": "benchmark-8-2",
+      "label": "Benchmark Result Table 8-2",
+      "title": "Reference stores and a separate forced Gen 0 collection",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-8-2.csv",
+      "inputs": [
+        "evidence/artifacts/08/stores-old-1.txt",
+        "evidence/artifacts/08/stores-old-2.txt",
+        "evidence/artifacts/08/stores-old-3.txt",
+        "evidence/artifacts/08/stores-young-1.txt",
+        "evidence/artifacts/08/stores-young-2.txt",
+        "evidence/artifacts/08/stores-young-3.txt"
+      ],
+      "interpretation": "Take the median of three processes per source age for store and separate collection times."
+    },
+    {
+      "id": "benchmark-8-3",
+      "label": "Benchmark Result Table 8-3",
+      "title": "Owned and pooled buffers on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-8-3.csv",
+      "inputs": [
+        "evidence/artifacts/08/pool.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-8-4",
+      "label": "Benchmark Result Table 8-4",
+      "title": "GC flavor and latency policy for 32,768 allocations",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-8-4.csv",
+      "inputs": [
+        "evidence/artifacts/08/gc-modes.json"
+      ],
+      "interpretation": "Take the median of five fresh samples per case for time, pause, managed allocation in MiB, and each individual GC counter."
+    },
+    {
+      "id": "benchmark-8-5",
+      "label": "Benchmark Result Table 8-5",
+      "title": "Interactive and admitted NoGCRegion for 2,048 allocations",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-8-5.csv",
+      "inputs": [
+        "evidence/artifacts/08/gc-modes.json"
+      ],
+      "interpretation": "Take the median of five fresh samples per case from the 2,048-allocation subgroup."
+    },
+    {
+      "id": "benchmark-8-6",
+      "label": "Benchmark Result Table 8-6",
+      "title": "Induced Server Gen 2 with the same retained graph",
+      "recipeRevision": "b48e3ddc120d570fd7c9f1751a935a8bb26acb77",
+      "record": "evidence/tables/benchmark-8-6.csv",
+      "inputs": [
+        "evidence/artifacts/08/samples.csv",
+        "evidence/artifacts/08/table.json",
+        "evidence/artifacts/08/trace-sha256.txt"
+      ],
+      "interpretation": "Take the median of seven paired-mode trials using wall, collection, overlap, and suspension intervals from the trace reader."
+    },
+    {
+      "id": "benchmark-9-1",
+      "label": "Benchmark Result Table 9-1",
+      "title": "Construction from existing key-value pairs on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-9-1.csv",
+      "inputs": [
+        "evidence/artifacts/09/build.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-9-2",
+      "label": "Benchmark Result Table 9-2",
+      "title": "Warmed string lookup per probe on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-9-2.csv",
+      "inputs": [
+        "evidence/artifacts/09/lookup.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "model-9-1",
+      "label": "Model Output Table 9-1",
+      "title": "Estimated probes per published snapshot to offset construction",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/model-9-1.csv",
+      "inputs": [
+        "evidence/artifacts/09/build.csv",
+        "evidence/artifacts/09/lookup.csv"
+      ],
+      "interpretation": "Divide the extra frozen build cost in ns by the per-probe saving in ns and round up to a whole probe."
+    },
+    {
+      "id": "diagnostic-9-1",
+      "label": "Diagnostic Result Table 9-1",
+      "title": "Shallow sizes of the snapshot and its selected arrays",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/diagnostic-9-1.csv",
+      "inputs": [
+        "evidence/artifacts/09/dump.sha256",
+        "evidence/artifacts/09/static.txt",
+        "evidence/artifacts/09/type.txt",
+        "evidence/artifacts/09/snapshot.txt",
+        "evidence/artifacts/09/root.txt",
+        "evidence/artifacts/09/arrays.json",
+        "evidence/artifacts/09/dump-frozen-dump.sha256",
+        "evidence/artifacts/09/dump-frozen-static.txt",
+        "evidence/artifacts/09/dump-frozen-type.txt",
+        "evidence/artifacts/09/dump-frozen-snapshot.txt",
+        "evidence/artifacts/09/dump-frozen-root.txt",
+        "evidence/artifacts/09/dump-frozen-arrays.json"
+      ],
+      "interpretation": "Read shallow object and field sizes from SOS after matching arrays to their owning snapshot."
+    },
+    {
+      "id": "benchmark-9-3",
+      "label": "Benchmark Result Table 9-3",
+      "title": "Apply 8,192 counter updates across 64 keys",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-9-3.csv",
+      "inputs": [
+        "evidence/artifacts/09/CounterCollectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-9-4",
+      "label": "Benchmark Result Table 9-4",
+      "title": "Enqueue and snapshot 8,192 items",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-9-4.csv",
+      "inputs": [
+        "evidence/artifacts/09/ProducerQueueBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-9-5",
+      "label": "Benchmark Result Table 9-5",
+      "title": "Check membership for 4,096 case-insensitive probes",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-9-5.csv",
+      "inputs": [
+        "evidence/artifacts/09/FrozenSetBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-10-1",
+      "label": "Benchmark Result Table 10-1",
+      "title": "Membership on the prepared sources on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-10-1.csv",
+      "inputs": [
+        "evidence/artifacts/10/membership.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-10-2",
+      "label": "Benchmark Result Table 10-2",
+      "title": "Ordered filter and projection to an array on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-10-2.csv",
+      "inputs": [
+        "evidence/artifacts/10/materialize.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "diagnostic-10-1",
+      "label": "Diagnostic Result Table 10-1",
+      "title": "Shallow objects selected from the two .NET 11 heaps",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/diagnostic-10-1.csv",
+      "inputs": [
+        "evidence/artifacts/10/dump.sha256",
+        "evidence/artifacts/10/static.txt",
+        "evidence/artifacts/10/type.txt",
+        "evidence/artifacts/10/snapshot.txt",
+        "evidence/artifacts/10/root.txt",
+        "evidence/artifacts/10/dump-materialized-dump.sha256",
+        "evidence/artifacts/10/dump-materialized-static.txt",
+        "evidence/artifacts/10/dump-materialized-type.txt",
+        "evidence/artifacts/10/dump-materialized-snapshot.txt",
+        "evidence/artifacts/10/dump-materialized-root.txt",
+        "evidence/artifacts/10/input-address.txt",
+        "evidence/artifacts/10/input-heap.txt",
+        "evidence/artifacts/10/input-root.txt",
+        "evidence/artifacts/10/input.txt"
+      ],
+      "interpretation": "Read shallow sizes for the held objects and follow the retained references to the static owner."
+    },
+    {
+      "id": "benchmark-10-3",
+      "label": "Benchmark Result Table 10-3",
+      "title": "Sequential LINQ and four-way PLINQ scoring on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-10-3.csv",
+      "inputs": [
+        "evidence/artifacts/10/parallel.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-11-1",
+      "label": "Benchmark Result Table 11-1",
+      "title": "Scan the same telemetry values in two layouts on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-11-1.csv",
+      "inputs": [
+        "evidence/artifacts/11/layout.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "diagnostic-11-1",
+      "label": "Diagnostic Result Table 11-1",
+      "title": "Shallow objects inspected after collection",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/diagnostic-11-1.csv",
+      "inputs": [
+        "evidence/artifacts/11/dump.sha256",
+        "evidence/artifacts/11/static.txt",
+        "evidence/artifacts/11/type.txt",
+        "evidence/artifacts/11/snapshot.txt",
+        "evidence/artifacts/11/root.txt",
+        "evidence/artifacts/11/dump-columns-dump.sha256",
+        "evidence/artifacts/11/dump-columns-static.txt",
+        "evidence/artifacts/11/dump-columns-type.txt",
+        "evidence/artifacts/11/dump-columns-snapshot.txt",
+        "evidence/artifacts/11/dump-columns-root.txt",
+        "evidence/artifacts/11/Values.txt",
+        "evidence/artifacts/11/Statuses.txt",
+        "evidence/artifacts/11/Timestamps.txt",
+        "evidence/artifacts/11/SensorIds.txt",
+        "evidence/artifacts/11/Sequences.txt"
+      ],
+      "interpretation": "Read shallow sizes and element counts for the held row array, column holder and five columns."
+    },
+    {
+      "id": "benchmark-11-2",
+      "label": "Benchmark Result Table 11-2",
+      "title": "Scalar and SIMD checksums on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-11-2.csv",
+      "inputs": [
+        "evidence/artifacts/11/simd.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-12-1",
+      "label": "Benchmark Result Table 12-1",
+      "title": "Completion and suspension on .NET 11.0.0 with default lowering",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-12-1.csv",
+      "inputs": [
+        "evidence/artifacts/12/default.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-12-2",
+      "label": "Benchmark Result Table 12-2",
+      "title": "Completion and suspension on .NET 11.0.0 with Runtime Async preview",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-12-2.csv",
+      "inputs": [
+        "evidence/artifacts/12/optin.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-12-3",
+      "label": "Benchmark Result Table 12-3",
+      "title": "Finish the same 128 scores inline or through scheduled work",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-12-3.csv",
+      "inputs": [
+        "evidence/artifacts/12/TaskSchedulingBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-13-1",
+      "label": "Benchmark Result Table 13-1",
+      "title": "Whole-batch partitioning on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-13-1.csv",
+      "inputs": [
+        "evidence/artifacts/13/partitions.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-13-2",
+      "label": "Benchmark Result Table 13-2",
+      "title": "Packed and spaced counter updates on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-13-2.csv",
+      "inputs": [
+        "evidence/artifacts/13/counters.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-14-1",
+      "label": "Benchmark Result Table 14-1",
+      "title": "Reservation batches on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-14-1.csv",
+      "inputs": [
+        "evidence/artifacts/14/reserve.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-14-2",
+      "label": "Benchmark Result Table 14-2",
+      "title": "Lossless FIFO transfers on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "record": "evidence/tables/benchmark-14-2.csv",
+      "inputs": [
+        "evidence/artifacts/14/channels.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-14-3",
+      "label": "Benchmark Result Table 14-3",
+      "title": "Protect 4,096 increments across four logical workers",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-14-3.csv",
+      "inputs": [
+        "evidence/artifacts/14/ExclusiveUpdateBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-14-4",
+      "label": "Benchmark Result Table 14-4",
+      "title": "Read 1,024 values through exclusive or shared gates",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-14-4.csv",
+      "inputs": [
+        "evidence/artifacts/14/SharedReadBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-14-5",
+      "label": "Benchmark Result Table 14-5",
+      "title": "Publish and acknowledge 32 payloads with equivalent volatile access",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "record": "evidence/tables/benchmark-14-5.csv",
+      "inputs": [
+        "evidence/artifacts/14/VolatilePublicationBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-15-1",
+      "label": "Benchmark Result Table 15-1",
+      "title": "Checksum of 64 values on .NET 11.0.0",
+      "recipeRevision": "774585b1744f26e3540761d9cab05e00052d9b06",
+      "record": "evidence/tables/benchmark-15-1.csv",
+      "inputs": [
+        "evidence/artifacts/15/BoundaryBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-15-2",
+      "label": "Benchmark Result Table 15-2",
+      "title": "Checksum of 4,096 values on .NET 11.0.0",
+      "recipeRevision": "774585b1744f26e3540761d9cab05e00052d9b06",
+      "record": "evidence/tables/benchmark-15-2.csv",
+      "inputs": [
+        "evidence/artifacts/15/BoundaryBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-16-1",
+      "label": "Benchmark Result Table 16-1",
+      "title": "Parse 2,048 records through a .NET 11 pipe",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-16-1.csv",
+      "inputs": [
+        "evidence/artifacts/16/PipelineBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-16-2",
+      "label": "Benchmark Result Table 16-2",
+      "title": "HTTP/1.1 connection reuse on IPv4 loopback",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "record": "evidence/tables/benchmark-16-2.csv",
+      "inputs": [
+        "evidence/artifacts/16/ConnectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-16-3",
+      "label": "Benchmark Result Table 16-3",
+      "title": "Encode 65,536 bytes with each codec on .NET 11",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "record": "evidence/tables/benchmark-16-3.csv",
+      "inputs": [
+        "evidence/artifacts/16/CompressionBenchmarks-report.csv",
+        "evidence/artifacts/16/verify.txt"
+      ],
+      "interpretation": "Time the encoder through finalization. The separate verifier supplies encoded byte counts and checks decoding."
+    },
+    {
+      "id": "benchmark-17-1",
+      "label": "Benchmark Result Table 17-1",
+      "title": "Drain eight concurrent requests on .NET 11",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-17-1.csv",
+      "inputs": [
+        "evidence/artifacts/17/BurstBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-17-2",
+      "label": "Benchmark Result Table 17-2",
+      "title": "First and reused exchanges over HTTP/2 and HTTP/3",
+      "recipeRevision": "b5f130e3c1bbb1261562209ddacea79583192716",
+      "record": "evidence/tables/benchmark-17-2.csv",
+      "inputs": [
+        "evidence/artifacts/17/ProtocolBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-18-1",
+      "label": "Benchmark Result Table 18-1",
+      "title": "Three ways to send a membership list on .NET 11",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "record": "evidence/tables/benchmark-18-1.csv",
+      "inputs": [
+        "evidence/artifacts/18/CollectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-18-2",
+      "label": "Benchmark Result Table 18-2",
+      "title": "Produce 256 ordered summaries on .NET 11",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "record": "evidence/tables/benchmark-18-2.csv",
+      "inputs": [
+        "evidence/artifacts/18/ProjectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "diagnostic-18-1",
+      "label": "SQL Diagnostic Table 18-1",
+      "title": "Executed commands, result shape, and page reads",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "record": "evidence/tables/diagnostic-18-1.csv",
+      "inputs": [
+        "evidence/artifacts/18/EntityGraph.io.txt",
+        "evidence/artifacts/18/InlineConstants-40.io.txt",
+        "evidence/artifacts/18/InlineConstants-8.io.txt",
+        "evidence/artifacts/18/JsonParameter-40.io.txt",
+        "evidence/artifacts/18/JsonParameter-8.io.txt",
+        "evidence/artifacts/18/PaddedScalars-40.io.txt",
+        "evidence/artifacts/18/PaddedScalars-8.io.txt",
+        "evidence/artifacts/18/ProjectedTotals.io.txt",
+        "evidence/artifacts/18/EntityGraph.sqlplan",
+        "evidence/artifacts/18/InlineConstants-40.sqlplan",
+        "evidence/artifacts/18/InlineConstants-8.sqlplan",
+        "evidence/artifacts/18/JsonParameter-40.sqlplan",
+        "evidence/artifacts/18/JsonParameter-8.sqlplan",
+        "evidence/artifacts/18/PaddedScalars-40.sqlplan",
+        "evidence/artifacts/18/PaddedScalars-8.sqlplan",
+        "evidence/artifacts/18/ProjectedTotals.sqlplan",
+        "evidence/artifacts/18/EntityGraph.json",
+        "evidence/artifacts/18/InlineConstants-40.json",
+        "evidence/artifacts/18/InlineConstants-8.json",
+        "evidence/artifacts/18/JsonParameter-40.json",
+        "evidence/artifacts/18/JsonParameter-8.json",
+        "evidence/artifacts/18/PaddedScalars-40.json",
+        "evidence/artifacts/18/PaddedScalars-8.json",
+        "evidence/artifacts/18/ProjectedTotals.json"
+      ],
+      "interpretation": "Combine exact replay parameters and result shape with the sum of regular logical page reads from STATISTICS IO."
+    },
+    {
+      "id": "benchmark-18-3",
+      "label": "Benchmark Result Table 18-3",
+      "title": "Commit the same 128-row transaction on .NET 11",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "record": "evidence/tables/benchmark-18-3.csv",
+      "inputs": [
+        "evidence/artifacts/18/WriteBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-19-1",
+      "label": "Benchmark Result Table 19-1",
+      "title": "Refresh after a real cache expiry on .NET 11",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "record": "evidence/tables/benchmark-19-1.csv",
+      "inputs": [
+        "evidence/artifacts/19/CacheBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-19-2",
+      "label": "Benchmark Result Table 19-2",
+      "title": "Logical HTTP request under two fault scenarios",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "record": "evidence/tables/benchmark-19-2.csv",
+      "inputs": [
+        "evidence/artifacts/19/RetryBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-19-3",
+      "label": "Benchmark Result Table 19-3",
+      "title": "Drain 128 publisher-confirmed RabbitMQ messages",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "record": "evidence/tables/benchmark-19-3.csv",
+      "inputs": [
+        "evidence/artifacts/19/BrokerBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-20-1",
+      "label": "Benchmark Result Table 20-1",
+      "title": "ActivitySource sampling cost for sixteen operations",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "record": "evidence/tables/benchmark-20-1.csv",
+      "inputs": [
+        "evidence/artifacts/20/SamplingBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-20-2",
+      "label": "Benchmark Result Table 20-2",
+      "title": "Complete eight verified HTTP quotes",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "record": "evidence/tables/benchmark-20-2.csv",
+      "inputs": [
+        "evidence/artifacts/20/RequestBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-20-3",
+      "label": "Benchmark Result Table 20-3",
+      "title": "Process 2,048 replies under two ownership policies",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "record": "evidence/tables/benchmark-20-3.csv",
+      "inputs": [
+        "evidence/artifacts/20/RetentionBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-21-1",
+      "label": "Benchmark Result Table 21-1",
+      "title": "Complete a 24-reading SignalR wave under two policies",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "record": "evidence/tables/benchmark-21-1.csv",
+      "inputs": [
+        "evidence/artifacts/21/FeedBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-21-2",
+      "label": "Benchmark Result Table 21-2",
+      "title": "Encode and decode the same 128 readings",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "record": "evidence/tables/benchmark-21-2.csv",
+      "inputs": [
+        "evidence/artifacts/21/CodecBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-21-3",
+      "label": "Benchmark Result Table 21-3",
+      "title": "Deliver 128 Protobuf records over two streaming paths",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "record": "evidence/tables/benchmark-21-3.csv",
+      "inputs": [
+        "evidence/artifacts/21/TransportBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-21-4",
+      "label": "Benchmark Result Table 21-4",
+      "title": "Find the same late delimiter in two byte buffers",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "record": "evidence/tables/benchmark-21-4.csv",
+      "inputs": [
+        "evidence/artifacts/21/SearchBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "benchmark-a-1",
+      "label": "Benchmark Result Table A-1",
+      "title": "Fresh encode-and-decode run on .NET 11",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "record": "evidence/tables/benchmark-a-1.csv",
+      "inputs": [
+        "evidence/artifacts/a/CodecBenchmarks-report.csv"
+      ],
+      "interpretation": "Match the method and parameter tuple, then read the displayed statistics from that export. Change unit presentation only where the table header specifies it."
+    },
+    {
+      "id": "diagnostic-b-1",
+      "label": "SQL Diagnostic Table B-1",
+      "title": "OrderLines operators and I/O in the Chapter 18 replay",
+      "recipeRevision": "27026478179f2ef39c25d90ac39ca9b23f5189b4",
+      "record": "evidence/tables/diagnostic-b-1.csv",
+      "inputs": [
+        "evidence/artifacts/18/EntityGraph.sqlplan",
+        "evidence/artifacts/18/EntityGraph.io.txt",
+        "evidence/artifacts/18/ProjectedTotals.sqlplan",
+        "evidence/artifacts/18/ProjectedTotals.io.txt",
+        "evidence/artifacts/b/EntityGraph.sqlplan",
+        "evidence/artifacts/b/ProjectedTotals.sqlplan",
+        "evidence/artifacts/b/EntityGraph.io.txt",
+        "evidence/artifacts/b/ProjectedTotals.io.txt"
+      ],
+      "interpretation": "Read estimates, actual rows and executions at the OrderLines operator. Sum the regular logical reads for the total."
+    },
+    {
+      "id": "figure-2-1",
+      "label": "Figure 2-1",
+      "title": "Actual fixed-width parsing benchmark report",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "inputs": [
+        "evidence/artifacts/02/FieldParsingBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-2-1.png"
+    },
+    {
+      "id": "figure-4-1",
+      "label": "Figure 4-1",
+      "title": "Actual array iteration report on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/04/array.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-4-1.png"
+    },
+    {
+      "id": "figure-4-2",
+      "label": "Figure 4-2",
+      "title": "Actual interface and readonly calls report on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/04/boxing.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-4-2.png"
+    },
+    {
+      "id": "figure-4-3",
+      "label": "Figure 4-3",
+      "title": "Heap statistics, root path, and static field from the collected dump",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/04/dumpheap-stat.txt",
+        "evidence/artifacts/04/gcroot.txt",
+        "evidence/artifacts/04/dump-retention-class.txt",
+        "evidence/artifacts/04/retention-dump.sha256"
+      ],
+      "interpretation": "The public text preserves the SOS lines with local paths removed.",
+      "record": "evidence/artifacts/figures/figure-4-3.txt",
+      "manuscriptFigureSha256": "be4a5f3ad49d5086814d86d24a34c511bc86d5bc6bb58657debda71aeb18ef08",
+      "captures": [
+        {
+          "name": "retention-sample.dmp",
+          "sha256": "61534696b80943dc55809bcb11a9a4c55a1f76a303da09abf25945fcea602e68"
+        }
+      ]
+    },
+    {
+      "id": "figure-4-4",
+      "label": "Figure 4-4",
+      "title": "Actual local and field-retained charge report on .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/04/escape.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-4-4.png"
+    },
+    {
+      "id": "figure-5-1",
+      "label": "Figure 5-1",
+      "title": "Original analyzer output for borrowed headers",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/05/dump.sha256",
+        "evidence/artifacts/05/heap.txt",
+        "evidence/artifacts/05/static.txt",
+        "evidence/artifacts/05/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-1.png",
+      "captures": [
+        {
+          "name": "borrow.dmp",
+          "sha256": "443463ae72ca964483d3a8d6afa822bbfc2650c88fabd295b312d54586199dd3"
+        }
+      ]
+    },
+    {
+      "id": "figure-5-2",
+      "label": "Figure 5-2",
+      "title": "Original analyzer output for copied headers",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/05/dump-copy-dump.sha256",
+        "evidence/artifacts/05/dump-copy-heap.txt",
+        "evidence/artifacts/05/dump-copy-static.txt",
+        "evidence/artifacts/05/dump-copy-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-2.png",
+      "captures": [
+        {
+          "name": "copy.dmp",
+          "sha256": "f56246a54f6c8067061e7203cf34ce30e0dc2e93ca6b3712a14a377846134cfe"
+        }
+      ]
+    },
+    {
+      "id": "figure-5-3",
+      "label": "Figure 5-3",
+      "title": "Actual span and enumerable overload report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/05/span.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-3.png"
+    },
+    {
+      "id": "figure-5-4",
+      "label": "Figure 5-4",
+      "title": "Actual set construction report on .NET 11",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/05/sets.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-4.png"
+    },
+    {
+      "id": "figure-5-5",
+      "label": "Figure 5-5",
+      "title": "Actual finite result report on .NET 11",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/05/unions.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-5.png"
+    },
+    {
+      "id": "figure-5-6",
+      "label": "Figure 5-6",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/05/RepresentationBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-5-6.png"
+    },
+    {
+      "id": "figure-5-7",
+      "label": "Figure 5-7",
+      "title": "Actual SOS excerpts for the held class and struct batches",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/05/sos.txt",
+        "evidence/artifacts/05/sha256.txt",
+        "evidence/artifacts/05/heap-struct-sos.txt",
+        "evidence/artifacts/05/heap-struct-sha256.txt"
+      ],
+      "interpretation": "SOS excerpts compare the held class and struct batches.",
+      "record": "evidence/artifacts/figures/figure-5-7.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "184330b099e91e8d252ff50f200c095c8e2e358b5b1d7f7eaa2337cee4e21d86"
+        },
+        {
+          "name": "sample.dmp",
+          "sha256": "26331a97d53d25f25fb35255e2dfa97affba3d038b68a0cc6131c0f757d14c89"
+        }
+      ]
+    },
+    {
+      "id": "figure-6-1",
+      "label": "Figure 6-1",
+      "title": "Original analyzer output for the SCD-JIT worker",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/06/dump.sha256",
+        "evidence/artifacts/06/heap.txt",
+        "evidence/artifacts/06/static.txt",
+        "evidence/artifacts/06/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-6-1.png",
+      "captures": [
+        {
+          "name": "worker.dmp",
+          "sha256": "f129b2ca690e7387cae5cb92f7213bcfb43fc5bfd539b6d6007e2c5441c6e3ac"
+        }
+      ]
+    },
+    {
+      "id": "figure-6-2",
+      "label": "Figure 6-2",
+      "title": "Original analyzer output for the SCD-R2R worker",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/06/dump-scd-r2r-dump.sha256",
+        "evidence/artifacts/06/dump-scd-r2r-heap.txt",
+        "evidence/artifacts/06/dump-scd-r2r-static.txt",
+        "evidence/artifacts/06/dump-scd-r2r-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-6-2.png",
+      "captures": [
+        {
+          "name": "worker.dmp",
+          "sha256": "c8e7a48b7d74d14a8a5fff74bdef8235e03f3d2a33d86901a1ad028579e5f3ec"
+        }
+      ]
+    },
+    {
+      "id": "figure-6-3",
+      "label": "Figure 6-3",
+      "title": "Actual deployment runner output for the four configurations",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/06/launches.csv",
+        "evidence/artifacts/06/launches.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-6-3.png"
+    },
+    {
+      "id": "figure-7-1",
+      "label": "Figure 7-1",
+      "title": "Actual pinning benchmark report for the two allocation strategies",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/07/pinning.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-7-1.png"
+    },
+    {
+      "id": "figure-7-2",
+      "label": "Figure 7-2",
+      "title": "Original trace-reader output for the .NET 11 collection",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/07/trace-read.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-7-2.png",
+      "captures": [
+        {
+          "name": "pinning.dmp",
+          "sha256": "609e482f4daae09df8d020d7b51e75d3198248bb99f7d3648a0f4834fb39121b"
+        },
+        {
+          "name": "pinning.nettrace",
+          "sha256": "ed9505fd034667670e2b2b02c1580f741fda4b391904db751f4b509d5ba694a8"
+        }
+      ]
+    },
+    {
+      "id": "figure-7-3",
+      "label": "Figure 7-3",
+      "title": "Original SOS field and placement output for .NET 11.0.0",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/07/dump.sha256",
+        "evidence/artifacts/07/type.txt",
+        "evidence/artifacts/07/fields.txt",
+        "evidence/artifacts/07/field-addresses.csv",
+        "evidence/artifacts/07/heap-map.txt",
+        "evidence/artifacts/07/ordinary.txt",
+        "evidence/artifacts/07/pinned.txt",
+        "evidence/artifacts/07/aboveThreshold.txt",
+        "evidence/artifacts/07/belowThreshold.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-7-3.png",
+      "captures": [
+        {
+          "name": "pinning.dmp",
+          "sha256": "609e482f4daae09df8d020d7b51e75d3198248bb99f7d3648a0f4834fb39121b"
+        }
+      ]
+    },
+    {
+      "id": "figure-7-4",
+      "label": "Figure 7-4",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/07/PointerAccessBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-7-4.png"
+    },
+    {
+      "id": "figure-8-1",
+      "label": "Figure 8-1",
+      "title": "Trace-reader output for the .NET 11 capped burst and the separate store run",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/08/ceilingtrace.txt",
+        "evidence/artifacts/08/stores.txt",
+        "evidence/artifacts/08/ceiling64-trace-read.txt",
+        "evidence/artifacts/08/stores-trace-read.txt"
+      ],
+      "interpretation": "Separate original capped-burst and reference-store captures. The current heap-budget timings have their own three worker logs.",
+      "record": "evidence/artifacts/figures/figure-8-1.png",
+      "captures": [
+        {
+          "name": "ceiling64.nettrace",
+          "sha256": "2fed8e9dc3866fd9a0ff842511da496dc92ef5ba685fab11144c65be6904e82d"
+        },
+        {
+          "name": "stores.nettrace",
+          "sha256": "a8badd9a6cb67d5e88e81b0944a1df0fa21e85743514c83a5a0fdbc51a0e1a47"
+        }
+      ]
+    },
+    {
+      "id": "figure-8-2",
+      "label": "Figure 8-2",
+      "title": "SOS type-filtered heap output for the owned fixture",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/08/dump.sha256",
+        "evidence/artifacts/08/heap.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-2.png",
+      "captures": [
+        {
+          "name": "owned.dmp",
+          "sha256": "31c16f3a9ed6de92f6ff1a91006e2b2550c104d75cadfee53091fc5ce25fe6f6"
+        }
+      ]
+    },
+    {
+      "id": "figure-8-3",
+      "label": "Figure 8-3",
+      "title": "SOS heap counts, root path and static-field excerpts for the pooled fixture",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/08/dump-pooled-dump.sha256",
+        "evidence/artifacts/08/dump-pooled-heap.txt",
+        "evidence/artifacts/08/type.txt",
+        "evidence/artifacts/08/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-3.png",
+      "captures": [
+        {
+          "name": "pooled.dmp",
+          "sha256": "c9758abe5c7e9c6078410f97869a4d160d783ba904f075ccd2f1482a8d260719"
+        }
+      ]
+    },
+    {
+      "id": "figure-8-4",
+      "label": "Figure 8-4",
+      "title": "Actual pooling report for owned, pooled and cleared pooled buffers",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/08/pool.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-4.png"
+    },
+    {
+      "id": "figure-8-5",
+      "label": "Figure 8-5",
+      "title": "Actual GC probe output, first of five trials",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/08/gc-modes.json"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-5.png"
+    },
+    {
+      "id": "figure-8-6",
+      "label": "Figure 8-6",
+      "title": "Actual GC probe output, first of five trials",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/08/gc-modes.json"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-6.png"
+    },
+    {
+      "id": "figure-8-7",
+      "label": "Figure 8-7",
+      "title": "Actual EventPipe trace with Server background GC off, trial 6",
+      "recipeRevision": "b48e3ddc120d570fd7c9f1751a935a8bb26acb77",
+      "inputs": [
+        "evidence/artifacts/08/server-gen2-off-06.events.txt",
+        "evidence/artifacts/08/samples.csv",
+        "evidence/artifacts/08/table.json",
+        "evidence/artifacts/08/trace-sha256.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-7.png",
+      "captures": [
+        {
+          "name": "server-gen2-off-06.nettrace",
+          "sha256": "f1cd4bfe553897b4f4e30490523a37a65924a9bee0de1f9f40ff10c0a7a52b14"
+        }
+      ]
+    },
+    {
+      "id": "figure-8-8",
+      "label": "Figure 8-8",
+      "title": "Actual EventPipe trace with Server background GC on, trial 6",
+      "recipeRevision": "b48e3ddc120d570fd7c9f1751a935a8bb26acb77",
+      "inputs": [
+        "evidence/artifacts/08/server-gen2-on-06.events.txt",
+        "evidence/artifacts/08/samples.csv",
+        "evidence/artifacts/08/table.json",
+        "evidence/artifacts/08/trace-sha256.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-8-8.png",
+      "captures": [
+        {
+          "name": "server-gen2-on-06.nettrace",
+          "sha256": "65bc334e4bf1e426d2455243fa8bf51c64aa599e277f821d92c31c289a2e02d0"
+        }
+      ]
+    },
+    {
+      "id": "figure-9-1",
+      "label": "Figure 9-1",
+      "title": "Actual construction report for all three collection builders",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/09/build.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-1.png"
+    },
+    {
+      "id": "figure-9-2",
+      "label": "Figure 9-2",
+      "title": "Actual lookup report for the two collections",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/09/lookup.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-2.png"
+    },
+    {
+      "id": "figure-9-3",
+      "label": "Figure 9-3",
+      "title": "SOS root and backing-storage output for the dictionary snapshot",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/09/dump.sha256",
+        "evidence/artifacts/09/static.txt",
+        "evidence/artifacts/09/type.txt",
+        "evidence/artifacts/09/snapshot.txt",
+        "evidence/artifacts/09/root.txt",
+        "evidence/artifacts/09/arrays.json",
+        "evidence/artifacts/09/dump-frozen-dump.sha256",
+        "evidence/artifacts/09/dump-frozen-static.txt",
+        "evidence/artifacts/09/dump-frozen-type.txt",
+        "evidence/artifacts/09/dump-frozen-snapshot.txt",
+        "evidence/artifacts/09/dump-frozen-root.txt",
+        "evidence/artifacts/09/dump-frozen-arrays.json"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-3.png",
+      "captures": [
+        {
+          "name": "dictionary.dmp",
+          "sha256": "9cb8151e18aad2826d6a1b323f9a2b295325a97a3535ed1faa64319c5729fe37"
+        }
+      ]
+    },
+    {
+      "id": "figure-9-4",
+      "label": "Figure 9-4",
+      "title": "SOS root and backing-storage output for the frozen snapshot",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/09/dump.sha256",
+        "evidence/artifacts/09/static.txt",
+        "evidence/artifacts/09/type.txt",
+        "evidence/artifacts/09/snapshot.txt",
+        "evidence/artifacts/09/root.txt",
+        "evidence/artifacts/09/arrays.json",
+        "evidence/artifacts/09/dump-frozen-dump.sha256",
+        "evidence/artifacts/09/dump-frozen-static.txt",
+        "evidence/artifacts/09/dump-frozen-type.txt",
+        "evidence/artifacts/09/dump-frozen-snapshot.txt",
+        "evidence/artifacts/09/dump-frozen-root.txt",
+        "evidence/artifacts/09/dump-frozen-arrays.json"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-4.png",
+      "captures": [
+        {
+          "name": "frozen.dmp",
+          "sha256": "ac5b649ff13df7463bfddcebb5edb28c58f4f67625ea21ce345c80c7a6896c75"
+        }
+      ]
+    },
+    {
+      "id": "figure-9-5",
+      "label": "Figure 9-5",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/09/CounterCollectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-5.png"
+    },
+    {
+      "id": "figure-9-6",
+      "label": "Figure 9-6",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/09/ProducerQueueBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-6.png"
+    },
+    {
+      "id": "figure-9-7",
+      "label": "Figure 9-7",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/09/FrozenSetBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-9-7.png"
+    },
+    {
+      "id": "figure-10-1",
+      "label": "Figure 10-1",
+      "title": "Actual membership benchmark report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/10/membership.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-10-1.png"
+    },
+    {
+      "id": "figure-10-2",
+      "label": "Figure 10-2",
+      "title": "Actual ordered materialization report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/10/materialize.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-10-2.png"
+    },
+    {
+      "id": "figure-10-3",
+      "label": "Figure 10-3",
+      "title": "SOS root, iterator and backing array from the deferred heap",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/10/dump.sha256",
+        "evidence/artifacts/10/static.txt",
+        "evidence/artifacts/10/type.txt",
+        "evidence/artifacts/10/snapshot.txt",
+        "evidence/artifacts/10/root.txt",
+        "evidence/artifacts/10/dump-materialized-dump.sha256",
+        "evidence/artifacts/10/dump-materialized-static.txt",
+        "evidence/artifacts/10/dump-materialized-type.txt",
+        "evidence/artifacts/10/dump-materialized-snapshot.txt",
+        "evidence/artifacts/10/dump-materialized-root.txt",
+        "evidence/artifacts/10/input-address.txt",
+        "evidence/artifacts/10/input-heap.txt",
+        "evidence/artifacts/10/input-root.txt",
+        "evidence/artifacts/10/input.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-10-3.png",
+      "captures": [
+        {
+          "name": "deferred.dmp",
+          "sha256": "9286c8c9e99de00a621266b74cdae6053c71e0b8aa69ff72d39303c5f1d3d256"
+        }
+      ]
+    },
+    {
+      "id": "figure-10-4",
+      "label": "Figure 10-4",
+      "title": "SOS root, value array and input type filter from the materialized heap",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/10/dump.sha256",
+        "evidence/artifacts/10/static.txt",
+        "evidence/artifacts/10/type.txt",
+        "evidence/artifacts/10/snapshot.txt",
+        "evidence/artifacts/10/root.txt",
+        "evidence/artifacts/10/dump-materialized-dump.sha256",
+        "evidence/artifacts/10/dump-materialized-static.txt",
+        "evidence/artifacts/10/dump-materialized-type.txt",
+        "evidence/artifacts/10/dump-materialized-snapshot.txt",
+        "evidence/artifacts/10/dump-materialized-root.txt",
+        "evidence/artifacts/10/input-address.txt",
+        "evidence/artifacts/10/input-heap.txt",
+        "evidence/artifacts/10/input-root.txt",
+        "evidence/artifacts/10/input.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-10-4.png",
+      "captures": [
+        {
+          "name": "materialized.dmp",
+          "sha256": "7bac14583d41efaf670f3ac259acbaeb9f30601a4a1d39a2e76f505a318f3ef6"
+        }
+      ]
+    },
+    {
+      "id": "figure-10-5",
+      "label": "Figure 10-5",
+      "title": "Actual sequential and parallel scoring report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/10/parallel.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-10-5.png"
+    },
+    {
+      "id": "figure-11-1",
+      "label": "Figure 11-1",
+      "title": "Actual row and column layout report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/layout.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-11-1.png"
+    },
+    {
+      "id": "figure-11-2",
+      "label": "Figure 11-2",
+      "title": "SOS root and row array from the array-of-structs dump",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/dump.sha256",
+        "evidence/artifacts/11/static.txt",
+        "evidence/artifacts/11/type.txt",
+        "evidence/artifacts/11/snapshot.txt",
+        "evidence/artifacts/11/root.txt",
+        "evidence/artifacts/11/dump-columns-dump.sha256",
+        "evidence/artifacts/11/dump-columns-static.txt",
+        "evidence/artifacts/11/dump-columns-type.txt",
+        "evidence/artifacts/11/dump-columns-snapshot.txt",
+        "evidence/artifacts/11/dump-columns-root.txt",
+        "evidence/artifacts/11/Values.txt",
+        "evidence/artifacts/11/Statuses.txt",
+        "evidence/artifacts/11/Timestamps.txt",
+        "evidence/artifacts/11/SensorIds.txt",
+        "evidence/artifacts/11/Sequences.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-11-2.png",
+      "captures": [
+        {
+          "name": "rows.dmp",
+          "sha256": "dc94ab520c136e0031d76b4839ddd90d4a6c586933ce3d87cb9f7cdb73e4b02c"
+        }
+      ]
+    },
+    {
+      "id": "figure-11-3",
+      "label": "Figure 11-3",
+      "title": "SOS column holder, field addresses and array sizes from the split-layout dump",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/dump.sha256",
+        "evidence/artifacts/11/static.txt",
+        "evidence/artifacts/11/type.txt",
+        "evidence/artifacts/11/snapshot.txt",
+        "evidence/artifacts/11/root.txt",
+        "evidence/artifacts/11/dump-columns-dump.sha256",
+        "evidence/artifacts/11/dump-columns-static.txt",
+        "evidence/artifacts/11/dump-columns-type.txt",
+        "evidence/artifacts/11/dump-columns-snapshot.txt",
+        "evidence/artifacts/11/dump-columns-root.txt",
+        "evidence/artifacts/11/Values.txt",
+        "evidence/artifacts/11/Statuses.txt",
+        "evidence/artifacts/11/Timestamps.txt",
+        "evidence/artifacts/11/SensorIds.txt",
+        "evidence/artifacts/11/Sequences.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-11-3.png",
+      "captures": [
+        {
+          "name": "columns.dmp",
+          "sha256": "2d2a814e57bdfd1c3e2c57341c4c2663a4c80f73e102ac5ecbd0c606d4026baf"
+        }
+      ]
+    },
+    {
+      "id": "figure-11-4",
+      "label": "Figure 11-4",
+      "title": "Actual verifier output and the .NET 11 JIT listing excerpt",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/verify-portable.txt",
+        "evidence/artifacts/11/verify-scalar.txt",
+        "evidence/artifacts/11/verify.txt",
+        "evidence/artifacts/11/jit-avx2.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-11-4.png"
+    },
+    {
+      "id": "figure-11-5",
+      "label": "Figure 11-5",
+      "title": "Actual scalar, portable vector, and dispatched checksum report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/simd.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-11-5.png"
+    },
+    {
+      "id": "figure-11-6",
+      "label": "Figure 11-6",
+      "title": "Actual Windows Performance Recorder event-source listing excerpt",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/11/pmcsources.txt"
+      ],
+      "interpretation": "Hardware event availability from WPR. No cache misses were sampled in this command.",
+      "record": "evidence/artifacts/figures/figure-11-6.png"
+    },
+    {
+      "id": "figure-12-1",
+      "label": "Figure 12-1",
+      "title": "Actual default-lowering benchmark report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/default.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-1.png"
+    },
+    {
+      "id": "figure-12-2",
+      "label": "Figure 12-2",
+      "title": "SOS root and payload array while the default .NET 11 operation was pending",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/dump.sha256",
+        "evidence/artifacts/12/heap.txt",
+        "evidence/artifacts/12/static.txt",
+        "evidence/artifacts/12/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-2.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "eb8528064ff0ada6e79974b6894432fe330fd95ed53bc8441cb5cf3a54544c09"
+        }
+      ]
+    },
+    {
+      "id": "figure-12-3",
+      "label": "Figure 12-3",
+      "title": "SOS confirms a retained completed task and an empty payload type result",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/dump-completed-dump.sha256",
+        "evidence/artifacts/12/dump-completed-heap.txt",
+        "evidence/artifacts/12/dump-completed-static.txt",
+        "evidence/artifacts/12/dump-completed-type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "691f435f0d855f91b963d6e3b7cb6de8f124e25239e8d93b238eeb999fbd153a"
+        }
+      ]
+    },
+    {
+      "id": "figure-12-4",
+      "label": "Figure 12-4",
+      "title": "Actual queue probe observations and an SOS worker stack excerpt",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/await-1.txt",
+        "evidence/artifacts/12/await-2.txt",
+        "evidence/artifacts/12/await-3.txt",
+        "evidence/artifacts/12/block-1.txt",
+        "evidence/artifacts/12/block-2.txt",
+        "evidence/artifacts/12/block-3.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-4.png"
+    },
+    {
+      "id": "figure-12-5",
+      "label": "Figure 12-5",
+      "title": "Actual Runtime Async opt-in benchmark report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/optin.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-5.png"
+    },
+    {
+      "id": "figure-12-6",
+      "label": "Figure 12-6",
+      "title": "Actual EventPipe verifier phase output from both .NET 11 builds",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/trace-read.txt",
+        "evidence/artifacts/12/net11-preview-trace-read.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-6.png",
+      "captures": [
+        {
+          "name": "verification.nettrace",
+          "sha256": "28c7d4b5f361837c0a9f67a2ae786eaa77d94802cdd8094313ae64b6c3d84b57"
+        },
+        {
+          "name": "verification.nettrace",
+          "sha256": "da9d19887f8312a803d41f783b3aa1d400d544941ef95c2fb22b35c4921d3f5f"
+        }
+      ]
+    },
+    {
+      "id": "figure-12-7",
+      "label": "Figure 12-7",
+      "title": "Actual method metadata and resumed live stack excerpts on .NET 11",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/12/inspect.txt",
+        "evidence/artifacts/12/net11-preview-inspect.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-7.png"
+    },
+    {
+      "id": "figure-12-8",
+      "label": "Figure 12-8",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/12/TaskSchedulingBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-12-8.png"
+    },
+    {
+      "id": "figure-13-1",
+      "label": "Figure 13-1",
+      "title": "Actual partition report for both work profiles",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/13/partitions.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-13-1.png"
+    },
+    {
+      "id": "figure-13-2",
+      "label": "Figure 13-2",
+      "title": "Actual packed and spaced counter report",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/13/counters.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-13-2.png"
+    },
+    {
+      "id": "figure-13-3",
+      "label": "Figure 13-3",
+      "title": "Actual packed-counter addresses and SOS root and array output",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/13/dump.sha256",
+        "evidence/artifacts/13/static.txt",
+        "evidence/artifacts/13/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-13-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "cb77405cd14e4809f3e36bb0bc810e0e064267809624789a892209ddcf44a57c"
+        }
+      ]
+    },
+    {
+      "id": "figure-13-4",
+      "label": "Figure 13-4",
+      "title": "Actual spaced-counter addresses and SOS root and array output",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/13/dump-spaced-dump.sha256",
+        "evidence/artifacts/13/dump-spaced-static.txt",
+        "evidence/artifacts/13/dump-spaced-type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-13-4.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "1b7ad2ad753b1fe499da675fd8c39bf11df6134d88d6e95148e8396d3b82256f"
+        }
+      ]
+    },
+    {
+      "id": "figure-14-1",
+      "label": "Figure 14-1",
+      "title": "Actual reservation report for both lock types and worker counts",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/14/reserve.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-1.png"
+    },
+    {
+      "id": "figure-14-2",
+      "label": "Figure 14-2",
+      "title": "Actual lossless FIFO report for the three channel configurations",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/14/channels.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-2.png"
+    },
+    {
+      "id": "figure-14-3",
+      "label": "Figure 14-3",
+      "title": "Actual .NET 11 bounded heap and SOS root output",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/14/dump.sha256",
+        "evidence/artifacts/14/heap.txt",
+        "evidence/artifacts/14/static.txt",
+        "evidence/artifacts/14/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "64fde1641c7f58185a42f7a86d2fa7c8a65fe7d87d51a324fd3ee87d58eb3ea2"
+        }
+      ]
+    },
+    {
+      "id": "figure-14-4",
+      "label": "Figure 14-4",
+      "title": "Actual .NET 11 unbounded heap and SOS root output",
+      "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
+      "inputs": [
+        "evidence/artifacts/14/dump-unbounded-dump.sha256",
+        "evidence/artifacts/14/dump-unbounded-heap.txt",
+        "evidence/artifacts/14/dump-unbounded-static.txt",
+        "evidence/artifacts/14/dump-unbounded-type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-4.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "a0d43eb4117076b5680fac775165f4caa741b3f0ab7db780f869849b0aff5480"
+        }
+      ]
+    },
+    {
+      "id": "figure-14-5",
+      "label": "Figure 14-5",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/14/ExclusiveUpdateBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-5.png"
+    },
+    {
+      "id": "figure-14-6",
+      "label": "Figure 14-6",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/14/SharedReadBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-6.png"
+    },
+    {
+      "id": "figure-14-7",
+      "label": "Figure 14-7",
+      "title": "Actual BenchmarkDotNet report on .NET 11",
+      "recipeRevision": "d7f838e719e81d878701fd94d6043ae777304146",
+      "inputs": [
+        "evidence/artifacts/14/VolatilePublicationBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-14-7.png"
+    },
+    {
+      "id": "figure-15-1",
+      "label": "Figure 15-1",
+      "title": "Actual BenchmarkDotNet report for all twelve cases",
+      "recipeRevision": "774585b1744f26e3540761d9cab05e00052d9b06",
+      "inputs": [
+        "evidence/artifacts/15/BoundaryBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-15-1.png"
+    },
+    {
+      "id": "figure-15-2",
+      "label": "Figure 15-2",
+      "title": "Actual .NET 11 heap excerpt for the pinned managed array",
+      "recipeRevision": "774585b1744f26e3540761d9cab05e00052d9b06",
+      "inputs": [
+        "evidence/artifacts/15/dump.sha256",
+        "evidence/artifacts/15/static.txt",
+        "evidence/artifacts/15/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-15-2.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "1829f9fd61c117bccb48e5b3155f989316b5f1637a0ced3ad6886a2c31b3dabf"
+        }
+      ]
+    },
+    {
+      "id": "figure-15-3",
+      "label": "Figure 15-3",
+      "title": "Actual .NET 11 heap excerpt for the copied native buffer",
+      "recipeRevision": "774585b1744f26e3540761d9cab05e00052d9b06",
+      "inputs": [
+        "evidence/artifacts/15/dump-copy-dump.sha256",
+        "evidence/artifacts/15/dump-copy-static.txt",
+        "evidence/artifacts/15/dump-copy-type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-15-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "1cdcad71dfa3151efe46a2e74720e078306b17cc731b8c3be56387fdf205c002"
+        }
+      ]
+    },
+    {
+      "id": "figure-16-1",
+      "label": "Figure 16-1",
+      "title": "Actual BenchmarkDotNet report for the two pipe readers",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "inputs": [
+        "evidence/artifacts/16/PipelineBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-16-1.png"
+    },
+    {
+      "id": "figure-16-2",
+      "label": "Figure 16-2",
+      "title": "Actual .NET 11 heap excerpt for the borrowed pipe view",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "inputs": [
+        "evidence/artifacts/16/dump.sha256",
+        "evidence/artifacts/16/static.txt",
+        "evidence/artifacts/16/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-16-2.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "219d3f947af52389d857f0358bbab85040e5a4106d3cf1e516fdae9b6e9e5b7e"
+        }
+      ]
+    },
+    {
+      "id": "figure-16-3",
+      "label": "Figure 16-3",
+      "title": "Actual .NET 11 heap excerpt for the flattened read",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "inputs": [
+        "evidence/artifacts/16/dump-flatten-dump.sha256",
+        "evidence/artifacts/16/dump-flatten-static.txt",
+        "evidence/artifacts/16/dump-flatten-type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-16-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "7c1d00f462c969239e68bfcab8fed4aa80e91f7a7c470be5d830a1881f37e6d7"
+        }
+      ]
+    },
+    {
+      "id": "figure-16-4",
+      "label": "Figure 16-4",
+      "title": "Actual BenchmarkDotNet report for HTTP/1.1 connection reuse",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "inputs": [
+        "evidence/artifacts/16/ConnectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-16-4.png"
+    },
+    {
+      "id": "figure-16-5",
+      "label": "Figure 16-5",
+      "title": "Actual BenchmarkDotNet report for Gzip, Brotli, and Zstandard",
+      "recipeRevision": "2db28f3674e886eecf9e90cda5db4c7bdab3568a",
+      "inputs": [
+        "evidence/artifacts/16/CompressionBenchmarks-report.csv",
+        "evidence/artifacts/16/verify.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-16-5.png"
+    },
+    {
+      "id": "figure-17-1",
+      "label": "Figure 17-1",
+      "title": "Actual BenchmarkDotNet report for both burst pool budgets",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "inputs": [
+        "evidence/artifacts/17/BurstBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-17-1.png"
+    },
+    {
+      "id": "figure-17-2",
+      "label": "Figure 17-2",
+      "title": "Actual .NET 11 heap excerpt after the retain-eight burst",
+      "recipeRevision": "8e46a6ed184eb8a7ca70a5006822dcb27a4f6581",
+      "inputs": [
+        "evidence/artifacts/17/dump.sha256",
+        "evidence/artifacts/17/static.txt",
+        "evidence/artifacts/17/type.txt",
+        "evidence/artifacts/17/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-17-2.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "3f3c888559974dd13841837c110f5e835d57b0bf0cfba36af66589429b91c7c7"
+        }
+      ]
+    },
+    {
+      "id": "figure-17-3",
+      "label": "Figure 17-3",
+      "title": "Actual .NET 11 heap excerpt after the retain-two burst",
+      "recipeRevision": "8e46a6ed184eb8a7ca70a5006822dcb27a4f6581",
+      "inputs": [
+        "evidence/artifacts/17/dump-2-dump.sha256",
+        "evidence/artifacts/17/dump-2-static.txt",
+        "evidence/artifacts/17/type.txt",
+        "evidence/artifacts/17/dump-2-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-17-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "b7fa58b8f941d7f41ce31f013b4b76e089aab93f78d61fbc1886e0d16bb0b48c"
+        }
+      ]
+    },
+    {
+      "id": "figure-17-4",
+      "label": "Figure 17-4",
+      "title": "Actual BenchmarkDotNet report for the four TLS and QUIC cases",
+      "recipeRevision": "b5f130e3c1bbb1261562209ddacea79583192716",
+      "inputs": [
+        "evidence/artifacts/17/ProtocolBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-17-4.png"
+    },
+    {
+      "id": "figure-18-1",
+      "label": "Figure 18-1",
+      "title": "Actual BenchmarkDotNet report for the collection translations",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "inputs": [
+        "evidence/artifacts/18/CollectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-18-1.png"
+    },
+    {
+      "id": "figure-18-2",
+      "label": "Figure 18-2",
+      "title": "Actual BenchmarkDotNet report for the graph and projection",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "inputs": [
+        "evidence/artifacts/18/ProjectionBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-18-2.png"
+    },
+    {
+      "id": "figure-18-3",
+      "label": "Figure 18-3",
+      "title": "Actual .NET 11 heap excerpt for the buffered read",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "inputs": [
+        "evidence/artifacts/18/dump.sha256",
+        "evidence/artifacts/18/heap.txt",
+        "evidence/artifacts/18/static.txt",
+        "evidence/artifacts/18/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-18-3.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "3fac58131a4bed6d05a410d18245c80e5cc1a34faedee371608cf332d94e4a04"
+        }
+      ]
+    },
+    {
+      "id": "figure-18-4",
+      "label": "Figure 18-4",
+      "title": "Actual .NET 11 heap excerpt for the paused streaming read",
+      "recipeRevision": "e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196",
+      "inputs": [
+        "evidence/artifacts/18/dump-streamed-dump.sha256",
+        "evidence/artifacts/18/dump-streamed-heap.txt",
+        "evidence/artifacts/18/dump-streamed-static.txt",
+        "evidence/artifacts/18/type.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-18-4.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "87a70040d373255e2223e727ca2a50674ae56abebeb2827f8f066cdd23c5e0cb"
+        }
+      ]
+    },
+    {
+      "id": "figure-18-5",
+      "label": "Figure 18-5",
+      "title": "Actual BenchmarkDotNet report for the three write command sizes",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/18/WriteBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-18-5.png"
+    },
+    {
+      "id": "figure-19-1",
+      "label": "Figure 19-1",
+      "title": "Actual BenchmarkDotNet report for the expiry wave",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "inputs": [
+        "evidence/artifacts/19/CacheBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-19-1.png"
+    },
+    {
+      "id": "figure-19-2",
+      "label": "Figure 19-2",
+      "title": "Actual BenchmarkDotNet report for the two retry policies",
+      "recipeRevision": "7ff3c95cb99b648caf5f6b7cc491f70e685be0f0",
+      "inputs": [
+        "evidence/artifacts/19/RetryBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-19-2.png"
+    },
+    {
+      "id": "figure-19-3",
+      "label": "Figure 19-3",
+      "title": "Actual BenchmarkDotNet report for the three broker cases",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "inputs": [
+        "evidence/artifacts/19/BrokerBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-19-3.png"
+    },
+    {
+      "id": "figure-19-4",
+      "label": "Figure 19-4",
+      "title": "Actual .NET 11 heap excerpt with prefetch one",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "inputs": [
+        "evidence/artifacts/19/dump.sha256",
+        "evidence/artifacts/19/heap.txt",
+        "evidence/artifacts/19/static.txt",
+        "evidence/artifacts/19/type.txt",
+        "evidence/artifacts/19/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-19-4.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "7610bd918d4e3979ce74247a04da28540f9f51386f1f7e9cef36f803b4ca0e47"
+        }
+      ]
+    },
+    {
+      "id": "figure-19-5",
+      "label": "Figure 19-5",
+      "title": "Actual .NET 11 heap excerpt with prefetch 32",
+      "recipeRevision": "4afc00f1d4fecacd9ddbd47181ed6610fa77341f",
+      "inputs": [
+        "evidence/artifacts/19/dump-32-dump.sha256",
+        "evidence/artifacts/19/dump-32-heap.txt",
+        "evidence/artifacts/19/dump-32-static.txt",
+        "evidence/artifacts/19/dump-32-type.txt",
+        "evidence/artifacts/19/dump-32-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-19-5.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "5a53fd5161efea96e0eb953352b9ea7b415c0764e9c95ec7055e16261f45c812"
+        }
+      ]
+    },
+    {
+      "id": "figure-20-1",
+      "label": "Figure 20-1",
+      "title": "Live dotnet-counters CSV excerpts for the same HTTP wave",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/runtime.csv",
+        "evidence/artifacts/20/counters-reuse-runtime.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-1.png"
+    },
+    {
+      "id": "figure-20-2",
+      "label": "Figure 20-2",
+      "title": "Actual BenchmarkDotNet report for the three listener settings",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/SamplingBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-2.png"
+    },
+    {
+      "id": "figure-20-3",
+      "label": "Figure 20-3",
+      "title": "Actual BenchmarkDotNet report for the two lookup implementations",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/RequestBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-3.png"
+    },
+    {
+      "id": "figure-20-4",
+      "label": "Figure 20-4",
+      "title": "Actual EventPipe span and allocation excerpts from both runs",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/reader.txt",
+        "evidence/artifacts/20/trace-reuse-reader.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-4.png",
+      "captures": [
+        {
+          "name": "request.nettrace",
+          "sha256": "fc34f4b3a5f5eeb6a75c92ac00d3d0856c1fa8ef3c61cba96db374bd01f3890a"
+        },
+        {
+          "name": "request.nettrace",
+          "sha256": "b900c6c8143d294e1a0ead7f80cc3654d494dd7bdbbedf7c40919bd605749531"
+        }
+      ]
+    },
+    {
+      "id": "figure-20-5",
+      "label": "Figure 20-5",
+      "title": "Actual BenchmarkDotNet report for the two retention policies",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/RetentionBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-5.png"
+    },
+    {
+      "id": "figure-20-6",
+      "label": "Figure 20-6",
+      "title": "Actual .NET 11 heap excerpt for RetainAll",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/heap.txt",
+        "evidence/artifacts/20/static.txt",
+        "evidence/artifacts/20/type.txt",
+        "evidence/artifacts/20/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-6.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "c898464068c8f55a716e4fda87f825b1243e97e096b66a83fe134e0b96c086eb"
+        }
+      ]
+    },
+    {
+      "id": "figure-20-7",
+      "label": "Figure 20-7",
+      "title": "Actual .NET 11 heap excerpt for KeepLatest32",
+      "recipeRevision": "b1dc1689d554948b9486d4f43716c39d8e2fdc19",
+      "inputs": [
+        "evidence/artifacts/20/dump-latest32-heap.txt",
+        "evidence/artifacts/20/dump-latest32-static.txt",
+        "evidence/artifacts/20/dump-latest32-type.txt",
+        "evidence/artifacts/20/dump-latest32-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-20-7.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "53c5b854099cdd603e54e3da163fa796cc947e01e87f52387013a85a23cbe5cb"
+        }
+      ]
+    },
+    {
+      "id": "figure-21-1",
+      "label": "Figure 21-1",
+      "title": "Actual intake, RabbitMQ redelivery and slow gRPC verification",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/21/chapter21-flow.txt",
+        "evidence/artifacts/21/chapter21-flow-cancel.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-1.png"
+    },
+    {
+      "id": "figure-21-2",
+      "label": "Figure 21-2",
+      "title": "Actual BenchmarkDotNet report for the SignalR policies",
+      "recipeRevision": "2bcbf276d3f27373a414bf937a75a2ccbb5a6677",
+      "inputs": [
+        "evidence/artifacts/21/FeedBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-2.png"
+    },
+    {
+      "id": "figure-21-3",
+      "label": "Figure 21-3",
+      "title": "Actual BenchmarkDotNet report for JSON, Protobuf, and Avro",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/21/CodecBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-3.png"
+    },
+    {
+      "id": "figure-21-4",
+      "label": "Figure 21-4",
+      "title": "Actual BenchmarkDotNet report for HTTP/1.1 and gRPC over HTTP/2",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/21/TransportBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-4.png"
+    },
+    {
+      "id": "figure-21-5",
+      "label": "Figure 21-5",
+      "title": "Actual .NET 11 heap capture for JSON staging",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/21/heap.txt",
+        "evidence/artifacts/21/static.txt",
+        "evidence/artifacts/21/type.txt",
+        "evidence/artifacts/21/root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-5.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "6f6ae94e4563e24d8981cad0aca94d386e993b07ae52014ef9a1bfe7cbe21d21"
+        }
+      ]
+    },
+    {
+      "id": "figure-21-6",
+      "label": "Figure 21-6",
+      "title": "Actual .NET 11 heap capture for Protobuf staging",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/21/dump-protobuf-heap.txt",
+        "evidence/artifacts/21/dump-protobuf-static.txt",
+        "evidence/artifacts/21/dump-protobuf-type.txt",
+        "evidence/artifacts/21/dump-protobuf-root.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-6.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "c7f39d22094cf866691e0b04d2dfb8b0a5b6443f5031cd51586b7c60a165853e"
+        }
+      ]
+    },
+    {
+      "id": "figure-21-7",
+      "label": "Figure 21-7",
+      "title": "Actual BenchmarkDotNet report for all four delimiter cases",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/21/SearchBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-21-7.png"
+    },
+    {
+      "id": "figure-a-1",
+      "label": "Figure A-1",
+      "title": "Actual codec report from the verified reproduction",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/a/CodecBenchmarks-report.csv"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-a-1.png"
+    },
+    {
+      "id": "figure-a-2",
+      "label": "Figure A-2",
+      "title": "Actual .NET 11 JSON heap captured during reproduction",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/a/json-sos.txt",
+        "evidence/artifacts/a/json-root.txt",
+        "evidence/artifacts/a/json-sha256.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-a-2.png",
+      "captures": [
+        {
+          "name": "json.dmp",
+          "sha256": "66868b86868ab5f3538e1f87b3f320ceee5e1d9c5a20757e87203c5e11718d41"
+        }
+      ]
+    },
+    {
+      "id": "figure-a-3",
+      "label": "Figure A-3",
+      "title": "Actual .NET 11 Protobuf heap captured during reproduction",
+      "recipeRevision": "fa22fcdccf73cae581a76f65c0b59812b2c9f7cd",
+      "inputs": [
+        "evidence/artifacts/a/protobuf-sos.txt",
+        "evidence/artifacts/a/protobuf-root.txt",
+        "evidence/artifacts/a/protobuf-sha256.txt"
+      ],
+      "interpretation": "Archived output for this exhibit. See the corresponding chapter for the capture settings and workload.",
+      "record": "evidence/artifacts/figures/figure-a-3.png",
+      "captures": [
+        {
+          "name": "protobuf.dmp",
+          "sha256": "44b6161e14a560e1b7e0da86f2786c7ac383ae068313ac4b05ac1dfb7601c0a4"
+        }
+      ]
+    },
+    {
+      "id": "figure-b-1",
+      "label": "Figure B-1",
+      "title": "Suspension intervals from capture 09306018e8ab",
+      "recipeRevision": "27026478179f2ef39c25d90ac39ca9b23f5189b4",
+      "inputs": [
+        "evidence/artifacts/b/timeline.csv",
+        "evidence/artifacts/b/gc-read.txt"
+      ],
+      "interpretation": "Graph positions and widths use the archived suspension start and end timestamps.",
+      "record": "evidence/artifacts/figures/figure-b-1.png",
+      "captures": [
+        {
+          "name": "ceiling64.nettrace",
+          "sha256": "09306018e8ab099cb40a1c65fe519f311f594c994a648c03d4be28f2f7cb2bad"
+        }
+      ]
+    },
+    {
+      "id": "figure-b-2",
+      "label": "Figure B-2",
+      "title": "SOS statistics and root path from heap a395e58c2400",
+      "recipeRevision": "27026478179f2ef39c25d90ac39ca9b23f5189b4",
+      "inputs": [
+        "evidence/artifacts/b/heap-stat.txt",
+        "evidence/artifacts/b/heap-root.txt",
+        "evidence/artifacts/b/heap-array.txt"
+      ],
+      "interpretation": "SOS shows the filtered shallow-size sum and root of one body array.",
+      "record": "evidence/artifacts/figures/figure-b-2.png",
+      "captures": [
+        {
+          "name": "sample.dmp",
+          "sha256": "a395e58c2400a3f136897a35500f7a2bf633701c3f4d56dd59c7038b7cb93833"
+        }
+      ]
+    },
+    {
+      "id": "figure-b-3",
+      "label": "Figure B-3",
+      "title": "Sampled BuildIndex stacks from request capture d5a75a6f55a1",
+      "recipeRevision": "27026478179f2ef39c25d90ac39ca9b23f5189b4",
+      "inputs": [
+        "evidence/artifacts/b/facts.json",
+        "evidence/artifacts/b/request-inclusive.txt"
+      ],
+      "interpretation": "Stack paths are grouped under BuildIndex across threads and weighted by sampled thread time.",
+      "record": "evidence/artifacts/figures/figure-b-3.png",
+      "captures": [
+        {
+          "name": "request.nettrace",
+          "sha256": "d5a75a6f55a15465d032a65571477e4e05d2b9311717354e0f4b5bab92d8bbbb"
+        },
+        {
+          "name": "request.speedscope.json",
+          "sha256": "233adcd18a34a96a1387d033e7edc4f13c12da680c223c2a6b24d7b57f83a1b7"
+        }
+      ]
+    },
+    {
+      "id": "figure-b-4",
+      "label": "Figure B-4",
+      "title": "Client-span duration buckets from capture d5a75a6f55a1",
+      "recipeRevision": "27026478179f2ef39c25d90ac39ca9b23f5189b4",
+      "inputs": [
+        "evidence/artifacts/b/span-triplets.json",
+        "evidence/artifacts/b/facts.json"
+      ],
+      "interpretation": "Bucket counts use the eight verified client spans only.",
+      "record": "evidence/artifacts/figures/figure-b-4.png",
+      "captures": [
+        {
+          "name": "request.nettrace",
+          "sha256": "d5a75a6f55a15465d032a65571477e4e05d2b9311717354e0f4b5bab92d8bbbb"
+        }
+      ]
+    },
+    {
+      "id": "model-1-budget",
+      "label": "Operating-budget worksheet",
+      "title": "Operating-budget worksheet",
+      "recipeRevision": "3b14b0309da7b7e001e1303f02cc086f6d2414d4",
+      "record": "evidence/artifacts/01/budget-default.txt",
+      "inputs": [
+        "evidence/artifacts/01/budget-more-completions.txt",
+        "evidence/artifacts/01/event-boundaries.csv"
+      ],
+      "interpretation": "The printed values use the displayed deterministic inputs and two event populations."
+    },
+    {
+      "id": "model-1-queue",
+      "label": "Arrival and drain model",
+      "title": "Arrival and drain model",
+      "recipeRevision": "3b14b0309da7b7e001e1303f02cc086f6d2414d4",
+      "record": "evidence/artifacts/01/queue-default.txt",
+      "inputs": [
+        "evidence/artifacts/01/queue-15ms.txt"
+      ],
+      "interpretation": "The report recomputes the queue with the stated arrival and service times."
+    },
+    {
+      "id": "diagnostic-17-recovery",
+      "label": "Burst recovery and idle working set",
+      "title": "Burst recovery and idle working set",
+      "recipeRevision": "8e46a6ed184eb8a7ca70a5006822dcb27a4f6581",
+      "record": "evidence/artifacts/17/recovery-observations.json",
+      "inputs": [
+        "evidence/artifacts/17/recovery-8.txt",
+        "evidence/artifacts/17/recovery-2.txt"
+      ],
+      "interpretation": "Separate warm-burst diagnostics by pool budget."
+    }
+  ],
+  "artifacts": {
+    "evidence/artifacts/02/FieldParsingBenchmarks-report.csv": {
+      "sha256": "8f1b2fb3eb584073a42ac307ef5aee6b1ca299d94b4596171091498b111d9ea6"
+    },
+    "evidence/tables/benchmark-2-1.csv": {
+      "sha256": "e64938f3a8140f97702a6419d0ec6e871d89f0cefc6bf29089dc06db99f5c35b"
+    },
+    "evidence/artifacts/02/startup-1.txt": {
+      "sha256": "650f0049c8412f7a7b5ea6b6ce633996a6db35d08f36f2abfa9c10af6ad45949"
+    },
+    "evidence/artifacts/02/startup-2.txt": {
+      "sha256": "bd58f12c76a2bebbc384a5e789523b308cba2bbd22d30cb306eabc206f2011b7"
+    },
+    "evidence/artifacts/02/startup-3.txt": {
+      "sha256": "6e5e4974facb2eefb0017e33733d3d208ee4d3f8b49558f303fa030d7c592574"
+    },
+    "evidence/artifacts/02/startup-4.txt": {
+      "sha256": "73eefc6ba8ab80ca1bf75a2f39aac96401d73cf84a3133d125e780fca878b157"
+    },
+    "evidence/artifacts/02/startup-5.txt": {
+      "sha256": "958bf134c24c217f5218f277721f5d9a5a4e83a6fa68641fa8ca4d2e9c3043ff"
+    },
+    "evidence/tables/benchmark-2-2.csv": {
+      "sha256": "e8f9c8f3a19d52a1ace5f81b7310b2ec0ca7a8d871e8f6e8fe289b45a266d719"
+    },
+    "evidence/artifacts/03/loop-default.txt": {
+      "sha256": "af45383b284ca8d0c25f804caa003fea6de1637894b67e7e49e5532a56f27c07"
+    },
+    "evidence/artifacts/03/loop-no-tier.txt": {
+      "sha256": "2a289d8d3cc182b22c4431b1aa548338a2e65e3b5f84345aea25cc4b3d8b0740"
+    },
+    "evidence/artifacts/03/r2r-win-x64-default.txt": {
+      "sha256": "b02f56904377fb529ee6acae1e3d25359ad2eb2e2816c00184e32ad8e4ea50bf"
+    },
+    "evidence/artifacts/03/r2r-win-x64-disabled.txt": {
+      "sha256": "4031352aa4a5ac94e02a9c7f06a7bb9a7ca6b020327b3a089977a86a26def3c2"
+    },
+    "evidence/artifacts/03/r2r-win-x64-publish.txt": {
+      "sha256": "9803da18d16228f3fc1f0cc9da6bd28e5733b8036d820d7e715e383706c80201",
+      "archiveSha256": "dde8aaf24ee95f769d4a996b64231e954a9a458528d81f5ef689f6ffa0a7d134",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/03/calls-default.txt": {
+      "sha256": "53807661fce4e67ba462a997682435ed68d463a6470aee8daf99c57ee01fb04d"
+    },
+    "evidence/tables/diagnostic-3-1.csv": {
+      "sha256": "9cc4294422d5dcf6ca3f6cd85424f44958d64a2c9c1ec5078f99f25255f9dcc9"
+    },
+    "evidence/artifacts/04/array.csv": {
+      "sha256": "e52a060f63600f3c416769ea7911104de8aa9e56592f202b99a1634f02762bb2"
+    },
+    "evidence/tables/benchmark-4-1.csv": {
+      "sha256": "51cb929f49cb542911ddc406f5fcf5f84041bd477e7672a17d3dc7f96b9c887d"
+    },
+    "evidence/artifacts/04/boxing.csv": {
+      "sha256": "b4f1b2a0329e8a62718ba459b1ebc585f411880f20850a96a4519ed24bef24b8"
+    },
+    "evidence/tables/benchmark-4-2.csv": {
+      "sha256": "4513c922a54c6925a4aaec13a3eb23d3e09814000cc19802aa7f3b4d57bc2a15"
+    },
+    "evidence/artifacts/04/escape.csv": {
+      "sha256": "97ccfcc1c2046462383108c10aa323ad07487a7dbd680b91bf3659a6ec214d97"
+    },
+    "evidence/tables/benchmark-4-3.csv": {
+      "sha256": "8676f88d3f276e79a6f9815e27884dec5dd2bc71571c62e623d7b7176651a5d2"
+    },
+    "evidence/artifacts/05/span.csv": {
+      "sha256": "9c735023be556190e43cdae0115d15a3c4e3243cd30ca00ca6b0f276a50ee524"
+    },
+    "evidence/tables/benchmark-5-1.csv": {
+      "sha256": "91d3d57a3494698bb4c73eb507ff5e3b91f594e5c18da62c0092e388d17b280c"
+    },
+    "evidence/artifacts/05/sets.csv": {
+      "sha256": "2bb321e0d8937fec873f2de4dd306665c2e7954b72ffdf02a3796cd382e90afd"
+    },
+    "evidence/tables/benchmark-5-2.csv": {
+      "sha256": "7627ece15c74c89d109290b275ca399ee11d8988599b815d83443c1ce685af3b"
+    },
+    "evidence/artifacts/05/unions.csv": {
+      "sha256": "241fb5bf99bac08b24bdd4255d6ac1088e084a301927712632f644981ef63400"
+    },
+    "evidence/tables/benchmark-5-3.csv": {
+      "sha256": "5b07b76acdee1ed2fc281083f2596121214b3b7b20a1fb78cdf57882cd4b3360"
+    },
+    "evidence/artifacts/05/RepresentationBenchmarks-report.csv": {
+      "sha256": "6decc732385df109afe1342c454a420c10c69b2de2b861dd0fdd5da64c70105d"
+    },
+    "evidence/tables/benchmark-5-4.csv": {
+      "sha256": "bb70393449a392f7c561223f48004d63ef847dcd07f38197f9de42b7c481ec8b"
+    },
+    "evidence/artifacts/06/publish.csv": {
+      "sha256": "1f7221443142887af4ea9b62ae389ec02b2b8f2a7f650d1fd01fe330b5e1c2bb"
+    },
+    "evidence/artifacts/06/pe-checks.csv": {
+      "sha256": "19c877314a5700bad0832ed8c5300ff82f937bb945390d7cf0a710814678f0f9"
+    },
+    "evidence/tables/benchmark-6-1.csv": {
+      "sha256": "0d98b2ea2b5ae9a0fad586c858beec2776813be8014383bc005f4f51d39c60bb"
+    },
+    "evidence/artifacts/06/launches.csv": {
+      "sha256": "716d20665e1d8b3dcf2317b673bbc60f335ccdaca31d9eb948f81476e0e22f00"
+    },
+    "evidence/artifacts/06/launches.txt": {
+      "sha256": "b94482dd5142dace9fe196511a78b206c563f58b831fe0f93daa947bbd433149"
+    },
+    "evidence/tables/benchmark-6-2.csv": {
+      "sha256": "813bd8483af1a5b65fe3f18bb58e579a02821a67ebd25ebb54b2ef65957867b0"
+    },
+    "evidence/artifacts/07/pinning.csv": {
+      "sha256": "e6c6441cf6cffb3ee06dff8256b14bbac6284a6a95e8ab6c878a45665691c8c9"
+    },
+    "evidence/tables/benchmark-7-1.csv": {
+      "sha256": "3cc54f9a3bbd21ce10ae2a262f853278e22737b3ff243df4cfa59273adec98d8"
+    },
+    "evidence/artifacts/07/dump.sha256": {
+      "sha256": "36b2ad79bfc3c5781d3f7744d8b8b9a444628c670f080f5d11549b285ff15ce2"
+    },
+    "evidence/artifacts/07/type.txt": {
+      "sha256": "4ce3cc4990d8c5961466eb4726019f6ffbe9d9e6abab1d83388a78318c295e28"
+    },
+    "evidence/artifacts/07/fields.txt": {
+      "sha256": "adaac3776e4f19afec24d18fb7b740a86e131be7ff59c0493d4c7b6b7de6ea8b",
+      "archiveSha256": "1c06e095bdb54fb57ec0c4d1b53fff54215928d1466476b5f06bbfd166527158",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/07/field-addresses.csv": {
+      "sha256": "20b1fb209d0f4f8222654b5b02fb6310a9d3e24e256925c5386e5bce588048f1"
+    },
+    "evidence/artifacts/07/heap-map.txt": {
+      "sha256": "cad3fd1e78d259c9160e65b10e8b3a0cc89bedd69ab96ef71f8b918f622b0aae"
+    },
+    "evidence/artifacts/07/ordinary.txt": {
+      "sha256": "87e407868a9e1ff60a5b887445f8d9786044ee9fd1d8e27f435f91ad310421bd"
+    },
+    "evidence/artifacts/07/pinned.txt": {
+      "sha256": "98104b4c42f19f1a56bb6553fc9db3c2d06c98f8aa891a73763a9a6038028324"
+    },
+    "evidence/artifacts/07/aboveThreshold.txt": {
+      "sha256": "6c75b7a890fa8f3c1aab3d68c78f1eb93c44b7fc093760091a84879b032e7a82"
+    },
+    "evidence/artifacts/07/belowThreshold.txt": {
+      "sha256": "5b4d7f60a6d43a5009bff1b6509025d8432c2a4e7382b5a97a709127ea44c571"
+    },
+    "evidence/tables/diagnostic-7-1.csv": {
+      "sha256": "f237066936d17b24430f3f29159c67da4800d7052c4ef4b0cc305153b924229c"
+    },
+    "evidence/artifacts/07/PointerAccessBenchmarks-report.csv": {
+      "sha256": "90c64ce0bb6833894f49759f44f103ab0cf6c5dea7ea01da05aad0434ef22842"
+    },
+    "evidence/tables/benchmark-7-2.csv": {
+      "sha256": "aad9dc154019db2957a8b2b06660cceea78125be07bb61554db984a4470eb4d0"
+    },
+    "evidence/artifacts/08/Cap24MiB.txt": {
+      "sha256": "9afc22e9ce7eb8e9d0ef148024d804ec0ffd19bba46367b5f45bd904af15c8a0"
+    },
+    "evidence/artifacts/08/Cap64MiB.txt": {
+      "sha256": "56efaf178d398252b5a7099c4da77044b51e0bfe53f9371827fc8e17e5e34b15"
+    },
+    "evidence/artifacts/08/Default.txt": {
+      "sha256": "ea2fce991916b19d0d7f7836a90e58610338e8d3f8d153be8f04a03a917b247f"
+    },
+    "evidence/tables/benchmark-8-1.csv": {
+      "sha256": "dd493d488a286f9130d159dd8d31e2b6e60537a440f4c08c6a9c8c386bb9c168"
+    },
+    "evidence/artifacts/08/stores-old-1.txt": {
+      "sha256": "ee41167c987efe307805875dcaed15590cac0ca57fed0a72749b0a31383897ce"
+    },
+    "evidence/artifacts/08/stores-old-2.txt": {
+      "sha256": "4f73ee533b7110d2e250dc13a0f503ee761eb385f23b286f6398f27a18338ddc"
+    },
+    "evidence/artifacts/08/stores-old-3.txt": {
+      "sha256": "5f2448af5a5abb3c0fec0fb07a465fede55eca0c3278b61d8b63123c6e0eb6fd"
+    },
+    "evidence/artifacts/08/stores-young-1.txt": {
+      "sha256": "b320794d168428c1a855b4ee35fed0e4e1c405ca3cd9933e29e6bf206e162315"
+    },
+    "evidence/artifacts/08/stores-young-2.txt": {
+      "sha256": "fcf6984786f63616e40dab9040296d9a42a57201553327db6d81c65fdf96ee07"
+    },
+    "evidence/artifacts/08/stores-young-3.txt": {
+      "sha256": "ae470f815aedddf6b54e4bd71367b576236a6702103786b2dfcff6f4850e6743"
+    },
+    "evidence/tables/benchmark-8-2.csv": {
+      "sha256": "378ded0625ec24816e2a8a70a95afa2147ba2a77b838c33f31a544e0526aaa90"
+    },
+    "evidence/artifacts/08/pool.csv": {
+      "sha256": "4c3263240a02c2cb93390fd39866f8f2e7d349500b15a247015374a4cb86372b"
+    },
+    "evidence/tables/benchmark-8-3.csv": {
+      "sha256": "1d4b4a707c3a5bc0ee946b47cf32329024fa4201c439635c218a8c6ae3cd6db8"
+    },
+    "evidence/artifacts/08/gc-modes.json": {
+      "sha256": "b583cd5090eb585cf995295b63c26ef07d19017084b8e9032e9a3f4c489b5b06"
+    },
+    "evidence/tables/benchmark-8-4.csv": {
+      "sha256": "59079b5cf477f80f652518377080583dd7bd84fd6872bec620c0131ce29868c6"
+    },
+    "evidence/tables/benchmark-8-5.csv": {
+      "sha256": "91d541ba45c67c5e18871b3133126a2c6436df8a9fdf1cac3bf0312f83dd8ce7"
+    },
+    "evidence/artifacts/08/samples.csv": {
+      "sha256": "cc6ef0b609ca801fef618f1a52ed9b0a68b686e3c319526fd077acd6d661f591"
+    },
+    "evidence/artifacts/08/table.json": {
+      "sha256": "043033fb4f7095ac411f18e42ae19d46a058df5cbe0308e841c9b919bc0d17f2"
+    },
+    "evidence/artifacts/08/trace-sha256.txt": {
+      "sha256": "9bce5b1daf29bc9a6dccd618d5ac365496404955589b83a888cb8d7ef9f1dbbd"
+    },
+    "evidence/tables/benchmark-8-6.csv": {
+      "sha256": "050279d4412e5e2f29aa04b2c5d3eeee0cb1f304af1654e56d8f299d8a4381da"
+    },
+    "evidence/artifacts/09/build.csv": {
+      "sha256": "06262a24c8a8a7f7e2908788224db6e122a9ac990a18d3b75e44dcc4101cc15b"
+    },
+    "evidence/tables/benchmark-9-1.csv": {
+      "sha256": "19404f0543085462d8612017bc7ccc8d55535662be3a7fcdf3b7f90a201874c4"
+    },
+    "evidence/artifacts/09/lookup.csv": {
+      "sha256": "922d74fdaad1b4470da78c7c7aab12072a86a01994f4072f9b0f0895cdb729cb"
+    },
+    "evidence/tables/benchmark-9-2.csv": {
+      "sha256": "c6b8db31b854536cd08b75dcbcf2c6f1a89841b4b5486592ec5b1a4ed9b3bef2"
+    },
+    "evidence/tables/model-9-1.csv": {
+      "sha256": "1018d8788b5813b209f0f5454b3d79a942b2f9567fb612559beffd63efea88ff"
+    },
+    "evidence/artifacts/09/dump.sha256": {
+      "sha256": "00fb7e557e5fc7464d455eabc0a5d87a9ef2b1f140416043a8bb087feb18aec6"
+    },
+    "evidence/artifacts/09/static.txt": {
+      "sha256": "0c9785425bebfada0e3ec962a27f37aa5b8a9bfb0adfea2319f70e4494aeca2a",
+      "archiveSha256": "34217c31f60c0f32927c28d22570b56a3ddac34c82b086136b3bdb45c8d7f9ea",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/09/type.txt": {
+      "sha256": "2b8db20573ed80eb1e7a2475b9860225fefe3221ec1848be255865bf33169ac5"
+    },
+    "evidence/artifacts/09/snapshot.txt": {
+      "sha256": "b6c5dde782375d14ca386ce83645f98f923f57b8e0b4c2cba610c192be3729bf",
+      "archiveSha256": "ce4f3c7b36ae9549fbdf5b0547a9ab0a1c95286c3a825c8103c052e70fc6eef6",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/09/root.txt": {
+      "sha256": "a9dff739e176c0342b2c39430e839eb7e52ecc05276f614872ed2ffec58d72b9"
+    },
+    "evidence/artifacts/09/arrays.json": {
+      "sha256": "b09cb415775393bd34bcbcc78962cd3a7948176101a978fe1945cc081d44f3ed"
+    },
+    "evidence/artifacts/09/dump-frozen-dump.sha256": {
+      "sha256": "afcd97661da8011fb4482beca60cdd7f98ebe943b7cd5a0f8bd43e4534bb234d"
+    },
+    "evidence/artifacts/09/dump-frozen-static.txt": {
+      "sha256": "f437f8c76e1a6f6aa71a9c15b52140addb13c9ce3f6a41e6647d7d9a95970527",
+      "archiveSha256": "5a0aa796b753fafe7a8a44d5f1b5ba07fc984627fe0a350efb6bd78935e058c1",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/09/dump-frozen-type.txt": {
+      "sha256": "99480bd1d7703f0f31597e533d20f11702b8e4c713c53b2e2469a47083c4ca4f"
+    },
+    "evidence/artifacts/09/dump-frozen-snapshot.txt": {
+      "sha256": "871fcc48fa98073af5e112ad8350fdd0c83ce746c606c59539dfbdafaca8f809",
+      "archiveSha256": "404561dbf5dd999f4393b510d99f93d80305fd4a2cfd8247c4bff3ae6b0aeb10",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/09/dump-frozen-root.txt": {
+      "sha256": "14fd63a0d213021715d6f0163281045a77aa00232f226f1fb19f42137979fec3"
+    },
+    "evidence/artifacts/09/dump-frozen-arrays.json": {
+      "sha256": "1ed3230cc5528ec3a964ec51a6a76c85f0439397b0e9834f00c266a1a9baeba0"
+    },
+    "evidence/tables/diagnostic-9-1.csv": {
+      "sha256": "430999863f7928d12d4d574529f52847b248fd4c63e8de7074b7aea86c76aa23"
+    },
+    "evidence/artifacts/09/CounterCollectionBenchmarks-report.csv": {
+      "sha256": "d121d46e0d578117af69e412acd984105aef7b358de7b800d0a3066d5ca7c874"
+    },
+    "evidence/tables/benchmark-9-3.csv": {
+      "sha256": "84ca9c5eec982d200e38f1230826fda5d8c736b8dd992cc4f67dab0171a309f3"
+    },
+    "evidence/artifacts/09/ProducerQueueBenchmarks-report.csv": {
+      "sha256": "230142d77afdd6b2257e974ea26530aca09ce754bd2a44bf2db05e2fa5458ddb"
+    },
+    "evidence/tables/benchmark-9-4.csv": {
+      "sha256": "f9fe1f061db3c5249cba66b4ad55425f525840ec43d1b253f57915b9c22043f6"
+    },
+    "evidence/artifacts/09/FrozenSetBenchmarks-report.csv": {
+      "sha256": "0d671471c530a010de62546bdca39302a4155ebac667e4f0a31e0de820217360"
+    },
+    "evidence/tables/benchmark-9-5.csv": {
+      "sha256": "5dabc31e6dff381b20cb324006768f42a9d027cd2c35be4a62364604e47c07f6"
+    },
+    "evidence/artifacts/10/membership.csv": {
+      "sha256": "5bae9b7681ecc2bdf61bd0faeda4e9eca7a2a25f9e8ea90e2679f3f6b085fedd"
+    },
+    "evidence/tables/benchmark-10-1.csv": {
+      "sha256": "9348d044b9aa9e843665ad47eff8dd235c81a1769e011e66ab08d7e6b9f3012f"
+    },
+    "evidence/artifacts/10/materialize.csv": {
+      "sha256": "9e786af0cc4c81fa0318250b9f5e8e13bb3d23ede13cc9eb00862e5762bcf1c2"
+    },
+    "evidence/tables/benchmark-10-2.csv": {
+      "sha256": "2dcb357d20574dc2dfa4bd18633b13427740c9ace38784bce7f6b4be91b8974f"
+    },
+    "evidence/artifacts/10/dump.sha256": {
+      "sha256": "0becae5f61fcd4ce568c54e45ae48c3c02af6bb30cc7ea79429ceb169c21d016"
+    },
+    "evidence/artifacts/10/static.txt": {
+      "sha256": "a79b4e68b8018efe818c5671476ee37a465b38230fac2cb09b50d32e33bf7fc9",
+      "archiveSha256": "a3289e127d0a88c17b8cbe5d38c38c702819bf6d4001765a300abeebf73b1d29",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/10/type.txt": {
+      "sha256": "1e327dc4b8a10e78dfb2f74bd59ca8a09bf8f8a686ae8a2c879400124fb1bf80"
+    },
+    "evidence/artifacts/10/snapshot.txt": {
+      "sha256": "fc3dafd259c25f755a78377a81780e42337188088b721db26cda51fd5b9ea263",
+      "archiveSha256": "62c64d9f5428d818d9ff3c78d86f422933a9642b5bb926d8648692a481bc9b2d",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/10/root.txt": {
+      "sha256": "35debf5161155896b9a4d32d76ab330d4d0598100c32f93781f0f3de248a7fab"
+    },
+    "evidence/artifacts/10/dump-materialized-dump.sha256": {
+      "sha256": "e673c59f2006352c0991928f18597191fe346734263dc2283de9db2043e9bfe8"
+    },
+    "evidence/artifacts/10/dump-materialized-static.txt": {
+      "sha256": "00813f758875f65d99f87b10e5522b6947cbc6a77bace416b90c6f3f11c0a22f",
+      "archiveSha256": "a8ac1640e80b4fdeeb7d95e0dbf515ae2db30268e4e0ffc9accd1cfe782ec402",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/10/dump-materialized-type.txt": {
+      "sha256": "d56f0371ea740e68a859abf7793f4a829aa0d80bc3b22bffd10d2dfc7ede9646"
+    },
+    "evidence/artifacts/10/dump-materialized-snapshot.txt": {
+      "sha256": "40dc718bcf431dae739615d492189ba60395507bed577924e4a05700278c6858"
+    },
+    "evidence/artifacts/10/dump-materialized-root.txt": {
+      "sha256": "632d98e650fb0870d8304dd83e5a445691439a10e8347d1f2673ed43fed80660"
+    },
+    "evidence/artifacts/10/input-address.txt": {
+      "sha256": "81ec483bea00cc24014841bfee43dca1c378fbc84c55645c26ab5219bdcd4e0f"
+    },
+    "evidence/artifacts/10/input-heap.txt": {
+      "sha256": "497d8fcb20dd63313f930fd33fd89bf3cae2d436d23ffe7f97a2b1a2e2381382"
+    },
+    "evidence/artifacts/10/input-root.txt": {
+      "sha256": "56eb435ae6067cf28743363c1a03b8ffc79f9e51930f711c85ff6d4f5d304d33"
+    },
+    "evidence/artifacts/10/input.txt": {
+      "sha256": "7942585fde860a0b9a717aab7b1f166971bb135dc4d82144db6ce2baf0eb9749"
+    },
+    "evidence/tables/diagnostic-10-1.csv": {
+      "sha256": "372b66405f3c44cf60e5a72fa165e1e13630771f84fe65d93adc3241ae20f196"
+    },
+    "evidence/artifacts/10/parallel.csv": {
+      "sha256": "54d1af589569a91f3f278d4d284f3e46afe7dde28a5d8108169445b34bafd079"
+    },
+    "evidence/tables/benchmark-10-3.csv": {
+      "sha256": "8ad45340d4c55e91ec90120aae2ab20d73a5c745ea754f0a29b27ca2a711ea14"
+    },
+    "evidence/artifacts/11/layout.csv": {
+      "sha256": "fe662d3a456a425687aee6584ccadf906438f5ff3a41a7da6109c944adb158cf"
+    },
+    "evidence/tables/benchmark-11-1.csv": {
+      "sha256": "57c51bac2396dc6e2cd26c5e2cdef16c4bcad5b58803b7fc6d68167c4c964d62"
+    },
+    "evidence/artifacts/11/dump.sha256": {
+      "sha256": "80c46d245a6f8f4e6c2f43305493f1dc2eb05422c47771e9d3614d033957a73b"
+    },
+    "evidence/artifacts/11/static.txt": {
+      "sha256": "dd564d5e3a18e629f3e2ffb735aa3da439bf786a362e868f4c005c5133888ed3",
+      "archiveSha256": "96b27bec459c9c5fdeefa09bcad192673332f318b109f361ba38866fd777769e",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/11/type.txt": {
+      "sha256": "f17b17ffa6a8aec5a657f92e9efac7ca8bbb595678633775259d1fdfa8918930"
+    },
+    "evidence/artifacts/11/snapshot.txt": {
+      "sha256": "9a1950d1869cee0ef45d6f818c5b23807dc967ac670c4628a9634e853ef1b6e1"
+    },
+    "evidence/artifacts/11/root.txt": {
+      "sha256": "0784b42a6cdb16b2eb46c7bb25e83bababa4e739f054be028f59b390137bf2d8"
+    },
+    "evidence/artifacts/11/dump-columns-dump.sha256": {
+      "sha256": "b33fe25e1bf23792f337c1ba7027f7477cae7e792faf7a02f6a9227683134cfb"
+    },
+    "evidence/artifacts/11/dump-columns-static.txt": {
+      "sha256": "a546d5b53f68a196ca658ecaeb56d57876d37744612b979c4339490c2c15a5f2",
+      "archiveSha256": "5f1760129c9e17d35720661eea4af0072ab1563d49044a98aa27d6e7e005e6de",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/11/dump-columns-type.txt": {
+      "sha256": "a56bf5f301c1647182adc1e83de314e02aa04c01ac16d82f72ad0fc076604246"
+    },
+    "evidence/artifacts/11/dump-columns-snapshot.txt": {
+      "sha256": "6a4be07bbedcc6feba2d358c9e84a06de746c112ca4bb63ff55d33b4847fef90",
+      "archiveSha256": "824b9cceda78019d1fbc5c13d7b3e0d7e956bf598b1ba6f4b48ff4ff669d04c6",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/11/dump-columns-root.txt": {
+      "sha256": "f1c46f075f192012e5a656bf512f71b555f5c307657f2ee65e6c27dc17d7aba3"
+    },
+    "evidence/artifacts/11/Values.txt": {
+      "sha256": "cac12730bd45e33d6f49aba1c7a312c3373e6ef7feb0837d9464e70bc74bcddb"
+    },
+    "evidence/artifacts/11/Statuses.txt": {
+      "sha256": "cac12730bd45e33d6f49aba1c7a312c3373e6ef7feb0837d9464e70bc74bcddb"
+    },
+    "evidence/artifacts/11/Timestamps.txt": {
+      "sha256": "9bdec94f5d561a33ec4d913504ba4ab25949aae56e52740382709e8462c2addc"
+    },
+    "evidence/artifacts/11/SensorIds.txt": {
+      "sha256": "9bdec94f5d561a33ec4d913504ba4ab25949aae56e52740382709e8462c2addc"
+    },
+    "evidence/artifacts/11/Sequences.txt": {
+      "sha256": "9bdec94f5d561a33ec4d913504ba4ab25949aae56e52740382709e8462c2addc"
+    },
+    "evidence/tables/diagnostic-11-1.csv": {
+      "sha256": "f08bca1a0be24a57d6a542f8fe2e26a7d451c0afdffdec33cda158b768a7e022"
+    },
+    "evidence/artifacts/11/simd.csv": {
+      "sha256": "7c3a9cf3b6ac7de1b0e0b9a517946d7a9922550760a2d758ded72e067e83a36e"
+    },
+    "evidence/tables/benchmark-11-2.csv": {
+      "sha256": "f3d3837fc1571c4cf11a12040d7036e230101d23ee68fba4d10f610ff0ffb953"
+    },
+    "evidence/artifacts/12/default.csv": {
+      "sha256": "1cf1977b5cfb26ee581ac5a87a998919b9365e4c7aa4886d0839b1c1b02ce101"
+    },
+    "evidence/tables/benchmark-12-1.csv": {
+      "sha256": "4ef62965d887306f936c8095f15e02c2554306a42001114b75b7b83f081dc47d"
+    },
+    "evidence/artifacts/12/optin.csv": {
+      "sha256": "900b1bfd30ae2558b9c61ecc8638a4189ff6a4605f0a2968be5b2410d63faf29"
+    },
+    "evidence/tables/benchmark-12-2.csv": {
+      "sha256": "0deba4e0cac0e914abfbc3688549889fde2a9d6538b3b8574a809f0b70db4ed9"
+    },
+    "evidence/artifacts/12/TaskSchedulingBenchmarks-report.csv": {
+      "sha256": "e92c950d7afdf6f6f864ac6053b071c1e88683e3a896501b323fb83d1d36f669"
+    },
+    "evidence/tables/benchmark-12-3.csv": {
+      "sha256": "d28da13f8016d5b7862d939e4315bcf2097597674726176df2acd2057c2f52ee"
+    },
+    "evidence/artifacts/13/partitions.csv": {
+      "sha256": "a595d8f061386523deae2986d593f6c6fd8c8caccdf92dc5d16a83177683b509"
+    },
+    "evidence/tables/benchmark-13-1.csv": {
+      "sha256": "93e9353ff2818874e42962069be422d2ce1fe86900ac7d1ac04971430c2cbff8"
+    },
+    "evidence/artifacts/13/counters.csv": {
+      "sha256": "002aa09439cb86badd5e1318da8453c2d2fde7bf6c8bef7a439b777463ffeab1"
+    },
+    "evidence/tables/benchmark-13-2.csv": {
+      "sha256": "d75cf96955e8480a7aba5e5e5ff8f881f1062ebc45e631d88243202764d5c950"
+    },
+    "evidence/artifacts/14/reserve.csv": {
+      "sha256": "6d0e61e2f7f3744f4269dc9d7a1c460eabb0cb78c96121f4eb75f16971119e88"
+    },
+    "evidence/tables/benchmark-14-1.csv": {
+      "sha256": "b6b734745c97cb206a67954017c31c09f1c541e45ee274bb35ebd3da14ff87a7"
+    },
+    "evidence/artifacts/14/channels.csv": {
+      "sha256": "e570f262fa550014622ffde5b56e0b8005b5b80c260093e1eee88f6b4e79681d"
+    },
+    "evidence/tables/benchmark-14-2.csv": {
+      "sha256": "70ec65722e546e4df96551932df8a610372887eb28476c139920cb7b59a448a0"
+    },
+    "evidence/artifacts/14/ExclusiveUpdateBenchmarks-report.csv": {
+      "sha256": "6380ef38e201d9fb359e0550750bdadbfdf9864421b1c3c3389e26dd525cf832"
+    },
+    "evidence/tables/benchmark-14-3.csv": {
+      "sha256": "e8663949b5607fe6fee68eb03176a3d9e3132a51f6284e4ff3e538ba579a46cd"
+    },
+    "evidence/artifacts/14/SharedReadBenchmarks-report.csv": {
+      "sha256": "125345b48184cf31e7e0b1d24f9c2885f6e1ad938f42238a2315ad1c2e044d58"
+    },
+    "evidence/tables/benchmark-14-4.csv": {
+      "sha256": "75f5e04d6ee328270b7a9899183093a362fbde6d8a8527664f4b8b519fbcaf9c"
+    },
+    "evidence/artifacts/14/VolatilePublicationBenchmarks-report.csv": {
+      "sha256": "207a1ed761446b56e3209128fcf58f595ed5d7d5260ef418f5d6a1a5835e9274"
+    },
+    "evidence/tables/benchmark-14-5.csv": {
+      "sha256": "db43889f49ceaf449e425e07d826c7ea427e44f39600d1f6003e6205ea2c6fce"
+    },
+    "evidence/artifacts/15/BoundaryBenchmarks-report.csv": {
+      "sha256": "03edcca90ee5ac8dc9418c5c3868119443b46f8bddf024eaca90e0be0e0b09a8"
+    },
+    "evidence/tables/benchmark-15-1.csv": {
+      "sha256": "17302c8b3be6b32c5d313f3e3bdb2c7e204c309bf3fb55a6992119962d355d5e"
+    },
+    "evidence/tables/benchmark-15-2.csv": {
+      "sha256": "9add9855f176a3431d5222a81a44247510521dc6092f1db7c21b0374eace8da8"
+    },
+    "evidence/artifacts/16/PipelineBenchmarks-report.csv": {
+      "sha256": "f29e38794a514717c908266c7cca2ab6fea3befe0f7cc4f6ac1258248ba22863"
+    },
+    "evidence/tables/benchmark-16-1.csv": {
+      "sha256": "c45737758c1e41c56ba4325f06ca5d34e2d7fcabf8527af20dce39350ba98396"
+    },
+    "evidence/artifacts/16/ConnectionBenchmarks-report.csv": {
+      "sha256": "bff4c96045ba8954e8c0e1e1a363888da8375dbd6cafaff4ce64b67f08856a3e"
+    },
+    "evidence/tables/benchmark-16-2.csv": {
+      "sha256": "fb0273ee5a5122a9d1c63a19ed1c734aa6f52947417194b6a63a307cbbaf4669"
+    },
+    "evidence/artifacts/16/CompressionBenchmarks-report.csv": {
+      "sha256": "ed19bbb67a33ca598ae6854aa3067675c867472c3cfea5c0e62c20afc8eae7d5"
+    },
+    "evidence/artifacts/16/verify.txt": {
+      "sha256": "b99551159b209fb161f9fc64b117ec44749ae4345632c598c5504c62d5fa23d6"
+    },
+    "evidence/tables/benchmark-16-3.csv": {
+      "sha256": "b469405156e2d1eaf942c4d771e4b1ef611f6ac9594aafacf8d26a524a542553"
+    },
+    "evidence/artifacts/17/BurstBenchmarks-report.csv": {
+      "sha256": "0c4e0c143ff4db878f66c8bed44d06060b6d7177397018e28543f3e89b2e8fc9"
+    },
+    "evidence/tables/benchmark-17-1.csv": {
+      "sha256": "9c8aa585795c9b5f19b40bc0c7e78cdd6b41f3e893a425ac31d4f4808221e53f"
+    },
+    "evidence/artifacts/17/ProtocolBenchmarks-report.csv": {
+      "sha256": "a9a72a2f967e90f75fabb3acffac9017ac11575f1c168c0e758d777c12d839e1"
+    },
+    "evidence/tables/benchmark-17-2.csv": {
+      "sha256": "08b8ec8815fd5e54fb996ed0daada04cca825a35acff9ca515baec029aa340c3"
+    },
+    "evidence/artifacts/18/CollectionBenchmarks-report.csv": {
+      "sha256": "e81fa008478228e8251d80e9a85335386c1f00deb6e479a6f8e55d9245ec9726"
+    },
+    "evidence/tables/benchmark-18-1.csv": {
+      "sha256": "c5910320a6d8d90beedcd466481fc3e20f08a8b0efd38314f62426fa483e7aa0"
+    },
+    "evidence/artifacts/18/ProjectionBenchmarks-report.csv": {
+      "sha256": "ab11ba6786dbe938013900a15be2d2b145120a23104457dd99e93144a5c4f24e"
+    },
+    "evidence/tables/benchmark-18-2.csv": {
+      "sha256": "d01ca7971e9f05502fb02d23423d6933beccfa9ec439f17207a9fffe23ef065c"
+    },
+    "evidence/artifacts/18/EntityGraph.io.txt": {
+      "sha256": "fd3124e358f11238f418f4df424cd0fd4846cc6b4f7d8beac7c6315d63525f10"
+    },
+    "evidence/artifacts/18/InlineConstants-40.io.txt": {
+      "sha256": "c7dfe685e8a28a1c01a537963d6baf96ae2397a4b97c6efd6cc6366f23e96e6f"
+    },
+    "evidence/artifacts/18/InlineConstants-8.io.txt": {
+      "sha256": "257eee57c835c4fabeb772de35168ebb0dafa3d38703fa6a6d313d6b8d4afb03"
+    },
+    "evidence/artifacts/18/JsonParameter-40.io.txt": {
+      "sha256": "787cdfe3ea7d1110612feaab9eadaa96e191af9f8bc4ba264086a210e3a67ada"
+    },
+    "evidence/artifacts/18/JsonParameter-8.io.txt": {
+      "sha256": "b48794a46140fc1eebf96198c18a3fa29a6d812a84a48b74ab1a781f1e55a0ca"
+    },
+    "evidence/artifacts/18/PaddedScalars-40.io.txt": {
+      "sha256": "f53607afe8ccf27c67af35f771573a7ab9a418e87500407e85f36c82b258f425"
+    },
+    "evidence/artifacts/18/PaddedScalars-8.io.txt": {
+      "sha256": "257eee57c835c4fabeb772de35168ebb0dafa3d38703fa6a6d313d6b8d4afb03"
+    },
+    "evidence/artifacts/18/ProjectedTotals.io.txt": {
+      "sha256": "a72a24cb11017a19c1a90b2bd8e52db8722ead55021af738c526eb2754de527c"
+    },
+    "evidence/artifacts/18/EntityGraph.sqlplan": {
+      "sha256": "c13243d291ed00c84397e0afd78284c595cadca71ba06458bd6f8ff312cd130c"
+    },
+    "evidence/artifacts/18/InlineConstants-40.sqlplan": {
+      "sha256": "a2d2694f34ff730eb2ebdf92252d0a689598b98fc80ca1260e7b3313aae01084"
+    },
+    "evidence/artifacts/18/InlineConstants-8.sqlplan": {
+      "sha256": "b2321740fff0ee4082e097af18783696a7030277e8880008f773c9ce8940da50"
+    },
+    "evidence/artifacts/18/JsonParameter-40.sqlplan": {
+      "sha256": "b6821e9ff0d69001171f89a52bb74096da8624f9cd513b4107c1e6f6fa59fedd"
+    },
+    "evidence/artifacts/18/JsonParameter-8.sqlplan": {
+      "sha256": "a413c6962785d7a51a6b2610b4578ee3306de8c4ace91dc37447b08e3fd11657"
+    },
+    "evidence/artifacts/18/PaddedScalars-40.sqlplan": {
+      "sha256": "69b9c59312f284de93f136e159232aed34c2903c10609d4fc007457261bd7085"
+    },
+    "evidence/artifacts/18/PaddedScalars-8.sqlplan": {
+      "sha256": "abaf2fd5aedafcdfd943940f644b7475f79ff9a359371a7bcda517222eb64b37"
+    },
+    "evidence/artifacts/18/ProjectedTotals.sqlplan": {
+      "sha256": "dede2d97a16deba5bbda686529c2ce1d7fb76cd03efc27bcd9ee30ed7bb8ded7"
+    },
+    "evidence/artifacts/18/EntityGraph.json": {
+      "sha256": "9517eabda2bf3d5cc5d333a7977bf178ac5d9a45b941bf9d345903324b7b9cd0"
+    },
+    "evidence/artifacts/18/InlineConstants-40.json": {
+      "sha256": "d548296ef41164a704a12d4c20ab54714eba47c2cda11cedba32eda106bc9219"
+    },
+    "evidence/artifacts/18/InlineConstants-8.json": {
+      "sha256": "1d77f07ce94f4a2bf844fe456ea48b0aa45520710eb10206ca935adb14374040"
+    },
+    "evidence/artifacts/18/JsonParameter-40.json": {
+      "sha256": "c236ab377f9d58b247d161dd511f943f41f36cb76deea3daa3ae7b62c943717c"
+    },
+    "evidence/artifacts/18/JsonParameter-8.json": {
+      "sha256": "290b9707793ed543b7211dab04a4ebbb33d03a67eba0d8f1d5c0d7dc8a3cf26a"
+    },
+    "evidence/artifacts/18/PaddedScalars-40.json": {
+      "sha256": "131da1b7e0ef2e71a713d5edfec84d281f846337bd3c82b587a96dcb166b484c"
+    },
+    "evidence/artifacts/18/PaddedScalars-8.json": {
+      "sha256": "6811faa3605ef7f6767243433fa4ae216a2815e839aa3376ae875bf99cba1902"
+    },
+    "evidence/artifacts/18/ProjectedTotals.json": {
+      "sha256": "996b1caf64dd8b2197a40a4352d9bc32f0f79c0026f0a030704392e4bc842f8b"
+    },
+    "evidence/tables/diagnostic-18-1.csv": {
+      "sha256": "21507fff04954e648db31f78111f5fe7df810cc911423227931f154d35ac8e21"
+    },
+    "evidence/artifacts/18/WriteBenchmarks-report.csv": {
+      "sha256": "dba19e2fb0e987a4b6016ec5861d50cab5aeae788b31ae907e59d57d565a4d26"
+    },
+    "evidence/tables/benchmark-18-3.csv": {
+      "sha256": "d130b6b1d0be76386ea0f40162e2d410b52ad47d6f4332c142eb770dc4007cdb"
+    },
+    "evidence/artifacts/19/CacheBenchmarks-report.csv": {
+      "sha256": "1447da509627a41999bf21613afd77c47ede295b96445095a63a78a4891bc444"
+    },
+    "evidence/tables/benchmark-19-1.csv": {
+      "sha256": "baf4d367c699a562eb1053e540830897b1c37e8f4179b68ae858cafeaae96443"
+    },
+    "evidence/artifacts/19/RetryBenchmarks-report.csv": {
+      "sha256": "dfb5c1784ad7954df31b3a136628653dd9c6ff5fc009c25b8570febc511ceb30"
+    },
+    "evidence/tables/benchmark-19-2.csv": {
+      "sha256": "b12d63086ac4a302aef4bf750be523f6e3fd4cc2290da3824a29dce7bf348210"
+    },
+    "evidence/artifacts/19/BrokerBenchmarks-report.csv": {
+      "sha256": "f67a7c1b7d994ed19a73f1bfcc4efa2a551e9902218a3f5cb304ed4e8c51807b"
+    },
+    "evidence/tables/benchmark-19-3.csv": {
+      "sha256": "29178f4aedfd6f85426545fdc3176868814bbd7511989d0ea9dd50d4b5d1b220"
+    },
+    "evidence/artifacts/20/SamplingBenchmarks-report.csv": {
+      "sha256": "67d0eaccb0a5a92d0e74393a7acae8e321a02b15d8153b54b058e4cb18ad1f06"
+    },
+    "evidence/tables/benchmark-20-1.csv": {
+      "sha256": "4828c56a83e0cc182ead788a309e63ff92492b9a80faf5872fa2ae2367c05b4e"
+    },
+    "evidence/artifacts/20/RequestBenchmarks-report.csv": {
+      "sha256": "b8f8cce71a3f21b619b0f33abee7171e604ab910e07fdd09237df542e23a29e6"
+    },
+    "evidence/tables/benchmark-20-2.csv": {
+      "sha256": "96cbcf2301f264803739b3d9310ba4ee9ac8f184fc53848ceeb4c7489faf38ad"
+    },
+    "evidence/artifacts/20/RetentionBenchmarks-report.csv": {
+      "sha256": "2600b48c58d26e74ad4e30a8c3adfe47cc8b26244215e556c0037f8e15123086"
+    },
+    "evidence/tables/benchmark-20-3.csv": {
+      "sha256": "96e565b530fb33c0d5e7b4c19d6a00f9ffa3f12df2787b239016350b82c66a5c"
+    },
+    "evidence/artifacts/21/FeedBenchmarks-report.csv": {
+      "sha256": "3d6d2a71df6d4980b6b5a61dd233e690851f933303f64656f44bde0d25bf2f8d"
+    },
+    "evidence/tables/benchmark-21-1.csv": {
+      "sha256": "68e8ea44bf038d091f47d60c6505baef06f4bd264734ba3a9440fa1dbd95d4b1"
+    },
+    "evidence/artifacts/21/CodecBenchmarks-report.csv": {
+      "sha256": "c17408c7c7f839c7c8d913c38256d77b5bf273a2c211973e6ad2e52caecd59f9"
+    },
+    "evidence/tables/benchmark-21-2.csv": {
+      "sha256": "bccc2a168cf7d1ff0fa1cd46fb46af9ae52c522fed6320535a42e95b552b76d6"
+    },
+    "evidence/artifacts/21/TransportBenchmarks-report.csv": {
+      "sha256": "907a15738dbeee73da4ef5ce5cf47e534d44e82c70079c655b217346821a38a9"
+    },
+    "evidence/tables/benchmark-21-3.csv": {
+      "sha256": "52a790112ee88790c2bdf09d259fb1bef5d60e4fab99c3a9163b0596cd8598fc"
+    },
+    "evidence/artifacts/21/SearchBenchmarks-report.csv": {
+      "sha256": "87b55659798a7654df7003f80dc75d6eb09fd9b96d1a5d20691df4e53f5941eb"
+    },
+    "evidence/tables/benchmark-21-4.csv": {
+      "sha256": "1ad6a77516d5f86fef58e77471e679f0e991a039771089e17d64567b461635c7"
+    },
+    "evidence/artifacts/a/CodecBenchmarks-report.csv": {
+      "sha256": "f945d404e187775f7f71b39c1846db4cd6f706d6e21f32e03e98766d2b9cc0b3"
+    },
+    "evidence/tables/benchmark-a-1.csv": {
+      "sha256": "2c4846dea55d5fc7cb1aa9013e456c9bbc3c017133bff6b3f8c905c54a644b8e"
+    },
+    "evidence/artifacts/b/EntityGraph.sqlplan": {
+      "sha256": "469b8c1db170211c76db515bb89826ccfc27a8b780f5e2ad64f709755ca0f9da"
+    },
+    "evidence/artifacts/b/ProjectedTotals.sqlplan": {
+      "sha256": "5dca9f53f23bfc1e459551885fb115f3bb58984b5a1b8b5853c6b7afd6779ee1"
+    },
+    "evidence/artifacts/b/EntityGraph.io.txt": {
+      "sha256": "fd3124e358f11238f418f4df424cd0fd4846cc6b4f7d8beac7c6315d63525f10"
+    },
+    "evidence/artifacts/b/ProjectedTotals.io.txt": {
+      "sha256": "a72a24cb11017a19c1a90b2bd8e52db8722ead55021af738c526eb2754de527c"
+    },
+    "evidence/tables/diagnostic-b-1.csv": {
+      "sha256": "7de424bffae60d47c544ddedab1cb6fee1014e967f0144b0296dbf1a020743a9"
+    },
+    "evidence/artifacts/figures/figure-2-1.png": {
+      "sha256": "198206168beb8fd12978ed72f5c659677e09d9c41bc458619976e8f22d4ccf4a"
+    },
+    "evidence/artifacts/figures/figure-4-1.png": {
+      "sha256": "5bf9e72536033fe8af57973685c15b32a9ef890a01ec21a0a038fdce42b91881"
+    },
+    "evidence/artifacts/figures/figure-4-2.png": {
+      "sha256": "09b5afc2b08749059839c9d79fce8044671d7467c88d87c3c8d06bc1dacccc68"
+    },
+    "evidence/artifacts/04/dumpheap-stat.txt": {
+      "sha256": "e27ec07bb7c96538bd9f118083954550cb6c379369a65365c9c15560ce2dff1c",
+      "archiveSha256": "13aa3347a256dc88a57f956477034e9d4e820ac91d70de9feb79093a28a7dfc8",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/04/gcroot.txt": {
+      "sha256": "042c4987dc3b91115d8fd24e7ece863a9d05e094b409ef21110730c7f541af1e",
+      "archiveSha256": "fc6bda23787dec8fa8654d8017b5854c37a2bad9efb123edd19e1d8c5c35e010",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/04/dump-retention-class.txt": {
+      "sha256": "5640c602f16d1c9b58c527c19551ee5ac21f370090c7f5bfc424839d59618e60",
+      "archiveSha256": "1504fa73af78350ff17285f9121c03eaa9d9a9f432eddc4e7e39adc693bc4ee2",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/04/retention-dump.sha256": {
+      "sha256": "1f7acb7d5079681e5a979639387fa35bf392844b7de8b18694edd26e7a332076"
+    },
+    "evidence/artifacts/figures/figure-4-3.txt": {
+      "sha256": "63d3ab38acca9c24ed579d66ef74fdbeedec20d6ae2000adbc924668fd0bfc48",
+      "archiveSha256": "53f910e5887a5c480175580e110e3955800a05851590b1de5f4ac23c93444316",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-4-4.png": {
+      "sha256": "0e0e2c7de2ccc23cffab88769a4c6c0e1bd232e665311023e48fc108a28e23c5"
+    },
+    "evidence/artifacts/05/dump.sha256": {
+      "sha256": "fd90be9277e5d7a390f5b42b975854cd724f0d7634a3702acaec8fec08c2e2d5"
+    },
+    "evidence/artifacts/05/heap.txt": {
+      "sha256": "d901957257e915e9449667d41d2bb7ec85551a6b4281b6e5f28bd5897e576664"
+    },
+    "evidence/artifacts/05/static.txt": {
+      "sha256": "8039b735b7168a018b4d1f21d4d7271ad2724362c888ccc70b4d6324118e94c6",
+      "archiveSha256": "efcf6fec59d73eb6c3ce329c6e3478fb82432e947317cadd063fd4277a8ba7fe",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/05/root.txt": {
+      "sha256": "a289d3211f31a67340434fa2710020114664b623342a042451c5b458025db7e8"
+    },
+    "evidence/artifacts/figures/figure-5-1.png": {
+      "sha256": "4f9ac33a76b8745687d49190ab5ae3b190aff17f9cf980ee7c149d66872c764f"
+    },
+    "evidence/artifacts/05/dump-copy-dump.sha256": {
+      "sha256": "58b96abf5fa26a34fd977c3a9fae62fc1b1a6b8e4d0a7e987449015b9d6a6834"
+    },
+    "evidence/artifacts/05/dump-copy-heap.txt": {
+      "sha256": "21a3b6d61fefe3fbab41a2fee3986e32dd77a10ce05c8d1b9f996fbdcd3058f8"
+    },
+    "evidence/artifacts/05/dump-copy-static.txt": {
+      "sha256": "b3c219c2a2fafd825a919c77badd5bdf5feae14b4bc094b5c41f9219ef6eb57e",
+      "archiveSha256": "9ef342fdecea584e1ebe3af5d4a169e5074df6ce011dcf63a79f69f9f8969aa6",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/05/dump-copy-root.txt": {
+      "sha256": "27153e85cc8fe5b403c88a291e0e76f059c6383ca7d2c8a7e1e86be22bad1872"
+    },
+    "evidence/artifacts/figures/figure-5-2.png": {
+      "sha256": "f9c07ef92705aec19e69915935451cbd27865cf6467dac47bc3a649c08a63606"
+    },
+    "evidence/artifacts/figures/figure-5-3.png": {
+      "sha256": "65c222f2367290796aef6c9772a1edca141ad15683dfa2d5c47ae0202deecb5a"
+    },
+    "evidence/artifacts/figures/figure-5-4.png": {
+      "sha256": "47e3ab86b8c82a35893db133931dc0f0ae655f765d973bbc4a338f75b89756d0"
+    },
+    "evidence/artifacts/figures/figure-5-5.png": {
+      "sha256": "3055260bfb4bc4f183eec60771a80ee219701d53ce23056a7e296018d4eb055d"
+    },
+    "evidence/artifacts/figures/figure-5-6.png": {
+      "sha256": "4e554d4f23a6e547c722deb8ef6762bb03fdef24c620173476683d4d03382815"
+    },
+    "evidence/artifacts/05/sos.txt": {
+      "sha256": "602612901efdecf2cf70650ae353e9034bb42b426e296bdc1829c11cf4e49b1d",
+      "archiveSha256": "0726079a8e30563f3920bf31f526227fadff48a21590225e0a5ede67176ec001",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/05/sha256.txt": {
+      "sha256": "3b0f3122726ee50f787a671962076175ed736cacb446db3709eb2e800c5ad34f"
+    },
+    "evidence/artifacts/05/heap-struct-sos.txt": {
+      "sha256": "676fd6ad108b918be873f96aa2c2044656610a06d3c584ff7daf626d8bd13190",
+      "archiveSha256": "c30c8491a2d10349dae4881f523e6e0ed1423362fe32edc8a2d55ecf8fc4c8a4",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/05/heap-struct-sha256.txt": {
+      "sha256": "73bb6f23cf182ef4a9a9da67adf0a9809316a97068aff68372b6fb3ad3f85475"
+    },
+    "evidence/artifacts/figures/figure-5-7.png": {
+      "sha256": "e9e999ff22566ed693a5f02eadd32a6ec95980abbd97aeb5097105c11edb681b"
+    },
+    "evidence/artifacts/06/dump.sha256": {
+      "sha256": "512f66ca1844d50dc6a7c0a93eca08dc8a61c3fef095450cb21bb9a4405bc2ac"
+    },
+    "evidence/artifacts/06/heap.txt": {
+      "sha256": "e5fb26c3ebde518f9abed0f737e38c4e0b249b2038f08e13a73bc7a676c9e7f0"
+    },
+    "evidence/artifacts/06/static.txt": {
+      "sha256": "509881c4497dabcf632f757f425c498b2fbd7f786e4a7b08285139d644048c62",
+      "archiveSha256": "47a3d64330b4cdee051d9179d3dbc255aac8d03cc14a8b4c7dd7f915b207f8c7",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/06/root.txt": {
+      "sha256": "8116b577b238d3730493a736765abd326b6777d62cf89d8de2288deb153adc35"
+    },
+    "evidence/artifacts/figures/figure-6-1.png": {
+      "sha256": "ede663f709cb429f88033eb5a3cdb5b9b868150e867131745d55eef0e6cf88b3"
+    },
+    "evidence/artifacts/06/dump-scd-r2r-dump.sha256": {
+      "sha256": "dba79e93f91070d50892e1b782b9a4a4fa3731f31119c60bdf3fccd8c9ca2734"
+    },
+    "evidence/artifacts/06/dump-scd-r2r-heap.txt": {
+      "sha256": "72c503b306e5421aebbe178831eb6014b9af7108da8e45d368bad84bc99fe4d2"
+    },
+    "evidence/artifacts/06/dump-scd-r2r-static.txt": {
+      "sha256": "9680cb868797b135a3a723c3a03cfe62bb71e317d4167a4e114454371197d09c",
+      "archiveSha256": "3d5e96268a480ad1f8684be799fb0aafff8cb8112df3597760b8cffcfc3fe0f2",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/06/dump-scd-r2r-root.txt": {
+      "sha256": "242f0069c950651c6582ca2ad54f9d7307c4f8ec61393ff41de76e59ac0b5a19"
+    },
+    "evidence/artifacts/figures/figure-6-2.png": {
+      "sha256": "bebcd81217dcceac809c11ad7ab70786c852348d7c1881929c0c50c096f13aaa"
+    },
+    "evidence/artifacts/figures/figure-6-3.png": {
+      "sha256": "88e0633c02fb6aad18d4f25314297a67b6b4eb561da6bf61a5980c5778d55d14"
+    },
+    "evidence/artifacts/figures/figure-7-1.png": {
+      "sha256": "01b9acabde72c8bc209ee01a52c15a5aa76991e989ecc772a798060f599b04b3"
+    },
+    "evidence/artifacts/07/trace-read.txt": {
+      "sha256": "b2cf5262e590f620635872b8cc03df23a35c961380b0195d467c4d172681b216"
+    },
+    "evidence/artifacts/figures/figure-7-2.png": {
+      "sha256": "15d561217d67624636d04f2d8a67e1db978f363ab946b0eb039a9cb7b7dfb262"
+    },
+    "evidence/artifacts/figures/figure-7-3.png": {
+      "sha256": "6da55094ba675b4115caf4a99bc265381482747bf4a81bf15ec40f79fff0bfbe"
+    },
+    "evidence/artifacts/figures/figure-7-4.png": {
+      "sha256": "268e02d2eb90c7ae3db9a80106eda11591b3c4888965e2a19484c5508e3f29da"
+    },
+    "evidence/artifacts/08/ceilingtrace.txt": {
+      "sha256": "70b3616c40b63a96d41bd3bd8a5413adee605b851a29510e20e21862fe5f5a20"
+    },
+    "evidence/artifacts/08/stores.txt": {
+      "sha256": "d2c68aa5a8fc3fd0be72f69828f836ec342b9fb0ce2d1b3021c6ecb6ef12baa3"
+    },
+    "evidence/artifacts/08/ceiling64-trace-read.txt": {
+      "sha256": "63953347a4bb322440b43b60f36171740275699ca81014936f4855a482191591"
+    },
+    "evidence/artifacts/08/stores-trace-read.txt": {
+      "sha256": "e56272a4e5212ab393cff2b6adb0076d93d9e9e94edaf02eb769955151b1799a"
+    },
+    "evidence/artifacts/figures/figure-8-1.png": {
+      "sha256": "729751e084608081219b59f638ea1491783365a01943cb33dc47e8cac31007a4"
+    },
+    "evidence/artifacts/08/dump.sha256": {
+      "sha256": "6ac3c30e0695a2322d5e619d475e4e0f5cc704e9feef2dc247bb8a1268b3ab6a"
+    },
+    "evidence/artifacts/08/heap.txt": {
+      "sha256": "399dc5abc185be6b8e96a2f89199d9854f1b5306f9f899edd920d839014f5efa"
+    },
+    "evidence/artifacts/figures/figure-8-2.png": {
+      "sha256": "702f3e523c73adc60b7da01a21af0ac8d0a0b3607988796093018ee0b4dc6855"
+    },
+    "evidence/artifacts/08/dump-pooled-dump.sha256": {
+      "sha256": "554b113dfd72f64e1f437f796f59c3084698e523a393a9f2250fafeb155e6557"
+    },
+    "evidence/artifacts/08/dump-pooled-heap.txt": {
+      "sha256": "5498d757b6a88344f41dd02b1c06a11d154cfb700371fc89e295e4c3310fb248"
+    },
+    "evidence/artifacts/08/type.txt": {
+      "sha256": "22ec1cfe852e13f670a7649a0034db2404f5a90bea3d90ee672574549a03a920"
+    },
+    "evidence/artifacts/08/root.txt": {
+      "sha256": "de40fb5807297dd34138e595a5fd2439e3161e1683ffa54a2ca0bc58e5a4a115"
+    },
+    "evidence/artifacts/figures/figure-8-3.png": {
+      "sha256": "8f447fe9404a6f97d8e1159364348e80604ba5b1c0202a0d970b5207952a5a05"
+    },
+    "evidence/artifacts/figures/figure-8-4.png": {
+      "sha256": "6f803386edd6bea25b69e95ed0b256b0748cf3ff5be8ce8653c48d227949bf9f"
+    },
+    "evidence/artifacts/figures/figure-8-5.png": {
+      "sha256": "6982253a52266487ce98007ad888e11bd95197f9b93dbd468c326c5f839476d5"
+    },
+    "evidence/artifacts/figures/figure-8-6.png": {
+      "sha256": "a7c0b8a6db8f29bfadc0f72898323d56ad30339a6909f113afed8345f6813033"
+    },
+    "evidence/artifacts/08/server-gen2-off-06.events.txt": {
+      "sha256": "228a728be878ac57169f5e2f886243b14779a0e1bf6304cb72d2e5a9fc083606"
+    },
+    "evidence/artifacts/figures/figure-8-7.png": {
+      "sha256": "52d4920a376ddbc685ee438499b6120cefa3df192d3d05a6357f0ec589ef7734"
+    },
+    "evidence/artifacts/08/server-gen2-on-06.events.txt": {
+      "sha256": "a0611314f1fc1bed763725963eccc4c82a2807ecdee06d4a92245db85bd5915f"
+    },
+    "evidence/artifacts/figures/figure-8-8.png": {
+      "sha256": "e812b6cdb1241e519045f44238529a7b1834faa2bba8b9008f93ca4636793f2b"
+    },
+    "evidence/artifacts/figures/figure-9-1.png": {
+      "sha256": "e73be64aafd7d9b0314a26a5ffaf5a10091cc2e0aa2efb12c3f09c5ee20a78c1"
+    },
+    "evidence/artifacts/figures/figure-9-2.png": {
+      "sha256": "8d087482e328ed53fe59be49302c17d71d2bd93c295c22767d45a298442530ae"
+    },
+    "evidence/artifacts/figures/figure-9-3.png": {
+      "sha256": "142959c57d46ea270097c22eb0d7e034d72f1512afcc83446a5f0a7453a951a0"
+    },
+    "evidence/artifacts/figures/figure-9-4.png": {
+      "sha256": "2f296f7d2e4fdcfd0cbadbee9afc03ed24b208dec0a328d27cfa7aba80ab2d44"
+    },
+    "evidence/artifacts/figures/figure-9-5.png": {
+      "sha256": "d96adc49e386f23dc66d7a723b959ca725884cf8e54d996ff0060dd8e46af59d"
+    },
+    "evidence/artifacts/figures/figure-9-6.png": {
+      "sha256": "5dd792897f13308741ae712fa6e9dd1fd4d3dfa647e73cbf1cdd39225a263b77"
+    },
+    "evidence/artifacts/figures/figure-9-7.png": {
+      "sha256": "94466f76ac9a1c85e4d7a3d45c680e22736095e10a7fa72b6b99950ca1e4e311"
+    },
+    "evidence/artifacts/figures/figure-10-1.png": {
+      "sha256": "08f6174e301a5bd98b4242300d1bce3ce6c246879845da572fda626e994b607e"
+    },
+    "evidence/artifacts/figures/figure-10-2.png": {
+      "sha256": "2a1be185195228663797f477c4693df643e99bce577d111a683a5e13c795dcb9"
+    },
+    "evidence/artifacts/figures/figure-10-3.png": {
+      "sha256": "18c2652c12d3c78635e82054a92bdf2ad6eb0a291cbbbad17cd37070a2059f44"
+    },
+    "evidence/artifacts/figures/figure-10-4.png": {
+      "sha256": "21027b4ddbb869e7224a0017b02ee76e11dae75ba918d4b0e7ea652f858060b7"
+    },
+    "evidence/artifacts/figures/figure-10-5.png": {
+      "sha256": "1369fd134980dbb3c5bd962320e5de045379f0f3884ace5ab9f8ec9ce505a49b"
+    },
+    "evidence/artifacts/figures/figure-11-1.png": {
+      "sha256": "8f72456b1e63b97a35fe7edb9ee104c6d82221cd68a3118f3f35acb89f3a777b"
+    },
+    "evidence/artifacts/figures/figure-11-2.png": {
+      "sha256": "92d1fb7973ab0eddde373d0ca814f3a1dad2a4e8c2aa9df68c198f9402837ba1"
+    },
+    "evidence/artifacts/figures/figure-11-3.png": {
+      "sha256": "fe870eb028abb99021999188ee654f081d4ef97fc8eeb1c0ed0dbeff2a322d32"
+    },
+    "evidence/artifacts/11/verify-portable.txt": {
+      "sha256": "497bee75a5de5756cc150d9523622819d0a30b8466bebec8f43fda63b1eef329"
+    },
+    "evidence/artifacts/11/verify-scalar.txt": {
+      "sha256": "e19f588d511f6a9a6ba93e4c9b6c8d7812d5809ccfff644def420e84e37a557e"
+    },
+    "evidence/artifacts/11/verify.txt": {
+      "sha256": "593cd782bef9af240d60bc0da4fe101d0d258b44870f6574c491306f2a71d9fb"
+    },
+    "evidence/artifacts/11/jit-avx2.txt": {
+      "sha256": "f55723ab48d3e7973b8c7dd9cab745f652c7f7e5e1bfa0bf71851d38bc658492"
+    },
+    "evidence/artifacts/figures/figure-11-4.png": {
+      "sha256": "5e5f586c88c1707e2c33bafef72dac6f1d9e2350b6ece9d9227924c7645cd5a7"
+    },
+    "evidence/artifacts/figures/figure-11-5.png": {
+      "sha256": "11cd14b55b72af6bee3fbe8e5c21ec03f79eba0fb26850fa3bf450cb128b6ecf"
+    },
+    "evidence/artifacts/11/pmcsources.txt": {
+      "sha256": "e97f6d9d7c23ed0b6af481a48d18e6ea705531bd7b8f175ca45a7ba74478568b"
+    },
+    "evidence/artifacts/figures/figure-11-6.png": {
+      "sha256": "52006a5b219c8aa6dabd0fee248cc9742d84cdf6087634383716c3e60be5cf3a"
+    },
+    "evidence/artifacts/figures/figure-12-1.png": {
+      "sha256": "9afbba00c0905255829c1c4ceddb7e764d780d43fe48da02c914205b879ff67b"
+    },
+    "evidence/artifacts/12/dump.sha256": {
+      "sha256": "dc426817b1046d391b18e77dc25a4659a692b16781d2689c07f07992a6378972"
+    },
+    "evidence/artifacts/12/heap.txt": {
+      "sha256": "7d06d74970995a4b3ec1f93ca36c2007b62a3b1577054abf93746ab2d435b8e9"
+    },
+    "evidence/artifacts/12/static.txt": {
+      "sha256": "8fbdcbe1bee9ff70d2510758a4cfcaf0e56d84be040f9e2387b1b056ce52ec6a",
+      "archiveSha256": "41bbfd2e9c4bf046282db384e638a6c36078166eb8dd9c2381f89b225c11396c",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/12/type.txt": {
+      "sha256": "cf72867b2a098115266c5ce124e9ecf8ca94626b0e34f342b69874e913504062"
+    },
+    "evidence/artifacts/figures/figure-12-2.png": {
+      "sha256": "f4b54b3a445c0583cf4d6ba488f7e141b974218b65ad6f187f515a12c83c1427"
+    },
+    "evidence/artifacts/12/dump-completed-dump.sha256": {
+      "sha256": "a1239dcde4871688b26b53241de245930a18d73bddb9df18b556a6d0523caaa0"
+    },
+    "evidence/artifacts/12/dump-completed-heap.txt": {
+      "sha256": "7b399a6a068537ba3ea0723b890de5ce20628d20bd22594c17647ae7e8427822"
+    },
+    "evidence/artifacts/12/dump-completed-static.txt": {
+      "sha256": "a5045ddfcadd744405abd3dc57eedabd987b037d6f198f57b4ff08f15c3dbaae",
+      "archiveSha256": "29ddf6dee0ea85a3534e94f796982db5d21e2e672aadf39079936e2c8148261a",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/12/dump-completed-type.txt": {
+      "sha256": "c4b697a49c343f17fcc682f1d8dc9801efdc089c728a631a2775317bf49b0c12"
+    },
+    "evidence/artifacts/figures/figure-12-3.png": {
+      "sha256": "f4bdee2a880b07eab9aad7e8f4124afbf9d515f48fd9e8e2d9bdafb15b1821bb"
+    },
+    "evidence/artifacts/12/await-1.txt": {
+      "sha256": "2e4e8fead903133b2f2b5866f89f98b0e7c1154d008df493c750d2601500e125"
+    },
+    "evidence/artifacts/12/await-2.txt": {
+      "sha256": "891b830ee77f6ce2c465b79b987cb6209364cda36dbeb1e87a509897c1ab684b"
+    },
+    "evidence/artifacts/12/await-3.txt": {
+      "sha256": "3a9181d3d2c899bb9f4cfc51d71d0554d7f8c5ddc56b92491f6ee080ea81c4cf"
+    },
+    "evidence/artifacts/12/block-1.txt": {
+      "sha256": "937c73a210a7f386255f9a41f1bf697ab2e3cd49b208fc85f909e7e94227ee95"
+    },
+    "evidence/artifacts/12/block-2.txt": {
+      "sha256": "f3a18924ccdb3943512af6cc09d2c1acf4295dfb578f6439f67e031722179437"
+    },
+    "evidence/artifacts/12/block-3.txt": {
+      "sha256": "261e108b8d88f28cabe1650cba5b5f8814c0bb006f5254bf0af51cc93ba95fc8"
+    },
+    "evidence/artifacts/figures/figure-12-4.png": {
+      "sha256": "7838ce2472a1ddb3b77628b32c5d0fed24e1db5288562eca9eb676cecb18e859"
+    },
+    "evidence/artifacts/figures/figure-12-5.png": {
+      "sha256": "2219e953b0f4c6b82e0b9d3a250bd852535292d1e11a6183022f260b28195e17"
+    },
+    "evidence/artifacts/12/trace-read.txt": {
+      "sha256": "31720fb67a4280a8a3f923a4cf950dc27704188c2cfdbc3a5b6094c624157c0a"
+    },
+    "evidence/artifacts/12/net11-preview-trace-read.txt": {
+      "sha256": "8ba0ecd6e9a05566304862f13b2322d2fd526ea145abec71bda7bf7a5137c2b6"
+    },
+    "evidence/artifacts/figures/figure-12-6.png": {
+      "sha256": "d24078c255b9d03222b26611850694dc24de64db27992170989995bc3301bb57"
+    },
+    "evidence/artifacts/12/inspect.txt": {
+      "sha256": "0de46ea6b5cb8d9a04eab9d0e43ad2eed23ee8c9518775bd68a4736f9e09ad2e"
+    },
+    "evidence/artifacts/12/net11-preview-inspect.txt": {
+      "sha256": "b568a7ad624c8a8f706b277a1cd4594adfc5b47556e40f72921650123f148f6c"
+    },
+    "evidence/artifacts/figures/figure-12-7.png": {
+      "sha256": "f3e57c125deedfbd5b934a0d0c35f919d6257a1cfb002bf620917c1e3181d705"
+    },
+    "evidence/artifacts/figures/figure-12-8.png": {
+      "sha256": "5410fdad1d06058cff73ebd946869b69885593ec022b7ebad849a683330f3582"
+    },
+    "evidence/artifacts/figures/figure-13-1.png": {
+      "sha256": "41248a11008e1b8cbce479ce4dc6fbe7db9000404728b2bc7b9c2e0344abbe20"
+    },
+    "evidence/artifacts/figures/figure-13-2.png": {
+      "sha256": "c6691f3d6e3c74751b2598032c5bb7a288ed779392f0604b524b0dd9d215ce5c"
+    },
+    "evidence/artifacts/13/dump.sha256": {
+      "sha256": "e6425115fe52ddb9509cd99cea3dcd49c7bdc73f7ac605a3f61353d03fdec05d"
+    },
+    "evidence/artifacts/13/static.txt": {
+      "sha256": "229e24599628bb3df3f2a8df0e901b1e092a15f9d028bc164f458a1ccc1c21f1",
+      "archiveSha256": "5d1633dfebba279ebdc099dad5348c2658302ff731bdda55774bb36645359722",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/13/type.txt": {
+      "sha256": "16621442fa1137345a560c8da44b201952796f7b85126d0fd77b08df83f0762d"
+    },
+    "evidence/artifacts/figures/figure-13-3.png": {
+      "sha256": "29374dece62d1f9fd5d6175cdf66f51fff678a4fa4aca9faa1ff56229b3c8e9e"
+    },
+    "evidence/artifacts/13/dump-spaced-dump.sha256": {
+      "sha256": "0e70d8878edf9acd138010467113260b6a6a5c4af61888bea8bd46df3c71bfc0"
+    },
+    "evidence/artifacts/13/dump-spaced-static.txt": {
+      "sha256": "51f13c865a1f9806413e1b2e8735392ff31021de1e31e61c0fd99589a4f7454b",
+      "archiveSha256": "cacf67d2713e2cad5e0305033ab8aeb9503c70e6eef3b550c28025bc6781745a",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/13/dump-spaced-type.txt": {
+      "sha256": "f269091c07ab8bd717a5c06d98a3f380b83d4d0b3bbdeecf2789cb506551a729"
+    },
+    "evidence/artifacts/figures/figure-13-4.png": {
+      "sha256": "ee79da9152b87b63ea5dc65aee5b119434b6f4bf102fe23e57295a2e47d0d11e"
+    },
+    "evidence/artifacts/figures/figure-14-1.png": {
+      "sha256": "5bfa0f8dff7ccc9d132edf69cd02dda208b538c6316d5ed6b20a5117024b993c"
+    },
+    "evidence/artifacts/figures/figure-14-2.png": {
+      "sha256": "e241071944d8c1386bce59b69db76d8e96a8e2de8d22fca6a18deb20a9bd2fb3"
+    },
+    "evidence/artifacts/14/dump.sha256": {
+      "sha256": "79599df014b61aac170067fdd82c23feff2f7b870e45b7293a3588e713b0e49d"
+    },
+    "evidence/artifacts/14/heap.txt": {
+      "sha256": "b39ca36964249756300afd175b5861a34752c188d21cb57777e9aba0feb3c303"
+    },
+    "evidence/artifacts/14/static.txt": {
+      "sha256": "060aa70dfb2bcb86fcd9b055874645d393e818aaf99b72b3949a2d456387f79a",
+      "archiveSha256": "7ed4c4d5af623d686360e388e1ca20a106cc746c625f62185d226e9b57d7188d",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/14/type.txt": {
+      "sha256": "f52e306a185342b1eca8790fe6c95a939cf6bdc5f06dec043a70aae0bc3d2d5c"
+    },
+    "evidence/artifacts/figures/figure-14-3.png": {
+      "sha256": "5ca1771b651ce31d0f0d4c33cc147bf5558979d3adff945b87a09ac841edbcf3"
+    },
+    "evidence/artifacts/14/dump-unbounded-dump.sha256": {
+      "sha256": "6b711d3ad6c9d566f39913b058d7c9cd8b3336d40c787db9ca61db8347e3aea0"
+    },
+    "evidence/artifacts/14/dump-unbounded-heap.txt": {
+      "sha256": "8d0b847a5111766637c07f47295d18777d5c76ca46101bbb6c135010560e3559"
+    },
+    "evidence/artifacts/14/dump-unbounded-static.txt": {
+      "sha256": "5f946be45b8b9afa08c1279f38320e7ccb37120643291f842368d7b81a8502f9",
+      "archiveSha256": "4e20598d73ce1d416132a2dfefce09010077d8a1802ef46924eb0dfdcaae03f1",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/14/dump-unbounded-type.txt": {
+      "sha256": "2ac94e43b7f8ba32df2179795202b430516fa1a514f4859bf5ec5bd868b809b9"
+    },
+    "evidence/artifacts/figures/figure-14-4.png": {
+      "sha256": "f74ff0aa18dedf5b3fba0af5f101c8c69ac314ad20309cb7cb7f07a3f74485b3"
+    },
+    "evidence/artifacts/figures/figure-14-5.png": {
+      "sha256": "33e406371b2c711f94e6d69ed4eea38b42c870ed115b9e55b267e4d80fea9e94"
+    },
+    "evidence/artifacts/figures/figure-14-6.png": {
+      "sha256": "99a4dc39ff296bfbcadb9868527e0e7091a6074bdb30a3d93040c7493cdbb9b6"
+    },
+    "evidence/artifacts/figures/figure-14-7.png": {
+      "sha256": "61980b9bfe5f3477830e4df670b1576e75b2b8eb6d8e5389bf298e1036dc9486"
+    },
+    "evidence/artifacts/figures/figure-15-1.png": {
+      "sha256": "10e2908f7b475d5fdba0cb3a75212d64236f6e0a20e635db7c78b6f08784aba5"
+    },
+    "evidence/artifacts/15/dump.sha256": {
+      "sha256": "377378e458c2e91c36af0fbb156a95f960e3708022d0e6fb38f0abc676bd733c"
+    },
+    "evidence/artifacts/15/static.txt": {
+      "sha256": "9ac343b758e799d82d24508ef77e88b53112bbe8aef18688e789889520fd2c18",
+      "archiveSha256": "f4e038e422df3c1154d065e6a420e93616267f51ce0f04453201e76c1703e796",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/15/type.txt": {
+      "sha256": "e2c2e1037bf53a88b4a603fb21f974fba9a7f9f3e616570840f4a68b0a2f68a2"
+    },
+    "evidence/artifacts/figures/figure-15-2.png": {
+      "sha256": "f07b825cd1ea75199fd6de6d04a1d6dbc86424a06c4fd6967514ce26c941bff2"
+    },
+    "evidence/artifacts/15/dump-copy-dump.sha256": {
+      "sha256": "b1a3dddc5719ff27ad763241c08e44f72ac2eb01ce546f807e644dee90609f33"
+    },
+    "evidence/artifacts/15/dump-copy-static.txt": {
+      "sha256": "8db0ef9bd6b17f912e8d13ebaa7bfefd4c35a87a28caf1997df52515b0466567",
+      "archiveSha256": "9d40dd623f793f8fba5e1ab928bceafad884c54b6180b2eeb9fc55cb0a908bbd",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/15/dump-copy-type.txt": {
+      "sha256": "1e3c6cff814ab044e6cf7aae73e50c2c75cf7628b27c58882523c91035ff71d8"
+    },
+    "evidence/artifacts/figures/figure-15-3.png": {
+      "sha256": "e1315429e55a63f3b12be8a72fd43f95497ccfde1463aa39a0e960fb2ad72578"
+    },
+    "evidence/artifacts/figures/figure-16-1.png": {
+      "sha256": "ced4a283cdc17559e429c7a02f18db935ba1d94a3cebb30cbffbb14d45c2ebcb"
+    },
+    "evidence/artifacts/16/dump.sha256": {
+      "sha256": "8b2fd60cb5c36e000c112c9ea57264a60e45d2c5a908482ceed1db2fc18ec549"
+    },
+    "evidence/artifacts/16/static.txt": {
+      "sha256": "186b4de903ff81da9e57ef9a85f86e6d538ec7203b1ad49bc67272d6eebea82d",
+      "archiveSha256": "ec0602fddc47289d048fd84eab5d3665ef4f2607e994d2d3ae8ba860086a3a46",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/16/type.txt": {
+      "sha256": "13e31fa110da0cd6441192e0a886522ea713fd6cb2e12f729bd0de5f129cb6b5"
+    },
+    "evidence/artifacts/figures/figure-16-2.png": {
+      "sha256": "949ee8e5e1daa1987bf5b2b82d9129066b7d0a2390dc207fff4bdcbd58b43e34"
+    },
+    "evidence/artifacts/16/dump-flatten-dump.sha256": {
+      "sha256": "f9c8106c58538f2dd8264cda69136bab6837716686c9b173e66481acba487586"
+    },
+    "evidence/artifacts/16/dump-flatten-static.txt": {
+      "sha256": "f8e96a3e6d2953c6b8308cdcf1f7c978c5d1c3e0e0505d3a0ecf1d433063ab79",
+      "archiveSha256": "79399e42c37d73518ef66e89e175facf99db226750bb5aa1d66d792a2500aa8a",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/16/dump-flatten-type.txt": {
+      "sha256": "e45c5ebf1d42aa455d7de5f1d120a2c80df5aecccbdb94cf6ffd820b250d8068"
+    },
+    "evidence/artifacts/figures/figure-16-3.png": {
+      "sha256": "6addf7dd5edf28da08d1b3907079cbf1dafcb2adc6897e02c4f600ead785ac99"
+    },
+    "evidence/artifacts/figures/figure-16-4.png": {
+      "sha256": "d1f70107f9c8366fa6cb4e43a75bae5c9933b2ce189ed23e6146bfc83b8d656b"
+    },
+    "evidence/artifacts/figures/figure-16-5.png": {
+      "sha256": "e609507228be817bd15c8a89b12c157972a8f2795bea537faefb52732fc388ae"
+    },
+    "evidence/artifacts/figures/figure-17-1.png": {
+      "sha256": "37de2fa097b2ec52c04b1f04c611ffccb575910963899c2bd47f9aa47e463d42"
+    },
+    "evidence/artifacts/17/dump.sha256": {
+      "sha256": "b5cddf2f1e4540c2b37298595266a9d094dde5adef5b7c81cbcd7e2da0b5257e"
+    },
+    "evidence/artifacts/17/static.txt": {
+      "sha256": "b61bb861618a0a62e371fd6a8dc1dc572fae85d4ac255db951bf6e3c8212554b",
+      "archiveSha256": "20b7ca20f7aa77d459100453bd06f0da74bf9e8786402de62c3730ff176a7551",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/17/type.txt": {
+      "sha256": "3e5dde77ca9a4278ff5226e9e9cc604ce66d8b252768a4946ad47c3f2b95b158"
+    },
+    "evidence/artifacts/17/root.txt": {
+      "sha256": "eb4a50f51c54b317ecc753c20867570dcb3515cc285deca2e42a20b9207eab7b"
+    },
+    "evidence/artifacts/figures/figure-17-2.png": {
+      "sha256": "46af357a9d46d6138b62f3bad1d58e4e8bb7a824f54383eaeccc76a5ed9bd6ec"
+    },
+    "evidence/artifacts/17/dump-2-dump.sha256": {
+      "sha256": "a58f1585275c06fa688948d01a398c8ec0b22117d2226d28cda11ab1d271ab96"
+    },
+    "evidence/artifacts/17/dump-2-static.txt": {
+      "sha256": "3b52ae1fe81e013076965755e63715939429452bcd54fbe27e6e5c0565a2ac58",
+      "archiveSha256": "5f77614d51ec401a3c2f989809e676acf5708dd0c5081c1cb79e200afe73060f",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/17/dump-2-root.txt": {
+      "sha256": "6b636250e792d9ef00461c6bc9aca09c76e98e4cd05e56279aff94bb973de0b2"
+    },
+    "evidence/artifacts/figures/figure-17-3.png": {
+      "sha256": "3e328086eb48645e2ce4e39eee0438e7cba3518ab2030a702e164e1d91dc469d"
+    },
+    "evidence/artifacts/figures/figure-17-4.png": {
+      "sha256": "86adfa7e8cb7858d28d210c58d73782c831ad2417791392caa452d38b90c6f88"
+    },
+    "evidence/artifacts/figures/figure-18-1.png": {
+      "sha256": "33941d403048b4428b89e6e0df94d7a2dab84e1f6fcb2c82fffd34f70f49e85a"
+    },
+    "evidence/artifacts/figures/figure-18-2.png": {
+      "sha256": "f001ddcd8c39ebfcea8911227f93630de6fdf4537c2c3af137727d2836f99bdc"
+    },
+    "evidence/artifacts/18/dump.sha256": {
+      "sha256": "7f1ed117ca709a89389b20a8700e2b3db13fcfbb809a05faee1bc7cb9dd4de53"
+    },
+    "evidence/artifacts/18/heap.txt": {
+      "sha256": "2cea3fbfc470cb98c3b26bec1fca20e92556d4fc72080046e683b6bb5471488f"
+    },
+    "evidence/artifacts/18/static.txt": {
+      "sha256": "c08d356d9ccd958d73382a2943b5507565a2bea52f5754d599e254a303c2fcaa",
+      "archiveSha256": "295eff22fdbcaeb8515b33e8054dc07e4a7be7b9004b07c4066886d0249debc8",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/18/type.txt": {
+      "sha256": "c9eb2a7c7c06cc3f5cfa2b38ea81b66362524dac12de2edeb7c6e216ea7e2a51"
+    },
+    "evidence/artifacts/figures/figure-18-3.png": {
+      "sha256": "88d10765bf17d830082bf4395e989e405c3fc3f8ecbb44e6495d9372381ae016"
+    },
+    "evidence/artifacts/18/dump-streamed-dump.sha256": {
+      "sha256": "9d0cda05167bcc2692e7524ac419a30a3956e59f17f3944896b550d745dbc7ac"
+    },
+    "evidence/artifacts/18/dump-streamed-heap.txt": {
+      "sha256": "bc1807b8ad274bec52537699cfec6766e6c5cd1e6b79aa149de5765e50889d7f"
+    },
+    "evidence/artifacts/18/dump-streamed-static.txt": {
+      "sha256": "d2c2bfc42fbc76b84be1ea1a7063f1caec731d602bd51f766973465022afb887",
+      "archiveSha256": "f3823442aa98e356c0a7942f0dea5e7bee7afae87cfacb1e7efd8f3d2b8a2e50",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-18-4.png": {
+      "sha256": "143b5a64f7a43a99e5b4dafbf3bb18f3e2dc0ef27e20fe681218707f757cb2e5"
+    },
+    "evidence/artifacts/figures/figure-18-5.png": {
+      "sha256": "90ce480aa34690b0f5e1bf3638389146aac82ab6f03b5c2e1a342966fa04b103"
+    },
+    "evidence/artifacts/figures/figure-19-1.png": {
+      "sha256": "c6cc45a8a483c4f66bc0255e734b9e9823557957aff9ed671e3b3b7d751b23d3"
+    },
+    "evidence/artifacts/figures/figure-19-2.png": {
+      "sha256": "b273ebe7618c0a626829af56742a58e4ee40b7ceae60d4396052734937e54516"
+    },
+    "evidence/artifacts/figures/figure-19-3.png": {
+      "sha256": "5284225af9709b7418f565b626610890edb1c803a80a11328c702e134d263b0f"
+    },
+    "evidence/artifacts/19/dump.sha256": {
+      "sha256": "882ec881974cdc995cf5624bc9f095b4c1b952f7a916745efa4ecb06d3e55244"
+    },
+    "evidence/artifacts/19/heap.txt": {
+      "sha256": "d0dbb943cc83fd53af84fa076a35c32c56380431493bf24acb91081bcb075e90"
+    },
+    "evidence/artifacts/19/static.txt": {
+      "sha256": "5573e1cfde2914271777cb57f6e3f7c1b21ffb4f24a3dc5fe7a8b9b9d77db415",
+      "archiveSha256": "927102445c08e01bbc4d58be3140506cfad16c6bdee2d29f0b8836151bf76ea1",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/19/type.txt": {
+      "sha256": "07e3be1cd029c98ce9f0890ae69e08841a0ec17ceac9b5e3048b9ef42d57e995"
+    },
+    "evidence/artifacts/19/root.txt": {
+      "sha256": "034169367a810878d481b3130d5b0efc8a5168ae4352c29e960c707def0f20d6"
+    },
+    "evidence/artifacts/figures/figure-19-4.png": {
+      "sha256": "651f8d19034c3f96cd91f92ab65c197dbf82e1a1d9bffd62a0b3a8761c5e08b0"
+    },
+    "evidence/artifacts/19/dump-32-dump.sha256": {
+      "sha256": "c10f9787cc3b0707df7b4c1443a1c39399375a9127928cdc74da1af3c9cd5655"
+    },
+    "evidence/artifacts/19/dump-32-heap.txt": {
+      "sha256": "6131d449eb4f3d38f4459d610070118fb5c4e47b348c9da95bdeae4406029dff"
+    },
+    "evidence/artifacts/19/dump-32-static.txt": {
+      "sha256": "6da12853e0743ef6db7e3d428bb24c4326650545784cf3e8957e1afa5ba0d178",
+      "archiveSha256": "72d06f8d0fb76c541b4defcefdb06eefb2ae59f20d3abae227543c57640def7f",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/19/dump-32-type.txt": {
+      "sha256": "1ea809c0160c72266d1e17b44aab0b08eb3cbc823a7c12d253a0f8f1a532efce"
+    },
+    "evidence/artifacts/19/dump-32-root.txt": {
+      "sha256": "a33136a420b49320a1586781f770e84d553e4a8e84770a755a3c7460aa163b0d"
+    },
+    "evidence/artifacts/figures/figure-19-5.png": {
+      "sha256": "48b9441b02a4c4b35726d90109e29db649fdadbdad4f8d62e3e75556dab9b56f"
+    },
+    "evidence/artifacts/20/runtime.csv": {
+      "sha256": "d59446345ae012e19c320c78154923c9beac18513edc85698f6057f8b5936df0"
+    },
+    "evidence/artifacts/20/counters-reuse-runtime.csv": {
+      "sha256": "80986039583fc31357045648548b0864e5a3c61791263841dc8cb5bb33b8b50d"
+    },
+    "evidence/artifacts/figures/figure-20-1.png": {
+      "sha256": "b371062f79484613753633a3f6d11e756b91fe5c1247de2e923225396e5102eb"
+    },
+    "evidence/artifacts/figures/figure-20-2.png": {
+      "sha256": "0194a081bf07c2f437c0380124071dac8b740f04d2bf60854f2e96bee51d2238"
+    },
+    "evidence/artifacts/figures/figure-20-3.png": {
+      "sha256": "70cb24d8ca18f5868f8f9b0aacb0289fe5fb33e1c7fa4c5b6ec532025a4a10dd"
+    },
+    "evidence/artifacts/20/reader.txt": {
+      "sha256": "b285d8ecde0a0053e160d49fd0e379ca50eb6bef55fcf0bfbb641227c9f232f0"
+    },
+    "evidence/artifacts/20/trace-reuse-reader.txt": {
+      "sha256": "907aba3d85b1561b4222b7a1146befe716aec661a6919bfc14b5511156f99f8c"
+    },
+    "evidence/artifacts/figures/figure-20-4.png": {
+      "sha256": "86babbed9b49af13834227de23a7b293d8755fec3cd6b07e00ca1beaf2aca219"
+    },
+    "evidence/artifacts/figures/figure-20-5.png": {
+      "sha256": "e1f6836a491793b2ee0a1147d14615943c9168f0346b6e96b4996577eefdc9d2"
+    },
+    "evidence/artifacts/20/heap.txt": {
+      "sha256": "010ac0004ce66cba08e613b030876d8711ffb63bc779b5223a3292a3abd7abaa",
+      "archiveSha256": "edb705cba5f8823897c322385df02c360b65ba5de8854f93adf2dc2bda598bb3",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/static.txt": {
+      "sha256": "8d33f4cf900c5a937ed456be5dcd043b0cce3ec28c84d84b0ce1918ee75d1632",
+      "archiveSha256": "a3bb42f5be4ebf0386860c833ff999c96da5a3940c922a07be3eaeca707ce1b9",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/type.txt": {
+      "sha256": "16c17872fe6956748230aced7b13c4e21b589bc818e141305e9e2d2b88adad3a",
+      "archiveSha256": "8a67ca8891d55411c5265f8abee8085d3eff74610568cec9ff0b7ae2cebabd66",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/root.txt": {
+      "sha256": "d528b754fd91eb5d79f9f4be95140eb6c18f34215a2d30cc2116ddc35b431feb",
+      "archiveSha256": "df3e934ce1f8d370684ace1e204c7dd82e51809273116ba00df548d65279d650",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-20-6.png": {
+      "sha256": "bde687ec765c3f626a3ced7c2f49b4ab7e918d8e2e4df115e9dd29288f7d34ee"
+    },
+    "evidence/artifacts/20/dump-latest32-heap.txt": {
+      "sha256": "c3dc58fcda099848d48feb5d238166b1b86cf297953ea37dc1803f70987cd3bf",
+      "archiveSha256": "3f07de9dc26d2a094aaa84330808e68510e5d18f7df02e689d25ffcdd1ea944a",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/dump-latest32-static.txt": {
+      "sha256": "6c7910ad89c74cc3085d1b46924327d00bd829597a45b308353f9228616d8bb8",
+      "archiveSha256": "2389f3d29d81c430a4f859071430c061b63fe081aee090f4fe024f310683b7f9",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/dump-latest32-type.txt": {
+      "sha256": "6987254d1a5b4e5c1be3f48fefb6f3661fa6ea1682fd9c3e2f63c8b2c94053bd",
+      "archiveSha256": "e84531d6faf733d8bc1a7dd05f3be99785cd82f54d2622edfaf24d147e3d3573",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/20/dump-latest32-root.txt": {
+      "sha256": "3f306064619e50f21fa84ce80ea4f847fc829a653c27d8ed57a7d15184d456b2",
+      "archiveSha256": "debc049e5b15e147672968e9ce3c87e0d000b24d1b2b13e8d9a325e7d7a70649",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-20-7.png": {
+      "sha256": "3b5d6bf6e8a66dac7390053a7fd9ece5717e5b88f60342e16bfa13fce038ad7b"
+    },
+    "evidence/artifacts/21/chapter21-flow.txt": {
+      "sha256": "e14413b0ce36f75f3cc677416f021f142012d34a9d44b3c76738e1570b90707b"
+    },
+    "evidence/artifacts/21/chapter21-flow-cancel.txt": {
+      "sha256": "24052db6b20d8779a284c29be91ba76c4dfa62558961a1ad32853fcec7f52eba"
+    },
+    "evidence/artifacts/figures/figure-21-1.png": {
+      "sha256": "1a27b36395c9f055daf6834dba1b99fb85d4cb5e96b719201388b9c089510be8"
+    },
+    "evidence/artifacts/figures/figure-21-2.png": {
+      "sha256": "928fa9aeb93051d9871a7edde2dc8bf671ffb8b0df48d73b8713d3d356a20a37"
+    },
+    "evidence/artifacts/figures/figure-21-3.png": {
+      "sha256": "7ed609c219591b069c79f4773c85cd2f6f830d3e572853ae38c2fe70f40f1b98"
+    },
+    "evidence/artifacts/figures/figure-21-4.png": {
+      "sha256": "c8d718a5450324a02285b41ecefff4fbfa58f59d3583643e8d8f147382e6c77a"
+    },
+    "evidence/artifacts/21/heap.txt": {
+      "sha256": "439b49e462f0997cb98e313f43b0ea4ae3c8cdf13463939f35c3b7e33fddf459",
+      "archiveSha256": "0b3a6bcb1611198e9b9b3f065552f19529b9999e4746c77919ca87e08e088cbb",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/static.txt": {
+      "sha256": "b99f72350e4b34c8c6215fc4caadda1dc7ce074b4337658df7d90ae41f0ed32f",
+      "archiveSha256": "fc7cb2bdbf088baf7c2449e5c6057b754e2fb375e1136742c26423e4481a9fd2",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/type.txt": {
+      "sha256": "11f0480bd600d4a92c05aead5cc1469f6ee5c9ec7ea759d5b5d34c9e852c9fd6",
+      "archiveSha256": "5381f5e0e3115e082b40bda12d759b7a1439243aff46606429c92090c0b36d27",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/root.txt": {
+      "sha256": "6e7d39494c57b0584fb1f86a5f786c1cfd281b4cb7fb95ab5a79dda208823b52",
+      "archiveSha256": "0ac71eafae56b11c29accd07b184353f91560436ea7d54978606cab48d54fe2b",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-21-5.png": {
+      "sha256": "475b62adbd120f0c132ece895378b3df0f4525d547fdd0fbfaed97f17d61539a"
+    },
+    "evidence/artifacts/21/dump-protobuf-heap.txt": {
+      "sha256": "431e84cf42637a073c608298fd1f413c0788a7511594180332006984763f6a79",
+      "archiveSha256": "870e701b83d8836b8051821ad61346c203353da39f4b108212838590dac251d0",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/dump-protobuf-static.txt": {
+      "sha256": "c7a70e72e692a5ca49ab47db49fb138db1b78d578b4100c4d5468a07e6fa1498",
+      "archiveSha256": "d6af9c493cde496a6af300a75870656211eca4f0727a8ec86348fbafbc652ff9",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/dump-protobuf-type.txt": {
+      "sha256": "f28e63ae3765adeccead8cde6389e4a7a6ba169f0e550fa9055409c6f84152de",
+      "archiveSha256": "90bdb0033fc1417e29c703693aebe345cf49a56380c953d2a3a8c7404a67f88e",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/21/dump-protobuf-root.txt": {
+      "sha256": "16ebeb7efdc244786e9ea0726324eb84ee5e3b7b959350d6c9017e8eb11c99b2",
+      "archiveSha256": "c1fca8052abaec5cefb376faded5657ddcd2f125c833699b6d2ea72dd97915d5",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/figures/figure-21-6.png": {
+      "sha256": "5b2f9f482a6c677800e826153d3fb31e9fe1504286c883df1fdcb0dc682e900b"
+    },
+    "evidence/artifacts/figures/figure-21-7.png": {
+      "sha256": "e70cd9b5a8b9c744ae9e0e78122c45003cff376c148534cf8343d12d314f5d82"
+    },
+    "evidence/artifacts/figures/figure-a-1.png": {
+      "sha256": "a930a4b0a08287dd0372d39bf3a9ad5c2603a4ab70ceac175f0083333ad046af"
+    },
+    "evidence/artifacts/a/json-sos.txt": {
+      "sha256": "fadbb46b0a7ec9988447cc5bfd9b348c216cd226e152e97d0fa30cd89c082984",
+      "archiveSha256": "05f433fb295e453aa635c6037ae4f7b40f3dd07ff27e7f6b3474676cf8f60f80",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/a/json-root.txt": {
+      "sha256": "68dd3e6846354126b3c1fd57dcbcd59378fece098a515ec8514206d49cdaa78e",
+      "archiveSha256": "15b1f9300a35b8598839e02de96430dfb9a049c537cada9cd573d2c8f045b057",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/a/json-sha256.txt": {
+      "sha256": "73d055ed408cd17148a10ace5d9c734ca81dd2eebc3244738b27477aaba8ce6a"
+    },
+    "evidence/artifacts/figures/figure-a-2.png": {
+      "sha256": "0fedff61ed8cb2c36d7a5c4a2327d2cf0bf1826707df8ea559aee314cb7caaa3"
+    },
+    "evidence/artifacts/a/protobuf-sos.txt": {
+      "sha256": "26ffd9d29095213ff428c2b54fba506bd3a2895859e3575ded55f244f947bc66",
+      "archiveSha256": "d5247acca546a9a570e79463e26ab022883112a6ab3648d0f8d7ebc908981a53",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/a/protobuf-root.txt": {
+      "sha256": "e86053ed3b22ea040979bbc8cac083b70d66f6a21083f95824117b8da2e96e19",
+      "archiveSha256": "a2a63022b3677d8bcb81b68a1eddd51fe0126c0e609707184cd8c5eabf2b085f",
+      "publication": "Local paths removed from the public text."
+    },
+    "evidence/artifacts/a/protobuf-sha256.txt": {
+      "sha256": "ed8516ad3d53144e6bcfe9dcad66d55192570781ed4926b421953a41e72297c5"
+    },
+    "evidence/artifacts/figures/figure-a-3.png": {
+      "sha256": "a21441a7bfffd12e33ce0d3b6172ce1623e0728469975e4b648fa9e8c8b494da"
+    },
+    "evidence/artifacts/b/timeline.csv": {
+      "sha256": "1a21ca0748202beefe1cdb613520af49a60b493f386af264e1e91f1770f56216"
+    },
+    "evidence/artifacts/b/gc-read.txt": {
+      "sha256": "3b614dfb52080026099dc7b331e44a35a2d02470d78e46023e037ae1e5dbd3f3"
+    },
+    "evidence/artifacts/figures/figure-b-1.png": {
+      "sha256": "8299cacbb40c807de0aac0eb82b9e11c57f8d527cee3ed0c386a770f0e9b01a1"
+    },
+    "evidence/artifacts/b/heap-stat.txt": {
+      "sha256": "5784e241cfe399d4cc1e9f10b464a7a62923b7263d5dc2c9377d9ccc83343f65"
+    },
+    "evidence/artifacts/b/heap-root.txt": {
+      "sha256": "4520c0b57411242bfde332a773575f1fb15b3c83338caee13c6a946ac12ace2d"
+    },
+    "evidence/artifacts/b/heap-array.txt": {
+      "sha256": "e2843a43e99d9e04ecf2f9219d24e6fdf7899313e0eabb829e42fee5edf78be7"
+    },
+    "evidence/artifacts/figures/figure-b-2.png": {
+      "sha256": "e395e28aafb6b4a319a7c0a1b034e27fab5831a459a5ed99c4b1ceeca35b9457"
+    },
+    "evidence/artifacts/b/facts.json": {
+      "sha256": "8066076278e6b5657b6f67a5d83a8b4d4a7d2504d90838bbce1f62e24f5f5707"
+    },
+    "evidence/artifacts/b/request-inclusive.txt": {
+      "sha256": "3d7976ccd6d6c2611985f040ca77d23b0c1abe88e04e5a9fa7129f7cc5fe6620"
+    },
+    "evidence/artifacts/figures/figure-b-3.png": {
+      "sha256": "f0e7e6e07ce18e8e0aaddde3c4843f4c7f22b618aa68995e22d3395d0db8950c"
+    },
+    "evidence/artifacts/b/span-triplets.json": {
+      "sha256": "d5e39ddf4a1d11e61758727189bfdfa25120d81b07440333839ee4945d83135e"
+    },
+    "evidence/artifacts/figures/figure-b-4.png": {
+      "sha256": "4807944d4ba4ffafeffa1f5529134fbc48aa3ee11a436fa360fce31839068529"
+    },
+    "evidence/artifacts/01/budget-default.txt": {
+      "sha256": "212b705ef5acda9ddb4a78849a3e320349fc50afecc812b14c9e1d33725b0928"
+    },
+    "evidence/artifacts/01/budget-more-completions.txt": {
+      "sha256": "f60d4e94523f3186a9a6235bf4ac7b519a029cdf5308d2a97b72c728bc7f2b40"
+    },
+    "evidence/artifacts/01/event-boundaries.csv": {
+      "sha256": "088f257eb22e45a3b5c8cac4a42e4b36905dc32f3952e760bf9c779d29860669"
+    },
+    "evidence/artifacts/01/queue-default.txt": {
+      "sha256": "ef0986fffd468ecd0038dda25cc65ffc6fedd52846f2e989f88303549405737e"
+    },
+    "evidence/artifacts/01/queue-15ms.txt": {
+      "sha256": "76fe32d1c371e17730bc0cff824d936e2e14e227be53559b1efbc2af23a536a8"
+    },
+    "evidence/artifacts/17/recovery-observations.json": {
+      "sha256": "99dc6344891ef80831a10621906f82d58cccf7287aa36db464e611d928075dd7"
+    },
+    "evidence/artifacts/17/recovery-8.txt": {
+      "sha256": "ba7343a68c18b23a61259e85963f34a09ad90382fd43ba520f52fcb25a4a446e"
+    },
+    "evidence/artifacts/17/recovery-2.txt": {
+      "sha256": "0dab2254599c3aa7babe3e094daee8e788e4ce560dd184ac0950934d7a957bf6"
+    }
+  }
+}

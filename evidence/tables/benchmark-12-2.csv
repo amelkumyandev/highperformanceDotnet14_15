@@ -1,0 +1,5 @@
+Return path,Input state,Mean,StdDev,Allocated
+TaskResult,Completed,3.079 ns,0.1127 ns,0 B
+ValueTaskResult,Completed,3.113 ns,0.1637 ns,0 B
+TaskResult,Suspended,310.947 ns,16.6557 ns,352 B
+ValueTaskResult,Suspended,318.782 ns,11.3001 ns,352 B

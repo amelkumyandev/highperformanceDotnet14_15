@@ -1,0 +1,6 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e622d7b8
+Assembly:    ConcurrencyBenchmarks.dll
+Token:       0000000002000006
+MethodTable: 00007ff8e62b6f10
+Name:        ChannelProbe

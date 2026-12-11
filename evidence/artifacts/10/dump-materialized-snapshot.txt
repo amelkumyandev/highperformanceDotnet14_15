@@ -1,0 +1,7 @@
+Loading core dump: materialized.dmp ...
+Name:        System.Int32[]
+MethodTable: 00007ffc6350cc48
+Size:        65560(0x10018) bytes
+Array:       Rank 1, Number of elements 16384, Type Int32
+Fields:
+None

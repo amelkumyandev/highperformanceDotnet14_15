@@ -1,0 +1,7 @@
+Method,Keys,Mean,StdDev,Allocated
+DictionaryPresized,256,2.561 μs,0.1175 μs,8.14 KB
+DictionaryGrowing,256,3.611 μs,0.1411 μs,21.79 KB
+FrozenFromPairs,256,14.798 μs,0.7173 μs,36.37 KB
+DictionaryPresized,"16,384",255.563 μs,11.0152 μs,479.28 KB
+DictionaryGrowing,"16,384",392.882 μs,11.0637 μs,920.13 KB
+FrozenFromPairs,"16,384","1,588.029 μs",68.8062 μs,1884.89 KB

@@ -1,0 +1,7 @@
+Loading core dump: rows.dmp ...
+Name:        Chapter11Sample[]
+MethodTable: 00007ffc64c175d0
+Size:        2097176(0x200018) bytes
+Array:       Rank 1, Number of elements 65536, Type VALUETYPE
+Fields:
+None

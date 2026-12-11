@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      CounterProbe
+mdToken:         0000000002000005
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter13\net11.0\ParallelBenchmarks\bin\Release\net11.0\ParallelBenchmarks.dll
+Parent:    00007ffc671147b0
+Module:          00007ffc673ed7b8
+Method Table:    00007ffc67484ed8
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc67483718 0400000d        8         CounterBlock   No   static 000002447cc3e0f0 retained

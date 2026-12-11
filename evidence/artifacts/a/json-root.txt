@@ -1,0 +1,12 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-appendix-audit-20261211\worked\evidence\json.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    00000234aade13e8 (strong handle)
+          -> 0234acc00028     System.Object[] 
+          -> 0234aec40af8     WireBuffer[] (static variable: Reading[].Input)
+          -> 0234aec4ca38     WireBuffer 
+          -> 0234aec49f70     System.Byte[] 
+
+Found 1 unique roots.

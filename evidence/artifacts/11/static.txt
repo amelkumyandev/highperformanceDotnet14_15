@@ -1,0 +1,12 @@
+Loading core dump: rows.dmp ...
+Class Name:      LayoutProbe
+mdToken:         0000000002000009
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter11\net11.0\CpuMemoryBenchmarks\bin\Release\net11.0\CpuMemoryBenchmarks.dll
+Parent:    00007ffc648747b0
+Module:          00007ffc64b4d7b8
+Method Table:    00007ffc64c165c0
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc648747b0 04000011        8        System.Object   No   static 000001e867000048 retained

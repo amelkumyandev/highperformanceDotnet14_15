@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+OneRowPerCommand,"7,125.4 μs",536.45 μs,769.4 μs,212.72 KB
+Values16,"1,083.7 μs",159.46 μs,223.5 μs,47.7 KB
+Values64,886.1 μs,80.80 μs,120.9 μs,71.56 KB

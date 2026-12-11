@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+Json,79.96 μs,17.913 μs,28.926 μs,39.73 KB
+Protobuf,12.96 μs,0.940 μs,1.571 μs,31.14 KB
+AvroBinary,32.50 μs,1.200 μs,1.903 μs,85.76 KB

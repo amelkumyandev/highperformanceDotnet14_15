@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e62d7e48     1        24 System.Threading.Channels.SingleConsumerUnboundedChannel<Chapter14Message>+UnboundedChannelWriter
+7ff8e62bcfc0     1        32 System.Collections.Concurrent.SingleProducerSingleConsumerQueue<Chapter14Message>
+7ff8e62d3d40     1        40 System.Threading.Channels.SingleConsumerUnboundedChannel<Chapter14Message>+UnboundedChannelReader
+7ff8e62bc260     1        88 System.Threading.Channels.SingleConsumerUnboundedChannel<Chapter14Message>
+7ff8e62d6938     1        96 System.Threading.Channels.BlockedReadAsyncOperation<Chapter14Message>
+7ff8e62bda68     8     3,392 System.Collections.Concurrent.SingleProducerSingleConsumerQueue<Chapter14Message>+Segment
+7ff8e62bdb10     8    65,472 Chapter14Message[]
+7ff8e62b8308 4,096    98,304 Chapter14Message
+Total 4,117 objects, 167,448 bytes

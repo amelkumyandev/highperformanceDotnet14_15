@@ -1,0 +1,5 @@
+Mode,Payload MiB,Publish seconds
+FDD-JIT,0.09,0.524
+SCD-JIT,82.95,0.697
+SCD-R2R,82.98,0.824
+NativeAOT,2.24,4.487

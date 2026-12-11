@@ -1,0 +1,6 @@
+Loading core dump: pinning.dmp ...
+Module:      00007ffc4d65d7b8
+Assembly:    PinningBenchmarks.dll
+Token:       0000000002000006
+MethodTable: 00007ffc4d68c888
+Name:        PinningProbe

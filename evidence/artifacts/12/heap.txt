@@ -1,0 +1,5 @@
+Loading core dump: sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc8372b978     1   262,168 Chapter12Cell[]
+Total 1 objects, 262,168 bytes

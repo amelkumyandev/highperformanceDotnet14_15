@@ -1,0 +1,3 @@
+Method,Mean,Allocated
+LocalOnly,0.9761 ns,0 B
+PublishedReference,4.9631 ns,24 B

@@ -1,0 +1,7 @@
+Method,Workload,Mean,Allocated,Encoded bytes
+GzipFastest,Repetitive,8.151 μs,232 B,854
+BrotliFastest,Repetitive,9.040 μs,120 B,76
+ZstandardFastest,Repetitive,83.145 μs,192 B,66
+GzipFastest,Pseudorandom,390.471 μs,232 B,"69,173"
+BrotliFastest,Pseudorandom,26.497 μs,120 B,"65,540"
+ZstandardFastest,Pseudorandom,146.213 μs,192 B,"65,545"

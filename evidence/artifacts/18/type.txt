@@ -1,0 +1,10 @@
+Loading core dump: sample.dmp ...
+Module:      00007ff8e4ded7b8
+Assembly:    DataAccessBenchmarks.dll
+Token:       000000000200000d
+MethodTable: 00007ff8e4e785f8
+Name:        ReadLifetimeProbe
+-----------------------
+Token:       0000000002000022
+MethodTable: 00007ff8e4e7b498
+Name:        ReadLifetimeProbe+<HoldAsync>d__1

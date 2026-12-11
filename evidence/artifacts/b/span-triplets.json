@@ -1,0 +1,162 @@
+{
+  "3f196f9418cd1c899d9cde6810d53267": {
+    "quote.lookup": {
+      "span": "fe8ebafd0b1c68f1",
+      "parent": "746f37fb8839ac96",
+      "us": 222.7,
+      "end_ms": 3490.406
+    },
+    "quote.endpoint": {
+      "span": "746f37fb8839ac96",
+      "parent": "87a5bcea56183080",
+      "us": 1591.3,
+      "end_ms": 3490.426
+    },
+    "quote.client": {
+      "span": "87a5bcea56183080",
+      "parent": "0000000000000000",
+      "us": 3428.3,
+      "end_ms": 3490.689
+    }
+  },
+  "0a4767c136e17f98ed42d488f93118af": {
+    "quote.lookup": {
+      "span": "8ea108ff30d1eebc",
+      "parent": "12d963c1bfb752b4",
+      "us": 73.7,
+      "end_ms": 3494.921
+    },
+    "quote.endpoint": {
+      "span": "12d963c1bfb752b4",
+      "parent": "131ddee22bcc9ebc",
+      "us": 91.4,
+      "end_ms": 3494.927
+    },
+    "quote.client": {
+      "span": "131ddee22bcc9ebc",
+      "parent": "0000000000000000",
+      "us": 1015.3,
+      "end_ms": 3495.657
+    }
+  },
+  "08edd9665850e612558968b22dfedffa": {
+    "quote.lookup": {
+      "span": "37cc31b04a20857d",
+      "parent": "59f552f779dae973",
+      "us": 61.4,
+      "end_ms": 3500.563
+    },
+    "quote.endpoint": {
+      "span": "59f552f779dae973",
+      "parent": "2959a57971fb4868",
+      "us": 75.6,
+      "end_ms": 3500.568
+    },
+    "quote.client": {
+      "span": "2959a57971fb4868",
+      "parent": "0000000000000000",
+      "us": 1034.2,
+      "end_ms": 3500.654
+    }
+  },
+  "aac2f03b84645911a6faf6a8d3b75f76": {
+    "quote.lookup": {
+      "span": "33d59ec9d59ce182",
+      "parent": "cb9754d029588d70",
+      "us": 61.3,
+      "end_ms": 3504.984
+    },
+    "quote.endpoint": {
+      "span": "cb9754d029588d70",
+      "parent": "11caa150da1faa69",
+      "us": 75.6,
+      "end_ms": 3504.99
+    },
+    "quote.client": {
+      "span": "11caa150da1faa69",
+      "parent": "0000000000000000",
+      "us": 390.4,
+      "end_ms": 3505.082
+    }
+  },
+  "675fd6baeca30ac47e37f76d14adde24": {
+    "quote.lookup": {
+      "span": "6585bd5221198bad",
+      "parent": "ab2bc65d6ec3fe17",
+      "us": 55.1,
+      "end_ms": 3509.908
+    },
+    "quote.endpoint": {
+      "span": "ab2bc65d6ec3fe17",
+      "parent": "f12aadc56cba9c70",
+      "us": 66.9,
+      "end_ms": 3509.912
+    },
+    "quote.client": {
+      "span": "f12aadc56cba9c70",
+      "parent": "0000000000000000",
+      "us": 1089.0,
+      "end_ms": 3510.691
+    }
+  },
+  "a5affaefe7e386fe2d5ab2df434824f8": {
+    "quote.lookup": {
+      "span": "894f0195836de557",
+      "parent": "1e8fd3ecd55c5e93",
+      "us": 63.4,
+      "end_ms": 3514.808
+    },
+    "quote.endpoint": {
+      "span": "1e8fd3ecd55c5e93",
+      "parent": "a4775b3f435ba007",
+      "us": 79.2,
+      "end_ms": 3514.812
+    },
+    "quote.client": {
+      "span": "a4775b3f435ba007",
+      "parent": "0000000000000000",
+      "us": 833.7,
+      "end_ms": 3515.447
+    }
+  },
+  "a29a773cb0fc7ebebafaec49ec962594": {
+    "quote.lookup": {
+      "span": "f1e65f7de41dc575",
+      "parent": "ab872a9945f71ac1",
+      "us": 359.3,
+      "end_ms": 3519.131
+    },
+    "quote.endpoint": {
+      "span": "ab872a9945f71ac1",
+      "parent": "d117b15022048e62",
+      "us": 379.8,
+      "end_ms": 3519.136
+    },
+    "quote.client": {
+      "span": "d117b15022048e62",
+      "parent": "0000000000000000",
+      "us": 1845.4,
+      "end_ms": 3520.448
+    }
+  },
+  "5077725da3557441bc87bbd63d355ece": {
+    "quote.lookup": {
+      "span": "766d5549d2c4899d",
+      "parent": "a237e6c41d5be7af",
+      "us": 66.8,
+      "end_ms": 3524.923
+    },
+    "quote.endpoint": {
+      "span": "a237e6c41d5be7af",
+      "parent": "8ee5f3ad4033ca8a",
+      "us": 83.0,
+      "end_ms": 3524.927
+    },
+    "quote.client": {
+      "span": "8ee5f3ad4033ca8a",
+      "parent": "0000000000000000",
+      "us": 1046.8,
+      "end_ms": 3525.659
+    }
+  }
+}

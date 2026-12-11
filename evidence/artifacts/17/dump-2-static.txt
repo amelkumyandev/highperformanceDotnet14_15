@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      BurstProbe
+mdToken:         0000000002000005
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter17-review\stage\RequestBenchmarks\bin\Release\net11.0\RequestBenchmarks.dll
+Parent:    00007ff8e4af47b0
+Module:          00007ff8e4dcd7b8
+Method Table:    00007ff8e4e53400
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e55d40 04000012        8      BurstBufferPool   No   static 000002842343df58 retained

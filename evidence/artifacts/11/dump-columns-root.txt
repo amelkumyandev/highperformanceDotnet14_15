@@ -1,0 +1,10 @@
+Loading core dump: columns.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000002a8649c13e8 (strong handle)
+          -> 02a866400028     System.Object[] 
+          -> 02a86843e118     SampleColumns (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

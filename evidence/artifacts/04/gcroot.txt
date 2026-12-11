@@ -1,0 +1,25 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter04\retention-sample.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    00000266274313e8 (strong handle)
+          -> 026629000028     System.Object[] 
+          -> 02662b896120     IPayloadReading[] (static variable: System.String.s_systemDirectory)
+          -> 02662b89e138     Chapter04Reading 
+
+Thread 2c24:
+    cbe757e080 7ffc1a0a3c06 RetentionSample.Run() [<user-home>\AppData\Local\Temp\hpnet-chapter04\net11.0\Program.cs @ 173]
+        rbp-90: 000000cbe757e0d0
+          -> 02662b896120     IPayloadReading[] 
+          -> 02662b89e138     Chapter04Reading 
+
+        rbp-88: 000000cbe757e0d8
+          -> 02662b896120     IPayloadReading[] 
+          -> 02662b89e138     Chapter04Reading 
+
+        rbp-78: 000000cbe757e0e8
+          -> 02662b896120     IPayloadReading[] 
+          -> 02662b89e138     Chapter04Reading 
+
+Found 4 unique roots.

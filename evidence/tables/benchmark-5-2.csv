@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+DefaultCapacity,2.703 μs,0.0815 μs,0.1339 μs,7.2 KB
+ExplicitCapacity,2.465 μs,0.1516 μs,0.2534 μs,5.84 KB
+CollectionExpression,2.405 μs,0.1081 μs,0.1746 μs,5.84 KB

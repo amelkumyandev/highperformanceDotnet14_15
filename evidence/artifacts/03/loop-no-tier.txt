@@ -1,0 +1,34 @@
+; Assembly listing for method PacketAccounting:SumPayloadBytes(int[]):long (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; fully interruptible
+; No PGO data
+
+G_M000_IG01:                ;; offset=0x0000
+ 
+G_M000_IG02:                ;; offset=0x0000
+       xor      eax, eax
+       mov      edx, dword ptr [rcx+0x08]
+       test     edx, edx
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG03:                ;; offset=0x0009
+       add      rcx, 16
+       align    [0 bytes for IG04]
+ 
+G_M000_IG04:                ;; offset=0x000D
+       movsxd   r8, dword ptr [rcx]
+       add      rax, r8
+       add      rcx, 4
+       dec      edx
+       jne      SHORT G_M000_IG04
+ 
+G_M000_IG05:                ;; offset=0x001B
+       ret      
+ 
+; Total bytes of code 28
+
+.NET 11.0.0, X64
+Mode: loop. Calls: 1. Records per call: 1048576. Payload bytes: 67633152.

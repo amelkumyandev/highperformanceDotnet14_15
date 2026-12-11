@@ -1,0 +1,9 @@
+Case,Parameters,SQL rows,SQL columns,Logical reads
+PaddedScalars-8,10,8,2,24
+JsonParameter-8,1,8,2,24
+InlineConstants-8,0,8,2,24
+PaddedScalars-40,40,40,2,162
+JsonParameter-40,1,40,2,120
+InlineConstants-40,0,40,2,120
+EntityGraph,1,"1,536",7,751
+ProjectedTotals,1,256,3,30

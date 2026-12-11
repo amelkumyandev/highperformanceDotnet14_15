@@ -1,0 +1,4 @@
+Method,Mean,Allocated
+DirectArray,34.24 ns,0 B
+ArrayThroughInterface,42.52 ns,0 B
+MixedThroughInterface,187.26 ns,72 B

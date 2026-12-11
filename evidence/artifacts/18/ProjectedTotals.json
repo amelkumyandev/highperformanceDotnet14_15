@@ -1,0 +1,14 @@
+{
+  "name": "ProjectedTotals",
+  "rows": 256,
+  "columns": 3,
+  "sameText": null,
+  "parameters": [
+    {
+      "ParameterName": "@endId",
+      "Type": "Int",
+      "Size": 0,
+      "Value": 256
+    }
+  ]
+}

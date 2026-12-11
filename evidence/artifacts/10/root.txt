@@ -1,0 +1,10 @@
+Loading core dump: deferred.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000029d721213e8 (strong handle)
+          -> 029d73c00028     System.Object[] 
+          -> 029d75c3e1a0     System.Linq.Enumerable+ArrayWhereSelectIterator<Chapter10Reading, System.Int32> (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

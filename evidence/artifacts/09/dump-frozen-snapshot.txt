@@ -1,0 +1,17 @@
+Loading core dump: frozen.dmp ...
+Name:        System.Collections.Frozen.OrdinalStringFrozenDictionary_LeftJustifiedCaseInsensitiveAsciiSubstring`1[[System.Int32, System.Private.CoreLib]]
+MethodTable: 00007ffc4ea06cc8
+Size:        80(0x50) bytes
+File:        <user-home>\AppData\Local\Temp\hpnet-chapter01-sdk-11-0-100\dotnet\shared\Microsoft.NETCore.App\11.0.0\System.Collections.Immutable.dll
+Fields:
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc4e824a28 04000118        8 ...Private.CoreLib]]   No instance 000002506f401018 <Comparer>k__BackingField
+00007ffc4e983cf8 04000117        8 ...Private.CoreLib]]   No   static 0000000000000000 <Empty>k__BackingField
+00007ffc4e9ec660 0400016e       30 ...n.FrozenHashTable  Yes instance 000002506f502b30 _hashTable
+00007ffc4e82c7d0 0400016f       10      System.String[]   No instance 000002507010b280 _keys
+00007ffc4e78cc48 04000170       18       System.Int32[]   No instance 000002506f502b50 _values
+00007ffc4e757c98 04000171       20         System.Int32  Yes instance               12 _minimumLength
+00007ffc4e757c98 04000172       24         System.Int32  Yes instance                0 _maximumLengthDiff
+00007ffc4e757c98 04000173       28         System.Int32  Yes instance                7 <HashIndex>k__BackingField
+00007ffc4e757c98 04000174       2c         System.Int32  Yes instance                5 <HashCount>k__BackingField
+0000000000000000 04000175        8                        No   static 0000000000000000 s_alternateLookup

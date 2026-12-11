@@ -1,0 +1,5 @@
+Configuration,Body label,Native bytes
+One long call,Instrumented Tier0,169
+One long call,Tier1-OSR,71
+"One long call, tiering disabled",FullOpts,28
+Repeated short calls,Instrumented Tier0,169

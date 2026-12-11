@@ -1,0 +1,6 @@
+Loading core dump: frozen.dmp ...
+Module:      00007ffc4e95d7b8
+Assembly:    CollectionBenchmarks.dll
+Token:       0000000002000007
+MethodTable: 00007ffc4e9e0b70
+Name:        SnapshotProbe

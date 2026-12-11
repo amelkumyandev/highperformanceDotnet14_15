@@ -1,0 +1,10 @@
+Loading core dump: frozen.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    000002506b7413e8 (strong handle)
+          -> 02506d400028     System.Object[] 
+          -> 02506f502b00     System.Collections.Frozen.OrdinalStringFrozenDictionary_LeftJustifiedCaseInsensitiveAsciiSubstring<System.Int32> (static variable: System.String.s_systemDirectory)
+
+Found 1 unique roots.

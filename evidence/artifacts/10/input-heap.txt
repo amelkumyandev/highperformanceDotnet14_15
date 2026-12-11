@@ -1,0 +1,5 @@
+Loading core dump: deferred.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc6373ba90     1   524,312 Chapter10Reading[]
+Total 1 objects, 524,312 bytes

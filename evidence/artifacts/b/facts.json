@@ -1,0 +1,143 @@
+{
+  "gc": {
+    "burst_ms": 74.4735,
+    "windows": 11,
+    "median_ms": 2.9138,
+    "max_ms": 3.222
+  },
+  "histogram": {
+    "client_ms": [
+      3.4283,
+      1.0152999999999999,
+      1.0342,
+      0.39039999999999997,
+      1.089,
+      0.8337,
+      1.8454000000000002,
+      1.0468
+    ],
+    "bin_counts": [
+      2,
+      5,
+      0,
+      1
+    ]
+  },
+  "flame": {
+    "root_sampled_thread_ms": 10630.5326169682,
+    "branches": [
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()"
+        ],
+        "sampled_thread_ms": 10630.532617
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "CPU_TIME"
+        ],
+        "sampled_thread_ms": 6494.832453
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)"
+        ],
+        "sampled_thread_ms": 4135.700164
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)"
+        ],
+        "sampled_thread_ms": 4135.700164
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Linq.il!System.Linq.Enumerable.SpanToDictionary(value class System.ReadOnlySpan`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)"
+        ],
+        "sampled_thread_ms": 4130.789664
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Linq.il!System.Linq.Enumerable.SpanToDictionary(value class System.ReadOnlySpan`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Private.CoreLib.il!System.Collections.Generic.Dictionary`2[System.Int32,System.Int32]..ctor(int32,class System.Collections.Generic.IEqualityComparer`1<!0>)"
+        ],
+        "sampled_thread_ms": 4098.453664
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Linq.il!System.Linq.Enumerable.SpanToDictionary(value class System.ReadOnlySpan`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "CPU_TIME"
+        ],
+        "sampled_thread_ms": 21.845699
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Linq.il!System.Linq.Enumerable.SpanToDictionary(value class System.ReadOnlySpan`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Private.CoreLib.il!System.Collections.Generic.Dictionary`2[System.Int32,System.Int32].Add(!0,!1)"
+        ],
+        "sampled_thread_ms": 6.8633
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "System.Linq.il!System.Linq.Enumerable.SpanToDictionary(value class System.ReadOnlySpan`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "UNMANAGED_CODE_TIME"
+        ],
+        "sampled_thread_ms": 3.626999
+      },
+      {
+        "path": [
+          "RegressionBenchmarks!LookupService.BuildIndex()",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>)",
+          "System.Linq.il!System.Linq.Enumerable.ToDictionary(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>,class System.Func`2<!!0,!!2>,class System.Collections.Generic.IEqualityComparer`1<!!1>)",
+          "CPU_TIME"
+        ],
+        "sampled_thread_ms": 4.9105
+      }
+    ]
+  },
+  "sql": [
+    {
+      "case": "EntityGraph",
+      "node": 3,
+      "operator": "Clustered Index Scan",
+      "index": "[PK_OrderLines]",
+      "estimated_rows": 1536.0,
+      "actual_rows": 1536,
+      "executions": 1,
+      "orderlines_reads": 727,
+      "total_reads": 751,
+      "sql_build": "17.0.4025.3"
+    },
+    {
+      "case": "ProjectedTotals",
+      "node": 3,
+      "operator": "Index Seek",
+      "index": "[IX_OrderLines_OrderId]",
+      "estimated_rows": 1536.0,
+      "actual_rows": 1536,
+      "executions": 1,
+      "orderlines_reads": 6,
+      "total_reads": 30,
+      "sql_build": "17.0.4025.3"
+    }
+  ]
+}

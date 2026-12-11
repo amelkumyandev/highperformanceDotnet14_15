@@ -1,0 +1,4 @@
+Method,Capacity,Mean,StdDev,Allocated
+UnboundedFifo,Unbounded,943.1 μs,24.89 μs,28.01 KB
+Bounded32,32,"2,320.1 μs",452.37 μs,2.15 KB
+Bounded1024,"1,024","1,614.1 μs",60.44 μs,9.95 KB

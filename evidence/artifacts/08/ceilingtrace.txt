@@ -1,0 +1,3 @@
+Complete suspension windows from GCSuspendEEStart to GCRestartEEStop.
+Burst: 89.002 ms; 10 GC starts; 11 paired windows
+  Window ms (nearest rank): p50 3.275, p95 4.563, max 4.563

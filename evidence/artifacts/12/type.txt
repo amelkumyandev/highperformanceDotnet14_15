@@ -1,0 +1,10 @@
+Loading core dump: sample.dmp ...
+Module:      00007ffc8369d7b8
+Assembly:    AsyncBenchmarks.Net11.dll
+Token:       0000000002000005
+MethodTable: 00007ffc837232e0
+Name:        HeapProbe
+-----------------------
+Token:       0000000002000012
+MethodTable: 00007ffc8372c1b8
+Name:        HeapProbe+<KeepUntilResumed>d__4

@@ -1,0 +1,175 @@
+Timestamp,Provider,Counter Name,Counter Type,Mean/Increment
+12/10/2026 22:47:15,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:15,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1753240
+12/10/2026 22:47:15,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:15,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:15,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:15,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:15,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:15,System.Runtime,dotnet.process.memory.working_set (By),Metric,70885376
+12/10/2026 22:47:16,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1753240
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:16,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,40904
+12/10/2026 22:47:16,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:16,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0
+12/10/2026 22:47:16,System.Runtime,dotnet.process.memory.working_set (By),Metric,71442432
+12/10/2026 22:47:16,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0
+12/10/2026 22:47:16,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.09375
+12/10/2026 22:47:17,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1753240
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:17,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,32
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,6842312
+12/10/2026 22:47:17,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,0.0004558563232421875
+12/10/2026 22:47:17,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.008270263671875
+12/10/2026 22:47:17,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.0084381103515625
+12/10/2026 22:47:17,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:17,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,0
+12/10/2026 22:47:17,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.0017159999999999996
+12/10/2026 22:47:17,System.Runtime,dotnet.process.memory.working_set (By),Metric,72503296
+12/10/2026 22:47:17,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.015625
+12/10/2026 22:47:17,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.0625
+12/10/2026 22:47:18,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1860752
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:18,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52100408
+12/10/2026 22:47:18,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,0.00023674964904785156
+12/10/2026 22:47:18,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.0009565353393554688
+12/10/2026 22:47:18,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.0012054443359375
+12/10/2026 22:47:18,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:18,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,2
+12/10/2026 22:47:18,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.003932000000000001
+12/10/2026 22:47:18,System.Runtime,dotnet.process.memory.working_set (By),Metric,78147584
+12/10/2026 22:47:18,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.28125
+12/10/2026 22:47:18,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.59375
+12/10/2026 22:47:19,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,2
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,2055080
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:19,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,51251048
+12/10/2026 22:47:19,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,0.00013375282287597656
+12/10/2026 22:47:19,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.0003643035888671875
+12/10/2026 22:47:19,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.00115966796875
+12/10/2026 22:47:19,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:19,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,1
+12/10/2026 22:47:19,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.0034929999999999996
+12/10/2026 22:47:19,System.Runtime,dotnet.process.memory.working_set (By),Metric,83439616
+12/10/2026 22:47:19,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.015625
+12/10/2026 22:47:19,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.109375
+12/10/2026 22:47:20,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1753240
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:20,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52072256
+12/10/2026 22:47:20,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,0.00020503997802734375
+12/10/2026 22:47:20,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.0005388259887695312
+12/10/2026 22:47:20,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.00211334228515625
+12/10/2026 22:47:20,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:20,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,1
+12/10/2026 22:47:20,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.008106
+12/10/2026 22:47:20,System.Runtime,dotnet.process.memory.working_set (By),Metric,84279296
+12/10/2026 22:47:20,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0
+12/10/2026 22:47:20,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.09375
+12/10/2026 22:47:21,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1252712
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:21,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52054064
+12/10/2026 22:47:21,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,0.00010156631469726562
+12/10/2026 22:47:21,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.0002799034118652344
+12/10/2026 22:47:21,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.00135040283203125
+12/10/2026 22:47:21,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:21,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,0
+12/10/2026 22:47:21,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.004334999999999999
+12/10/2026 22:47:21,System.Runtime,dotnet.process.memory.working_set (By),Metric,87822336
+12/10/2026 22:47:21,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.3125
+12/10/2026 22:47:21,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,1.140625
+12/10/2026 22:47:22,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1252712
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,58536
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:22,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52050488
+12/10/2026 22:47:22,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,6.508827209472656E-05
+12/10/2026 22:47:22,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.00024199485778808594
+12/10/2026 22:47:22,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.0012149810791015625
+12/10/2026 22:47:22,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:22,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,3
+12/10/2026 22:47:22,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.0041030000000000025
+12/10/2026 22:47:22,System.Runtime,dotnet.process.memory.working_set (By),Metric,88375296
+12/10/2026 22:47:22,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.046875
+12/10/2026 22:47:22,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.21875
+12/10/2026 22:47:23,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1252712
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,62656
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212576
+12/10/2026 22:47:23,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,51182240
+12/10/2026 22:47:23,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,8.249282836914062E-05
+12/10/2026 22:47:23,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.00023245811462402344
+12/10/2026 22:47:23,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.001575469970703125
+12/10/2026 22:47:23,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:23,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,2
+12/10/2026 22:47:23,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.0071299999999999975
+12/10/2026 22:47:23,System.Runtime,dotnet.process.memory.working_set (By),Metric,88342528
+12/10/2026 22:47:23,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0
+12/10/2026 22:47:23,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.015625
+12/10/2026 22:47:24,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,0
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1252712
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,75016
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212976
+12/10/2026 22:47:24,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52071576
+12/10/2026 22:47:24,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,7.557868957519531E-05
+12/10/2026 22:47:24,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.0002617835998535156
+12/10/2026 22:47:24,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.00177001953125
+12/10/2026 22:47:24,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:24,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,1
+12/10/2026 22:47:24,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.008025000000000004
+12/10/2026 22:47:24,System.Runtime,dotnet.process.memory.working_set (By),Metric,85864448
+12/10/2026 22:47:24,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0
+12/10/2026 22:47:24,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.046875
+12/10/2026 22:47:25,System.Runtime,dotnet.thread_pool.queue.length ({work_item}),Metric,1
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen0],Metric,1252712
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=loh],Metric,0
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen1],Metric,916344
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=poh],Metric,75016
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.last_collection.heap.size (By)[gc.heap.generation=gen2],Metric,1212976
+12/10/2026 22:47:25,System.Runtime,dotnet.monitor.lock_contentions ({contention} / 1 sec),Rate,0
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.heap.total_allocated (By / 1 sec),Rate,52034752
+12/10/2026 22:47:25,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=50],Metric,6.306171417236328E-05
+12/10/2026 22:47:25,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=95],Metric,0.00021219253540039062
+12/10/2026 22:47:25,Microsoft.AspNetCore.Hosting,http.server.request.duration (s)[http.request.method=GET;http.response.status_code=200;http.route=/quote/{mode}/{id:int};network.protocol.version=1.1;url.scheme=http;Percentile=99],Metric,0.0007886886596679688
+12/10/2026 22:47:25,System.Runtime,dotnet.thread_pool.thread.count ({thread}),Metric,16
+12/10/2026 22:47:25,Microsoft.AspNetCore.Hosting,http.server.active_requests ({request})[http.request.method=GET;url.scheme=http],Metric,0
+12/10/2026 22:47:25,System.Runtime,dotnet.gc.pause.time (s / 1 sec),Rate,0.0048809999999999965
+12/10/2026 22:47:25,System.Runtime,dotnet.process.memory.working_set (By),Metric,85860352
+12/10/2026 22:47:25,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=system],Rate,0.15625
+12/10/2026 22:47:25,System.Runtime,dotnet.process.cpu.time (s / 1 sec)[cpu.mode=user],Rate,0.3125

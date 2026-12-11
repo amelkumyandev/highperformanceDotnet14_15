@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+LockedQueue,830.4 μs,223.18 μs,238.80 μs,66.4 KB
+ConcurrentEnqueue,850.1 μs,39.88 μs,42.67 μs,164.65 KB

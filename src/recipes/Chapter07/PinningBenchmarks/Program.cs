@@ -15,6 +15,13 @@ else if (args is ["--hold"])
     PinningProbe.Run(waitForDump: true);
 else if (args is ["--verify-pointer"])
     new PointerAccessBenchmarks().Verify();
+else if (args is ["--verify"])
+{
+    foreach (int length in new[] { 4_096, 16_384 })
+        new PinningBenchmarks { Length = length }.CheckResults();
+    new PointerAccessBenchmarks().Verify();
+    Console.WriteLine("Pinning and pointer access checks passed.");
+}
 else
     BenchmarkSwitcher.FromAssembly(typeof(PinningBenchmarks).Assembly).Run(args);
 

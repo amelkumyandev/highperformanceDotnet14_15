@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+CloseAfterReply,449.80 μs,13.609 μs,19.518 μs,42.78 KB
+ReuseConnection,53.15 μs,3.953 μs,5.669 μs,18.73 KB

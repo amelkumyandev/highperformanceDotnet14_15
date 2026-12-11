@@ -1,0 +1,6 @@
+Loading core dump: pooled.dmp ...
+Module:      00007ffc4d0ad7b8
+Assembly:    PoolingBenchmarks.dll
+Token:       0000000002000006
+MethodTable: 00007ffc4d119418
+Name:        RetentionProbe

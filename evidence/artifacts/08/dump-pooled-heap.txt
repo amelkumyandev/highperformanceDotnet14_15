@@ -1,0 +1,6 @@
+Loading core dump: pooled.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc4d11bc28    13       728 Chapter08Cell[][]
+7ffc4d11b9d8     4   262,240 Chapter08Cell[]
+Total 17 objects, 262,968 bytes

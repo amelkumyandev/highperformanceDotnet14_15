@@ -1,0 +1,5 @@
+Method,Workers,Mean,StdDev,Allocated
+MonitorGate,1,483.2 μs,1.74 μs,152 B
+LockGate,1,450.5 μs,1.84 μs,168 B
+MonitorGate,4,"2,033.8 μs",165.15 μs,2522 B
+LockGate,4,"2,679.8 μs",117.56 μs,2444 B

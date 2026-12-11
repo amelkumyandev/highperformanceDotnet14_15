@@ -1,0 +1,7 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter20-review\final-diagnostics\dump-all\sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e4e729b8     1        80 System.Collections.Generic.Dictionary<System.Int32, OwnedReply>
+7ff8e4e72840 2,048    65,536 OwnedReply
+7ff8e4e731b0     1    97,200 System.Collections.Generic.Dictionary<System.Int32, OwnedReply>+Entry[]
+Total 2,050 objects, 162,816 bytes

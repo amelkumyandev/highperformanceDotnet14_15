@@ -1,0 +1,14 @@
+{
+  "name": "EntityGraph",
+  "rows": 1536,
+  "columns": 7,
+  "sameText": null,
+  "parameters": [
+    {
+      "ParameterName": "@endId",
+      "Type": "Int",
+      "Size": 0,
+      "Value": 256
+    }
+  ]
+}

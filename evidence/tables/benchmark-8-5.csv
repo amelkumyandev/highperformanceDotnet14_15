@@ -1,0 +1,3 @@
+Case,Wall (ms),GC pause (ms),Alloc. MiB,Gen0/1/2
+SmallInteractive,1.266,0.558,16.053,1/0/0
+SmallNoGCRegion,1.547,0.000,16.054,0/0/0

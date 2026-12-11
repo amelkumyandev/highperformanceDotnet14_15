@@ -1,0 +1,4 @@
+Method,Mean,Error,StdDev,Allocated
+PrefetchOneAckEach,71.718 ms,16.7552 ms,27.0566 ms,114.85 KB
+Prefetch32AckEach,9.387 ms,0.7801 ms,1.2373 ms,97.42 KB
+Prefetch32AckEight,9.011 ms,0.5205 ms,0.7790 ms,97.06 KB

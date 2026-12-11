@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      PipelineProbe
+mdToken:         0000000002000008
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter16-review\stage\IoBenchmarks\bin\Release\net11.0\IoBenchmarks.dll
+Parent:    00007ff8e4b047b0
+Module:          00007ff8e4ddd7b8
+Method Table:    00007ff8e4e63678
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4e6a900 04000013        8         HeldPipeRead   No   static 0000026335462dd0 retained

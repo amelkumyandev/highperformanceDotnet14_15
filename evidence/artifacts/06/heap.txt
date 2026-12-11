@@ -1,0 +1,5 @@
+Loading core dump: worker.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffc41a92210     3       104 DeploymentItem[]
+Total 3 objects, 104 bytes

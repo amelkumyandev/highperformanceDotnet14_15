@@ -1,0 +1,6 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter20-review\final-diagnostics\dump-latest32\sample.dmp ...
+Module:      00007ff8e4dcd7b8
+Assembly:    RegressionBenchmarks.dll
+Token:       0000000002000006
+MethodTable: 00007ff8e4df5648
+Name:        RetentionBenchmarks

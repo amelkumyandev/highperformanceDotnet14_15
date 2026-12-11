@@ -1,0 +1,13 @@
+DeploymentWorker | 8 fresh launches per mode | 50,000 measured batches per launch
+Times are medians. First result is the parent round trip. Working set is sampled at readiness.
+
+Mode                 Ready (ms)   First (ms)   Ready WS (MiB)   Warm batch (ms)
+FDD-JIT                  54.639       15.019           21.852            70.324
+SCD-JIT                  56.995       15.447           21.693            70.939
+SCD-R2R                  54.104       13.878           21.537            70.536
+NativeAOT                28.980        0.706            7.473            30.970
+
+FDD-JIT            .NET 11.0.0 build=11.0.26.53018 X64 dynamic-code=True
+SCD-JIT            .NET 11.0.0 build=11.0.26.53018 X64 dynamic-code=True
+SCD-R2R            .NET 11.0.0 build=11.0.26.53018 X64 dynamic-code=True
+NativeAOT          .NET 11.0.0 build=11.0.26.53018 X64 dynamic-code=False

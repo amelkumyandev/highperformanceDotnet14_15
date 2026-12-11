@@ -1,0 +1,9 @@
+Effective GC settings: cap=0; server=False; concurrent=True
+Runtime .NET 11.0.0; X64; ServerGC False
+Available GC bytes: 33197715456
+Completed: 1024/1024; allocation failures: 0; checksum: 261120
+Burst wall ms: 72.050; CPU ms: 62.500
+Burst collections Gen0/Gen1/Gen2: 11/11/11
+End-of-burst working set bytes: 115998720
+Post-collection live estimate bytes: 25415296; fragmented bytes: 2408384; committed bytes: 62300160
+

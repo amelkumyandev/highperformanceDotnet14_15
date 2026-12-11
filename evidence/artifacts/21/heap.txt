@@ -1,0 +1,8 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter21-review\dump-json\sample.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff8e4f7d690     1        32 System.SZGenericArrayEnumerator<WireBuffer>
+7ff8e4e71420     1        56 System.Func<WireBuffer, System.Int32>
+7ff8e4e70830     1       536 WireBuffer[]
+7ff8e4e706b8    64     1,536 WireBuffer
+Total 67 objects, 2,160 bytes

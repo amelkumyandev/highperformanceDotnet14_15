@@ -1,0 +1,22 @@
+Loading core dump: <user-home>\AppData\Local\Temp\hpnet-chapter04\retention-sample.dmp ...
+Class Name:      RetentionSample
+mdToken:         0000000002000009
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter04\net11.0\bin\Release\net11.0\AbstractionBenchmarks.dll
+Parent:    00007ffc19f847b0
+Module:          00007ffc1a25d7b8
+Method Table:    00007ffc1a2cb100
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ffc1a2cb7f8 04000008        8    IPayloadReading[]   No   static 000002662b896120 retained
+Parent:              00007ffc19f847b0
+Module:              00007FFC1A25D7B8
+Name:                RetentionSample
+mdToken:             0000000002000009
+File:                <user-home>\AppData\Local\Temp\hpnet-chapter04\net11.0\bin\Release\net11.0\AbstractionBenchmarks.dll
+AssemblyLoadContext: Default ALC - The managed instance of this context doesn't exist yet.
+BaseSize:            0x18
+Has GC Pointers:     false
+Number of Methods:   6
+Number of IFaces in IFaceMap: 0

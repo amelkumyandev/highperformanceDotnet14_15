@@ -1,0 +1,11 @@
+Trace: server-gen2-off-06.nettrace
+Event order (milliseconds from benchmark begin)
+    0.030  GCSuspendEEStart
+    0.277  GCStart #3 | Depth=2 | Type=NonConcurrentGC | Reason=InducedNotForced
+    9.063  GCStop #3
+    9.072  GCRestartEEStop
+    9.129  Work start (GC.Collect returned)
+   63.507  Work end
+   63.670  Benchmark end
+Server heaps: 4; trace events lost: 0
+Result: wall=63.669800; gc=8.786100; overlap=0.000000; pause=9.042000; windows=1

@@ -1,0 +1,38 @@
+SPAN quote.lookup e8d67660f03241cad3a3cf493fca1f79 e0178e4fe991f177 6a051811ca2515d2 102.3us end=3328.018ms
+SPAN quote.endpoint e8d67660f03241cad3a3cf493fca1f79 6a051811ca2515d2 0cc4f2390bf66fbf 2808.5us end=3328.189ms
+SPAN quote.client e8d67660f03241cad3a3cf493fca1f79 0cc4f2390bf66fbf 0000000000000000 15256.5us end=3331.558ms
+SPAN quote.lookup d3cdeb805fdbd4b915b3960297ed9bc9 ecdcc0cbc39e1ad6 d80af131f381f18a 3.0us end=3338.146ms
+SPAN quote.endpoint d3cdeb805fdbd4b915b3960297ed9bc9 d80af131f381f18a 40eb56ee0aab99c2 127.0us end=3338.354ms
+SPAN quote.client d3cdeb805fdbd4b915b3960297ed9bc9 40eb56ee0aab99c2 0000000000000000 1370.7us end=3338.576ms
+SPAN quote.lookup 3b4fda41bdf43dfa1c984bf2316fa602 f4a22397acd225f3 309c73ab5e1c9f9c 2.5us end=3343.852ms
+SPAN quote.endpoint 3b4fda41bdf43dfa1c984bf2316fa602 309c73ab5e1c9f9c 7825cea23f568707 79.2us end=3343.865ms
+SPAN quote.client 3b4fda41bdf43dfa1c984bf2316fa602 7825cea23f568707 0000000000000000 965.2us end=3344.117ms
+SPAN quote.lookup e400c022e2634b4dcfa041490ec38adb ba20f03d0b28372d f85ce6fa3025c752 1.3us end=3348.274ms
+SPAN quote.endpoint e400c022e2634b4dcfa041490ec38adb f85ce6fa3025c752 1e38e40f4edf2039 49.4us end=3348.284ms
+SPAN quote.client e400c022e2634b4dcfa041490ec38adb 1e38e40f4edf2039 0000000000000000 676.1us end=3348.464ms
+SPAN quote.lookup c91ac99c5f92024459c8e7fc29843ade 9d965a2fe6179715 8afa930fbdd20ccd 7.4us end=3353.304ms
+SPAN quote.endpoint c91ac99c5f92024459c8e7fc29843ade 8afa930fbdd20ccd da39a19bb4986eeb 113.0us end=3353.321ms
+SPAN quote.client c91ac99c5f92024459c8e7fc29843ade da39a19bb4986eeb 0000000000000000 621.2us end=3353.495ms
+SPAN quote.lookup 9806e4397e68947d527d185adcc16d7a 1f0082ce8afb89c2 0f3894c3f6d5604c 2.5us end=3357.219ms
+SPAN quote.endpoint 9806e4397e68947d527d185adcc16d7a 0f3894c3f6d5604c d2ef61c58bc10990 57.3us end=3357.229ms
+SPAN quote.client 9806e4397e68947d527d185adcc16d7a d2ef61c58bc10990 0000000000000000 486.3us end=3357.356ms
+SPAN quote.lookup 261bdb1a12c5a77eab3ab24295f861dd 52d6cc58a1592f77 3bbc377d8ab22bfb 1.1us end=3361.243ms
+SPAN quote.endpoint 261bdb1a12c5a77eab3ab24295f861dd 3bbc377d8ab22bfb 7e694a126a1d8da8 37.9us end=3361.250ms
+SPAN quote.client 261bdb1a12c5a77eab3ab24295f861dd 7e694a126a1d8da8 0000000000000000 472.9us end=3361.410ms
+SPAN quote.lookup 7d984f9b6b30d28721f00e4fb8ec0f81 fb4b02ba8a91a6ff 7fafb9d1d64f24bc 1.5us end=3366.061ms
+SPAN quote.endpoint 7d984f9b6b30d28721f00e4fb8ec0f81 7fafb9d1d64f24bc df63881dc92192bf 41.7us end=3366.073ms
+SPAN quote.client 7d984f9b6b30d28721f00e4fb8ec0f81 df63881dc92192bf 0000000000000000 408.2us end=3366.198ms
+ALLOC ticks=129 weighted-bytes=13741656 System.String
+ALLOC ticks=120 weighted-bytes=12788680 
+ALLOC ticks=27 weighted-bytes=2877336 System.Collections.Generic.KeyValuePair`2[System.String,Microsoft.Extensions.Primitives.StringValues][]
+ALLOC ticks=24 weighted-bytes=2557376 System.Net.Http.Headers.HeaderEntry[]
+ALLOC ticks=23 weighted-bytes=2449496 AsyncStateMachineBox`1[System.Int32,LookupService+<RequestAsync>d__15]
+ALLOC ticks=20 weighted-bytes=2131656 System.Uri
+ALLOC ticks=20 weighted-bytes=2129696 Linked1CancellationTokenSource
+ALLOC ticks=19 weighted-bytes=2025144 System.Threading.TimerQueueTimer
+ALLOC ticks=17 weighted-bytes=1812952 UriInfo
+ALLOC ticks=15 weighted-bytes=1598488 System.Net.Http.HttpResponseMessage
+ALLOC ticks=15 weighted-bytes=1598232 RuntimeAsyncTask`1[System.Net.Http.HttpResponseMessage]
+ALLOC ticks=15 weighted-bytes=1598232 System.Collections.Generic.Dictionary`2[Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceCacheKey,System.Object]
+ALLOC ticks=14 weighted-bytes=1492400 Microsoft.AspNetCore.Http.Features.QueryFeature
+ALLOC ticks=14 weighted-bytes=1491888 ValueTaskSourceContinuation

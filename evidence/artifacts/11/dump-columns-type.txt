@@ -1,0 +1,6 @@
+Loading core dump: columns.dmp ...
+Module:      00007ffc64b4d7b8
+Assembly:    CpuMemoryBenchmarks.dll
+Token:       0000000002000009
+MethodTable: 00007ffc64c165c0
+Name:        LayoutProbe

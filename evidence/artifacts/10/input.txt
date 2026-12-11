@@ -1,0 +1,7 @@
+Loading core dump: deferred.dmp ...
+Name:        Chapter10Reading[]
+MethodTable: 00007ffc6373ba90
+Size:        524312(0x80018) bytes
+Array:       Rank 1, Number of elements 65536, Type VALUETYPE
+Fields:
+None

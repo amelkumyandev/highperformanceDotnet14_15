@@ -1,0 +1,4 @@
+Complete suspension windows from GCSuspendEEStart to GCRestartEEStop.
+Stores: 6.131 ms; 0 GC starts; 0 paired windows
+Collection: 0.303 ms; 1 GC starts; 1 paired windows
+  Window ms (nearest rank): p50 0.285, p95 0.285, max 0.285

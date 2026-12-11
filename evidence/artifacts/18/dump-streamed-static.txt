@@ -1,0 +1,12 @@
+Loading core dump: sample.dmp ...
+Class Name:      ReadLifetimeProbe
+mdToken:         000000000200000D
+File:            <user-home>\AppData\Local\Temp\hpnet-chapter18-review\stage\DataAccessBenchmarks\bin\Release\net11.0\DataAccessBenchmarks.dll
+Parent:    00007ff8e4b147b0
+Module:          00007ff8e4ded7b8
+Method Table:    00007ff8e4e785f8
+Class Attributes:    00100180  Abstract Sealed 
+NumInstanceFields:   0
+NumStaticFields:     1
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff8e4f13918 04000023        8        HeldSummaries   No   static 0000015296e2ec30 retained

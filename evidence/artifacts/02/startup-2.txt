@@ -1,0 +1,9 @@
+.NET 11.0.0
+Parent PID: 32708
+Fresh process 1: 48.979 ms
+Fresh process 2: 43.827 ms
+Fresh process 3: 43.514 ms
+Fresh process 4: 44.969 ms
+Fresh process 5: 44.115 ms
+Warm batch: 50000 calls in 13.964 ms
+Average per warm call: 0.279 us

@@ -1,0 +1,5 @@
+Method,Mean,Error,StdDev,Allocated
+Http2Fresh,"3,957.0 μs",168.83 μs,267.78 μs,83.8 KB
+Http2Reused,121.8 μs,6.33 μs,10.40 μs,12.9 KB
+Http3Fresh,"4,314.4 μs",428.93 μs,655.02 μs,207.74 KB
+Http3Reused,453.7 μs,52.22 μs,85.80 μs,16.66 KB

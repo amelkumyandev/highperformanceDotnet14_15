@@ -1,0 +1,7 @@
+Method,Cells,Mean,StdDev,Allocated
+Owned,"1,024",44.20 ns,0.711 ns,1048 B
+Pooled,"1,024",34.68 ns,2.522 ns,0 B
+PooledCleared,"1,024",39.34 ns,2.064 ns,0 B
+Owned,"65,536","2,879.71 ns",239.439 ns,65560 B
+Pooled,"65,536","1,115.83 ns",105.765 ns,0 B
+PooledCleared,"65,536","1,950.80 ns",270.714 ns,0 B

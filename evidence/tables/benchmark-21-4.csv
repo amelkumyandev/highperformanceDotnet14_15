@@ -1,0 +1,5 @@
+Method,Bytes,Mean,StdDev,Allocated
+ManualDelimiterScan,128,106.192 ns,9.6276 ns,0 B
+LibraryDelimiterSearch,128,3.741 ns,0.6230 ns,0 B
+ManualDelimiterScan,16384,"5,893.217 ns","1,063.1008 ns",0 B
+LibraryDelimiterSearch,16384,174.189 ns,27.5576 ns,0 B

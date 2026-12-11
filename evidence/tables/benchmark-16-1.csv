@@ -1,0 +1,5 @@
+Method,Chunk bytes,Mean,StdDev,Allocated
+FlattenRead,1024,243.9 μs,22.10 μs,144.4 KB
+BorrowSegments,1024,215.2 μs,24.48 μs,15.98 KB
+FlattenRead,16384,240.3 μs,15.87 μs,130.78 KB
+BorrowSegments,16384,182.1 μs,13.12 μs,2.04 KB

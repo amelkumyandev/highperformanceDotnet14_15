@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+ExclusiveReads,129.20 μs,9.770 μs,10.45 μs,2.2 KB
+SharedReads,61.28 μs,22.527 μs,24.10 μs,2.23 KB

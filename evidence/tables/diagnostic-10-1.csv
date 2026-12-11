@@ -1,0 +1,4 @@
+Mode,Object,Elements,Bytes,Reachable via
+Deferred,Iterator,,56,Static root
+Deferred,Chapter10Reading[],"65,536","524,312",Iterator field
+Materialized,Int32[],"16,384","65,560",Static root

@@ -1,0 +1,3 @@
+Method,Mean,Error,StdDev,Allocated
+TaggedStruct,528.5 ns,9.80 ns,16.11 ns,0 B
+UnionCases,615.6 ns,14.78 ns,23.44 ns,6144 B

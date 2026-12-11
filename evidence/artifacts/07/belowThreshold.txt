@@ -1,0 +1,9 @@
+Loading core dump: pinning.dmp ...
+Name:        Chapter07Cell[]
+MethodTable: 00007ffc4d68d7c8
+Size:        84024(0x14838) bytes
+Array:       Rank 1, Number of elements 84000, Type VALUETYPE
+Fields:
+None
+Address          Heap   Segment          Generation Allocated               Committed               Reserved               
+0220f983e9f0     0      022084d56308     1          220f9800028-220f98541d8 220f9800000-220f9864000 220f9864000-220f9c00000

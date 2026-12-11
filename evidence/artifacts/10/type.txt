@@ -1,0 +1,6 @@
+Loading core dump: deferred.dmp ...
+Module:      00007ffc636cd7b8
+Assembly:    LinqBenchmarks.dll
+Token:       0000000002000008
+MethodTable: 00007ffc63739840
+Name:        PipelineProbe
