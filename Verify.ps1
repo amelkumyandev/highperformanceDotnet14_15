@@ -158,6 +158,7 @@ try {
         $studyPath = Join-Path $PSScriptRoot 'src/recipes/Chapter08/OffHeapStudy'
         $bookRoot, $bookRootX64, $bookPath = $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:PATH
         $bookRollForward = $env:DOTNET_ROLL_FORWARD
+        $oldSeeds, $oldOperations = $env:DIFFERENTIAL_SEEDS, $env:DIFFERENTIAL_OPERATIONS
         Push-Location -LiteralPath $studyPath
         try {
             $env:DOTNET_ROOT = $studySdk
@@ -175,10 +176,14 @@ try {
             $solution = 'ManagedVsOffHeap.sln'
             $null = Invoke-Checked '08-off-heap-restore' $studyExe @('restore',$solution,'--locked-mode')
             $null = Invoke-Checked '08-off-heap-build' $studyExe @('build',$solution,'-c','Release','--no-restore')
+            # Match the published differential verification campaign.
+            $env:DIFFERENTIAL_SEEDS = '50'
+            $env:DIFFERENTIAL_OPERATIONS = '20000'
             $null = Invoke-Checked '08-off-heap-study' $studyExe @('test',$solution,'-c','Release','--no-build','--no-restore')
         } finally {
             $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:PATH = $bookRoot, $bookRootX64, $bookPath
             $env:DOTNET_ROLL_FORWARD = $bookRollForward
+            $env:DIFFERENTIAL_SEEDS, $env:DIFFERENTIAL_OPERATIONS = $oldSeeds, $oldOperations
             Pop-Location
         }
     } $studySkip

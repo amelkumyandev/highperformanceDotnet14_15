@@ -20,6 +20,8 @@ dotnet build ManagedVsOffHeap.sln -c Release --no-restore
 dotnet test ManagedVsOffHeap.sln -c Release --no-build --no-restore
 ```
 
+The root verifier runs the same test suite with the archived differential settings of 50 seeds and 20,000 operations per seed. The standalone test command uses the upstream defaults of 100 seeds and 100,000 operations per seed.
+
 ## Reproduce the workload
 
 Run the original hot-read and mutation benchmarks after the Release build. The capacity command matches the archived five paired runs per tier. Each child has a ten-second measured window after preload and a 20,000-operation warm-up. The admission check can reject a tier before allocation if the host lacks headroom. [Microsoft's GC fundamentals](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals)
