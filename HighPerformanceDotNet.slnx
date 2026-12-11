@@ -1,6 +1,18 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/recipes/" />
+  <Folder Name="/src/recipes/Introduction/">
+    <Project Path="src/recipes/Introduction/net10.0/PipeJson/PipeJson.csproj" />
+    <Project Path="src/recipes/Introduction/net10.0/LeftJoin/LeftJoin.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/RuntimeAsync/RuntimeAsync.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/JsonLines/JsonLines.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/FullJoin/FullJoin.csproj" />
+    <Project Path="src/recipes/Introduction/net10.0/SpanExtension/SpanExtension.csproj" />
+    <Project Path="src/recipes/Introduction/net10.0/FieldNull/FieldNull.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/CollectionArguments/CollectionArguments.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/Union/Union.csproj" />
+    <Project Path="src/recipes/Introduction/net11.0/MemorySafety/MemorySafety.csproj" />
+  </Folder>
   <Folder Name="/src/recipes/Chapter01/">
     <Project Path="src/recipes/Chapter01/OperatingBudget/OperatingBudget.csproj" />
     <Project Path="src/recipes/Chapter01/QueueModel/QueueModel.csproj" />

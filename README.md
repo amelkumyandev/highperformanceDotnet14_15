@@ -2,7 +2,9 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. Both sets use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. The projects use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
+
+The [ten introduction listings](src/recipes/Introduction/README.md) include runnable source, the exact .NET and C# settings, and expected output for each example.
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
 The [community talk comparisons](REPRODUCE.md#replay-the-community-talk-comparisons) cover inlining, array windows, transient records, large shared rentals, and sequential field order.
