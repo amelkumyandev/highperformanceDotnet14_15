@@ -63,6 +63,7 @@
   </Folder>
   <Folder Name="/src/recipes/Chapter14/">
     <Project Path="src/recipes/Chapter14/ConcurrencyBenchmarks/ConcurrencyBenchmarks.csproj" />
+    <Project Path="src/recipes/Chapter14/WorkloadComparison/WorkloadComparison.csproj" />
   </Folder>
   <Folder Name="/src/recipes/Chapter15/">
     <Project Path="src/recipes/Chapter15/InteropBenchmarks/InteropBenchmarks.csproj" />

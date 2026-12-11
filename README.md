@@ -381,6 +381,8 @@ gcroot -nostacks SLOTS_ARRAY_ADDRESS
 
 ## Chapter 14. Coordinate Concurrency Under Load
 
+The [concurrency and parallelism comparison](src/recipes/Chapter14/WorkloadComparison/README.md) runs real loopback HTTP and a fetch-and-compress pipeline. It includes the output verifier, BenchmarkDotNet jobs, and an instrumented pass for latency, CPU time, and in-flight counts.
+
 `ConcurrencyBenchmarks` compares matching reservation operations protected by Monitor and `System.Threading.Lock`. The queue benchmark delivers the same 16,384 values in FIFO order using an unbounded channel or a bounded channel in Wait mode. The verifier exercises immediate rejection, all three drop modes, cancellation, and faulted completion. Use SDK 11.0.100 and runtime 11.0.0 for all reservation and queue cases.
 
 ```powershell

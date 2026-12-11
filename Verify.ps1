@@ -198,6 +198,7 @@ try {
     Invoke-Recipe '13-parallel' 13 ParallelBenchmarks @('--verify')
     Invoke-Recipe '14-channels-and-locks' 14 ConcurrencyBenchmarks @('--verify')
     Invoke-Recipe '14-synchronization' 14 ConcurrencyBenchmarks @('--verify-primitives')
+    Invoke-Recipe '14-workload-comparison' 14 WorkloadComparison @('--verify') 'VERIFIED Staged8Io4Cpu items=96'
     Invoke-Recipe '15-interop' 15 InteropBenchmarks @('--verify') '' $nativeSkip
     Invoke-Recipe '16-io' 16 IoBenchmarks @('--verify')
     Invoke-Recipe '17-burst' 17 RequestBenchmarks @('--verify-burst')
