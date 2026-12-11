@@ -2562,6 +2562,115 @@
         "evidence/artifacts/17/recovery-2.txt"
       ],
       "interpretation": "Separate warm-burst diagnostics by pool budget."
+    },
+    {
+      "id": "benchmark-8-7",
+      "label": "Benchmark Result Table 8-7",
+      "title": "Hot cache reads for nine payload sizes",
+      "recipeRevision": "6f6c024124d0f39ca6935e467e46f5e35c82fcb7",
+      "sourceRepository": "https://github.com/amelkumyandev/off-heap-memory",
+      "record": "evidence/tables/benchmark-8-7.csv",
+      "inputs": [
+        "evidence/artifacts/off-heap/archived-hot-reads.csv",
+        "evidence/artifacts/off-heap/source-provenance.json"
+      ],
+      "interpretation": "Pair ManagedGc and OffHeap rows by PayloadBytes. Read Mean and Allocated from the BenchmarkDotNet export for the DefaultJob Workstation GC run. The export reports managed allocation.",
+      "sdk": "10.0.300",
+      "targetFramework": "net10.0",
+      "language": "C# 14",
+      "runtime": ".NET 10.0.8",
+      "runtimeBuild": "10.0.826.23019",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "benchmark-8-8",
+      "label": "Benchmark Result Table 8-8",
+      "title": "Five paired core-harness runs per executed tier",
+      "recipeRevision": "6f6c024124d0f39ca6935e467e46f5e35c82fcb7",
+      "sourceRepository": "https://github.com/amelkumyandev/off-heap-memory",
+      "record": "evidence/tables/benchmark-8-8.csv",
+      "inputs": [
+        "evidence/artifacts/off-heap/original-1gib-children.json",
+        "evidence/artifacts/off-heap/original-1gib-order.json",
+        "evidence/artifacts/off-heap/original-1gib-plan.json",
+        "evidence/artifacts/off-heap/original-1gib-admission.json",
+        "evidence/artifacts/off-heap/original-5gib-children.json",
+        "evidence/artifacts/off-heap/original-5gib-order.json",
+        "evidence/artifacts/off-heap/original-5gib-plan.json",
+        "evidence/artifacts/off-heap/original-5gib-admission.json",
+        "evidence/artifacts/off-heap/replay-1gib-children.json",
+        "evidence/artifacts/off-heap/replay-1gib-order.json",
+        "evidence/artifacts/off-heap/replay-1gib-plan.json",
+        "evidence/artifacts/off-heap/replay-1gib-admission.json",
+        "evidence/artifacts/off-heap/replay-5gib-admission.json",
+        "evidence/artifacts/off-heap/source-provenance.json"
+      ],
+      "interpretation": "Match by Repetition within each campaign and tier. Show median operations/s by engine and count pair winners. The median paired change uses (off-heap / managed) − 1 for each pair. The replay rejected the 5 GiB tier.",
+      "sdk": "10.0.300",
+      "targetFramework": "net10.0",
+      "language": "C# 14",
+      "runtime": ".NET 10.0.8",
+      "runtimeBuild": "10.0.826.23019",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "diagnostic-8-1",
+      "label": "Diagnostic Result Table 8-1",
+      "title": "Post-workload memory and preload duration",
+      "recipeRevision": "6f6c024124d0f39ca6935e467e46f5e35c82fcb7",
+      "sourceRepository": "https://github.com/amelkumyandev/off-heap-memory",
+      "record": "evidence/tables/diagnostic-8-1.csv",
+      "inputs": [
+        "evidence/artifacts/off-heap/original-1gib-children.json",
+        "evidence/artifacts/off-heap/original-5gib-children.json",
+        "evidence/artifacts/off-heap/replay-1gib-children.json"
+      ],
+      "interpretation": "Use the median of the five children per engine and tier. Convert each byte measure using 1 GiB = 2³⁰ bytes. ManagedHeapBytes reports the last GC snapshot. WorkingSetAfterBytes and PrivateBytesAfter use process metrics.",
+      "sdk": "10.0.300",
+      "targetFramework": "net10.0",
+      "language": "C# 14",
+      "runtime": ".NET 10.0.8",
+      "runtimeBuild": "10.0.826.23019",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-8-9",
+      "label": "Figure 8-9",
+      "title": "Original paired throughput at the admitted tiers",
+      "recipeRevision": "6f6c024124d0f39ca6935e467e46f5e35c82fcb7",
+      "sourceRepository": "https://github.com/amelkumyandev/off-heap-memory",
+      "record": "evidence/artifacts/off-heap/original-paired-throughput.png",
+      "inputs": [
+        "evidence/artifacts/off-heap/original-1gib-children.json",
+        "evidence/artifacts/off-heap/original-1gib-order.json",
+        "evidence/artifacts/off-heap/original-5gib-children.json",
+        "evidence/artifacts/off-heap/original-5gib-order.json"
+      ],
+      "interpretation": "Original study graphic. Within each repetition both modes use the same logical dataset and seed. Bars show each measured child.",
+      "sdk": "10.0.300",
+      "targetFramework": "net10.0",
+      "language": "C# 14",
+      "runtime": ".NET 10.0.8",
+      "runtimeBuild": "10.0.826.23019",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-8-10",
+      "label": "Figure 8-10",
+      "title": "Original 5 GiB post-workload memory accounting",
+      "recipeRevision": "6f6c024124d0f39ca6935e467e46f5e35c82fcb7",
+      "sourceRepository": "https://github.com/amelkumyandev/off-heap-memory",
+      "record": "evidence/artifacts/off-heap/original-5gib-memory.png",
+      "inputs": [
+        "evidence/artifacts/off-heap/original-5gib-children.json"
+      ],
+      "interpretation": "Original study graphic. Each group shows a different accounting boundary, aggregated as the median of five processes for each engine.",
+      "sdk": "10.0.300",
+      "targetFramework": "net10.0",
+      "language": "C# 14",
+      "runtime": ".NET 10.0.8",
+      "runtimeBuild": "10.0.826.23019",
+      "platform": "Windows x64"
     }
   ],
   "artifacts": {
@@ -4141,6 +4250,66 @@
     },
     "evidence/artifacts/17/recovery-2.txt": {
       "sha256": "0dab2254599c3aa7babe3e094daee8e788e4ce560dd184ac0950934d7a957bf6"
+    },
+    "evidence/tables/benchmark-8-7.csv": {
+      "sha256": "7466776b5762b2d293a584e02c2789a6bd029e7e8768ebcf9800f8ad4f8bbd8d"
+    },
+    "evidence/artifacts/off-heap/archived-hot-reads.csv": {
+      "sha256": "4a38ca4876b6424fc61f970c4a26f0b8df71d8e70599d4edf6e12a7ff4094453"
+    },
+    "evidence/artifacts/off-heap/source-provenance.json": {
+      "sha256": "27abab90c31de96adf8c89e750ead9acb3c9e357d79587390ffaf469c608a950"
+    },
+    "evidence/tables/benchmark-8-8.csv": {
+      "sha256": "b0f94d446ac729fc8abcf64739fe70be17a4a0754732e8d20a8604727316185d"
+    },
+    "evidence/artifacts/off-heap/original-1gib-children.json": {
+      "sha256": "4dc5654912c042250530b5403b89f9db84be20ae77e62b17d2c29bfd155c0e19"
+    },
+    "evidence/artifacts/off-heap/original-1gib-order.json": {
+      "sha256": "dbbca21f367631cdc5bb97e0df7e6a4b6926744dda273156c35dd253b3c4ebca"
+    },
+    "evidence/artifacts/off-heap/original-1gib-plan.json": {
+      "sha256": "9bc8d4bdd257695198957bdccf6568d99d0137467d0df199d2177a7fe847487e"
+    },
+    "evidence/artifacts/off-heap/original-1gib-admission.json": {
+      "sha256": "fb8c805d2f77513de7381be549b3b3296b4c2c5225e2e800248e4baf7b9f9e45"
+    },
+    "evidence/artifacts/off-heap/original-5gib-children.json": {
+      "sha256": "0e64e0eb03052f652b5252c064d055802a1feeb2739feb25c4bb8aca7e97e4be"
+    },
+    "evidence/artifacts/off-heap/original-5gib-order.json": {
+      "sha256": "a4649b901799359552d23f8ca2f453870cbd59f104d75d8c70ed6d9fed3123bc"
+    },
+    "evidence/artifacts/off-heap/original-5gib-plan.json": {
+      "sha256": "d0c1a29d671a687b3ec8676b9d963ac1bca16b5dae4b162e2c022fa13a4f90d0"
+    },
+    "evidence/artifacts/off-heap/original-5gib-admission.json": {
+      "sha256": "d6943c5794582225798f65c6ad93ff0c9b45c71438fbf261e8b8a25d2eb044f4"
+    },
+    "evidence/artifacts/off-heap/replay-1gib-children.json": {
+      "sha256": "e04fc79a686786a31118d9d8c0556744ab3197cddaa469b09bdd779247adeb14"
+    },
+    "evidence/artifacts/off-heap/replay-1gib-order.json": {
+      "sha256": "dbbca21f367631cdc5bb97e0df7e6a4b6926744dda273156c35dd253b3c4ebca"
+    },
+    "evidence/artifacts/off-heap/replay-1gib-plan.json": {
+      "sha256": "9bc8d4bdd257695198957bdccf6568d99d0137467d0df199d2177a7fe847487e"
+    },
+    "evidence/artifacts/off-heap/replay-1gib-admission.json": {
+      "sha256": "e7acaf2d51b815708ac15ed6a8f9ee28bd4e02cdc2764b4d42d056f8ebd62c70"
+    },
+    "evidence/artifacts/off-heap/replay-5gib-admission.json": {
+      "sha256": "50052251a22464997532fdc0f899ff864ec3c24f90765797f363aed0f96a033c"
+    },
+    "evidence/tables/diagnostic-8-1.csv": {
+      "sha256": "669883d79108eff3cfc1b0784d19a4c8d5bb7f4dc4663e5c21956fc34423706d"
+    },
+    "evidence/artifacts/off-heap/original-paired-throughput.png": {
+      "sha256": "5303936f9104ae39c7e3002f24c088fc9ea3b095dc2a65d20e1866fb712c58c9"
+    },
+    "evidence/artifacts/off-heap/original-5gib-memory.png": {
+      "sha256": "b69e48524c87b7b58f378fd464dce3de8b835e879d81c9c7a8561840e98155a4"
     }
   }
 }

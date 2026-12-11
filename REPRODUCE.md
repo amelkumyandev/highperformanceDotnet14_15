@@ -4,6 +4,8 @@ Start with the chapter and the result label. The links below open the reproducti
 
 Use the [evidence index](EVIDENCE.md) to locate the book's recorded table, figure, or diagnostic inputs. For an end-to-end check of the current checkout, run [the repository verifier](README.md).
 
+Chapter 8.6 uses the [original .NET 10 cache study toolchain](src/recipes/Chapter08/OffHeapStudy/README.md). Its comparison and reproduction use SDK 10.0.300 and runtime 10.0.8.
+
 ## Install and pin the toolchain
 
 Use PowerShell 7 on Windows x64 for the worked example. Install Git and allow the .NET CLI to restore the published packages. Start with a new run directory. The pinned SDK supplies both .NET 11.0.0 shared frameworks used by the example. [Microsoft's .NET install-script reference](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) · [SDK selection with global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)

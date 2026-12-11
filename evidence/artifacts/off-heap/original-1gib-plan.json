@@ -1,0 +1,24 @@
+{
+  "SchemaVersion": 1,
+  "PayloadProfile": "capacity-fixed-1k",
+  "DatasetMiB": 1024,
+  "LogicalDatasetBytes": 1073741824,
+  "PageBytes": 2097152,
+  "CacheByteBudget": 1073741824,
+  "PreloadRecordCount": 1048576,
+  "PayloadSizesBytes": [
+    1024
+  ],
+  "PayloadLayout": [
+    {
+      "PayloadBytes": 1024,
+      "AllocationBytes": 1024,
+      "RecordCount": 1048576
+    }
+  ],
+  "ExpectedLiveBytes": 1073741824,
+  "ExpectedReservedBytes": 1073741824,
+  "EstimatedControlBytes": 402653184,
+  "EstimatedControlBytesPerRecord": 384,
+  "EstimatedEngineFootprintBytes": 1476395008
+}

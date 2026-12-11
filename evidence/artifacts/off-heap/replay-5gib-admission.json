@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "capturedUtc": "2026-12-11T11:39:54.8155324+00:00",
+  "decision": "NOT_ADMITTED",
+  "statusIfNotAdmitted": "NOT_RUN_INSUFFICIENT_CAPACITY",
+  "reasonCodes": [
+    "PHYSICAL_AVAILABLE_LIMIT"
+  ],
+  "logicalDatasetBytes": 5368709120,
+  "preloadRecordCount": 5242880,
+  "expectedReservedBytes": 5368709120,
+  "estimatedControlBytes": 2013265920,
+  "estimatedEngineFootprintBytes": 7381975040,
+  "physicalHeadroomPercent": 25.0,
+  "minimumPhysicalHeadroomBytes": 4294967296,
+  "requiredPhysicalHeadroomBytes": 4294967296,
+  "requiredPhysicalAvailableBytes": 11676942336,
+  "physicalTotalBytes": 33197715456,
+  "physicalAvailableBytes": 10442670080,
+  "commitHeadroomPercent": 10.0,
+  "minimumCommitHeadroomBytes": 2147483648,
+  "requiredCommitHeadroomBytes": 2147483648,
+  "requiredCommitAvailableBytes": 9529458688,
+  "commitLimitBytes": 54672551936,
+  "commitAvailableBytes": 28483227648
+}

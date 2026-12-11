@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Shared\Storage.Abstractions\Storage.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\src\Shared\NativeMemory.Core\NativeMemory.Core.csproj" />
+    <ProjectReference Include="..\..\..\src\BinaryTtlCache\Contracts\BinaryTtlCache.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\src\BinaryTtlCache\ManagedGc\BinaryTtlCache.ManagedGc.csproj" />
+    <ProjectReference Include="..\..\..\src\BinaryTtlCache\OffHeap\BinaryTtlCache.OffHeap.csproj" />
+  </ItemGroup>
+</Project>

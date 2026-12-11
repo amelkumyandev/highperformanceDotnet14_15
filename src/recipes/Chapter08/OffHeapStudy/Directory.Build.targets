@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="EnforceUnsafeProjectAllowList" BeforeTargets="CoreCompile" Condition="'$(AllowUnsafeBlocks)' == 'true'">
+    <PropertyGroup>
+      <_UnsafeAllowed Condition="'$(MSBuildProjectName)' == 'NativeMemory.Core' or '$(MSBuildProjectName)' == 'BinaryTtlCache.OffHeap' or '$(MSBuildProjectName)' == 'NativeSafety.Tests'">true</_UnsafeAllowed>
+    </PropertyGroup>
+    <Error Condition="'$(_UnsafeAllowed)' != 'true'" Text="AllowUnsafeBlocks is not permitted for $(MSBuildProjectName)." />
+  </Target>
+</Project>

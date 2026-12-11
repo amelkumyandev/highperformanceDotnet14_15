@@ -1,0 +1,42 @@
+[
+  {
+    "Repetition": 0,
+    "Mode": "managed-gc"
+  },
+  {
+    "Repetition": 0,
+    "Mode": "off-heap"
+  },
+  {
+    "Repetition": 1,
+    "Mode": "off-heap"
+  },
+  {
+    "Repetition": 1,
+    "Mode": "managed-gc"
+  },
+  {
+    "Repetition": 2,
+    "Mode": "off-heap"
+  },
+  {
+    "Repetition": 2,
+    "Mode": "managed-gc"
+  },
+  {
+    "Repetition": 3,
+    "Mode": "off-heap"
+  },
+  {
+    "Repetition": 3,
+    "Mode": "managed-gc"
+  },
+  {
+    "Repetition": 4,
+    "Mode": "managed-gc"
+  },
+  {
+    "Repetition": 4,
+    "Mode": "off-heap"
+  }
+]

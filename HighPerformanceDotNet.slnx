@@ -72,4 +72,20 @@
   <Folder Name="/src/recipes/Chapter21/">
     <Project Path="src/recipes/Chapter21/CaseStudyBenchmarks/CaseStudyBenchmarks.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/Chapter08/Off-Heap Study (.NET 10)/">
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/benchmarks/ManagedVsOffHeap.Benchmarks/ManagedVsOffHeap.Benchmarks.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/load/ManagedVsOffHeap.CoreLoadHarness/ManagedVsOffHeap.CoreLoadHarness.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/load/ManagedVsOffHeap.LoadTests/ManagedVsOffHeap.LoadTests.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/src/BinaryTtlCache/Contracts/BinaryTtlCache.Contracts.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/src/BinaryTtlCache/ManagedGc/BinaryTtlCache.ManagedGc.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/src/BinaryTtlCache/OffHeap/BinaryTtlCache.OffHeap.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/src/Shared/NativeMemory.Core/NativeMemory.Core.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/src/Shared/Storage.Abstractions/Storage.Abstractions.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/BinaryTtlCache/BinaryTtlCache.Tests/BinaryTtlCache.Tests.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/Integration/Concurrency.Coyote/Concurrency.Coyote.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/Integration/Differential.Tests/Differential.Tests.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/Integration/NativeSafety.Tests/NativeSafety.Tests.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/Integration/Soak.Tests/Soak.Tests.csproj" />
+    <Project Path="src/recipes/Chapter08/OffHeapStudy/tests/Shared/Storage.ContractTests/Storage.ContractTests.csproj" />
+  </Folder>
 </Solution>

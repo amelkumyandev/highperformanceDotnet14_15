@@ -186,3 +186,72 @@ Archived inputs
 Capture SHA-256
 
 - `server-gen2-on-06.nettrace` `65bc334e4bf1e426d2455243fa8bf51c64aa599e277f821d92c31c289a2e02d0`
+
+## Benchmark Result Table 8-7
+
+Hot cache reads for nine payload sizes.
+
+Pair ManagedGc and OffHeap rows by PayloadBytes. Read Mean and Allocated from the BenchmarkDotNet export for the DefaultJob Workstation GC run. The export reports managed allocation. [Exhibit or displayed values](../tables/benchmark-8-7.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+
+Archived inputs
+
+- [archived-hot-reads.csv](../artifacts/off-heap/archived-hot-reads.csv)
+- [source-provenance.json](../artifacts/off-heap/source-provenance.json)
+
+## Benchmark Result Table 8-8
+
+Five paired core-harness runs per executed tier.
+
+Match by Repetition within each campaign and tier. Show median operations/s by engine and count pair winners. The median paired change uses (off-heap / managed) − 1 for each pair. The replay rejected the 5 GiB tier. [Exhibit or displayed values](../tables/benchmark-8-8.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+
+Archived inputs
+
+- [original-1gib-children.json](../artifacts/off-heap/original-1gib-children.json)
+- [original-1gib-order.json](../artifacts/off-heap/original-1gib-order.json)
+- [original-1gib-plan.json](../artifacts/off-heap/original-1gib-plan.json)
+- [original-1gib-admission.json](../artifacts/off-heap/original-1gib-admission.json)
+- [original-5gib-children.json](../artifacts/off-heap/original-5gib-children.json)
+- [original-5gib-order.json](../artifacts/off-heap/original-5gib-order.json)
+- [original-5gib-plan.json](../artifacts/off-heap/original-5gib-plan.json)
+- [original-5gib-admission.json](../artifacts/off-heap/original-5gib-admission.json)
+- [replay-1gib-children.json](../artifacts/off-heap/replay-1gib-children.json)
+- [replay-1gib-order.json](../artifacts/off-heap/replay-1gib-order.json)
+- [replay-1gib-plan.json](../artifacts/off-heap/replay-1gib-plan.json)
+- [replay-1gib-admission.json](../artifacts/off-heap/replay-1gib-admission.json)
+- [replay-5gib-admission.json](../artifacts/off-heap/replay-5gib-admission.json)
+- [source-provenance.json](../artifacts/off-heap/source-provenance.json)
+
+## Diagnostic Result Table 8-1
+
+Post-workload memory and preload duration.
+
+Use the median of the five children per engine and tier. Convert each byte measure using 1 GiB = 2³⁰ bytes. ManagedHeapBytes reports the last GC snapshot. WorkingSetAfterBytes and PrivateBytesAfter use process metrics. [Exhibit or displayed values](../tables/diagnostic-8-1.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+
+Archived inputs
+
+- [original-1gib-children.json](../artifacts/off-heap/original-1gib-children.json)
+- [original-5gib-children.json](../artifacts/off-heap/original-5gib-children.json)
+- [replay-1gib-children.json](../artifacts/off-heap/replay-1gib-children.json)
+
+## Figure 8-9
+
+Original paired throughput at the admitted tiers.
+
+Original study graphic. Within each repetition both modes use the same logical dataset and seed. Bars show each measured child. [Exhibit or displayed values](../artifacts/off-heap/original-paired-throughput.png) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+
+Archived inputs
+
+- [original-1gib-children.json](../artifacts/off-heap/original-1gib-children.json)
+- [original-1gib-order.json](../artifacts/off-heap/original-1gib-order.json)
+- [original-5gib-children.json](../artifacts/off-heap/original-5gib-children.json)
+- [original-5gib-order.json](../artifacts/off-heap/original-5gib-order.json)
+
+## Figure 8-10
+
+Original 5 GiB post-workload memory accounting.
+
+Original study graphic. Each group shows a different accounting boundary, aggregated as the median of five processes for each engine. [Exhibit or displayed values](../artifacts/off-heap/original-5gib-memory.png) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+
+Archived inputs
+
+- [original-5gib-children.json](../artifacts/off-heap/original-5gib-children.json)

@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param(
     [string]$DotNet = 'dotnet',
+    [string]$OffHeapDotNet,
     [string]$Output = (Join-Path ([IO.Path]::GetTempPath()) ('hpnet-verify-' + [guid]::NewGuid().ToString('N'))),
     [switch]$RequireAll,
     [switch]$BenchmarkSmoke
@@ -143,6 +144,44 @@ try {
     Invoke-Recipe '08-heap-budget' 08 MemoryPressureLab @('--ceiling') 'Completed: 1024/1024'
     Invoke-Recipe '08-pooling' 08 PoolingBenchmarks @('--verify')
     Invoke-Recipe '08-reference-stores' 08 MemoryPressureLab @('--stores','young')
+    $studyExe = if ($OffHeapDotNet) {
+        (Get-Command $OffHeapDotNet -CommandType Application | Select-Object -First 1).Source
+    } else {
+        $dotnetExe
+    }
+    $studySdk = Split-Path -Parent $studyExe
+    $studyCore = Join-Path $studySdk 'shared/Microsoft.NETCore.App/10.0.8/System.Private.CoreLib.dll'
+    $studySkip = if (!$OffHeapDotNet -and !(Test-Path -LiteralPath $studyCore)) {
+        'Use -OffHeapDotNet with the original study SDK 10.0.300 to run the .NET 10 test suite.'
+    }
+    Invoke-Check '08-off-heap-study' {
+        $studyPath = Join-Path $PSScriptRoot 'src/recipes/Chapter08/OffHeapStudy'
+        $bookRoot, $bookRootX64, $bookPath = $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:PATH
+        $bookRollForward = $env:DOTNET_ROLL_FORWARD
+        Push-Location -LiteralPath $studyPath
+        try {
+            $env:DOTNET_ROOT = $studySdk
+            $env:DOTNET_ROOT_X64 = $studySdk
+            $env:PATH = "$studySdk$([IO.Path]::PathSeparator)$bookPath"
+            $env:DOTNET_ROLL_FORWARD = 'LatestPatch'
+            $studyRuntimes = @(& $studyExe --list-runtimes)
+            $runtimeLanes = @($studyRuntimes | Where-Object { $_ -match '^Microsoft\.(NETCore|AspNetCore)\.App 10\.0\.' })
+            if ((& $studyExe --version) -ne '10.0.300' -or
+                !(Test-Path -LiteralPath $studyCore) -or
+                (Get-Item -LiteralPath $studyCore).VersionInfo.FileVersion -ne '10.0.826.23019' -or
+                $runtimeLanes.Count -ne 2 -or ($runtimeLanes | Where-Object { $_ -notmatch ' 10\.0\.8 ' })) {
+                throw 'Use an isolated SDK 10.0.300 installation with .NET and ASP.NET Core runtime 10.0.8.'
+            }
+            $solution = 'ManagedVsOffHeap.sln'
+            $null = Invoke-Checked '08-off-heap-restore' $studyExe @('restore',$solution,'--locked-mode')
+            $null = Invoke-Checked '08-off-heap-build' $studyExe @('build',$solution,'-c','Release','--no-restore')
+            $null = Invoke-Checked '08-off-heap-study' $studyExe @('test',$solution,'-c','Release','--no-build','--no-restore')
+        } finally {
+            $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:PATH = $bookRoot, $bookRootX64, $bookPath
+            $env:DOTNET_ROLL_FORWARD = $bookRollForward
+            Pop-Location
+        }
+    } $studySkip
     Invoke-Recipe '09-collections' 09 CollectionBenchmarks @('--verify')
     Invoke-Recipe '09-concurrent-collections' 09 CollectionBenchmarks @('--verify-concurrent')
     Invoke-Recipe '10-linq' 10 LinqBenchmarks @('--verify')

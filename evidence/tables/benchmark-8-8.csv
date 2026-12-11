@@ -1,0 +1,4 @@
+Campaign,Tier,Managed ops/s,Off-heap ops/s,Pair wins (M/N),Paired median
+Original,1 GiB,"1,894,945","1,631,086",5 / 0,-11.2%
+Original,5 GiB,"1,331,670","1,351,775",4 / 1,-4.2%
+Replay,1 GiB,"1,529,349","1,423,757",5 / 0,-8.1%

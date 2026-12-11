@@ -2,7 +2,7 @@
 
 Companion projects for *High Performance .NET: Recipes and Thoughts for .NET 10, 11, and C# 14, 15* by Armen Melkumyan.
 
-Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The root `global.json` pins the SDK and disables SDK roll-forward. All 29 projects target net11.0 and restore against checked-in NuGet lock files. The projects request runtime 11.0.0 with runtime roll-forward disabled. The verifier checks build 11.0.26.53018. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
+Open `HighPerformanceDotNet.slnx` in your IDE or build the full solution with SDK 11.0.100. The 29 main recipe projects target net11.0 and request runtime 11.0.0. The 14 imported projects for Chapter 8's off-heap study target net10.0 and keep the original C# 14 settings. Both sets use checked-in NuGet lock files. [SDK selection](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) · [NuGet lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [Runtime selection](https://learn.microsoft.com/en-us/dotnet/core/versions/selection)
 
 Use the [reproduction guide](REPRODUCE.md) for the pinned toolchain, benchmark and heap commands, and the chapter-by-chapter command index.
 Use the [artifact walkthrough](READ-ARTIFACTS.md) to read the GC timeline, request trace, heap, and SQL plan examples.
@@ -13,7 +13,7 @@ The [GC, representation, and threading comparisons](#gc-representation-and-threa
 pwsh -NoProfile -File ./Verify.ps1
 ```
 
-On Windows x64, the verifier uses PowerShell 7, runs a locked restore and Release build, then checks the recipes and evidence hashes. The report records passes, failures, and missing prerequisites for local SQL Server, RabbitMQ, Visual C++, and QUIC. It records a real pinning trace using the tool version pinned in `.config/dotnet-tools.json`. Run with `-RequireAll` to treat skipped checks as a failed verification. Use `-DotNet PATH` with the isolated SDK if it sits outside PATH. For a four-case BenchmarkDotNet smoke run, add `-BenchmarkSmoke` from a comma-free checkout. The book's timing jobs use the settings in their chapter sections.
+On Windows x64, the verifier uses PowerShell 7, runs a locked restore and Release build, then checks the recipes and evidence hashes. The report records passes, failures, and specific missing prerequisites. Use `-DotNet PATH` for an isolated .NET 11 SDK and `-OffHeapDotNet PATH` for the study's isolated SDK 10.0.300. Run with `-RequireAll` to treat skipped checks as a failed verification. For a four-case .NET 11 BenchmarkDotNet smoke run, add `-BenchmarkSmoke` from a comma-free checkout. Each chapter gives the settings for its timing jobs.
 
 ```sh
 dotnet restore HighPerformanceDotNet.slnx --locked-mode
@@ -242,6 +242,10 @@ dotnet run --project $bench -c Release -- --filter "*" `
 ```
 
 To inspect retained arrays, run `dotnet run --project $bench -c Release -- --hold owned` and then repeat with `--hold pooled`. For each waiting sample, use its printed PID with `dotnet-dump collect -p PID --type Heap -o FILE`, substituting the actual PID and a different filename for each mode. In `dotnet-dump analyze FILE`, use `dumpheap -stat -type Chapter08Cell[]` and select the exact `Chapter08Cell[]` method table if similarly named types appear. Use `dumpheap -short -mt METHOD_TABLE` to get the object addresses, then `gcroot -nostacks OBJECT_ADDRESS` to inspect the pool root. Press Enter in the sample to exit after capture. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+### Packed managed and off-heap cache study
+
+Chapter 8.6 compares two implementations of the same binary time-to-live cache. One uses packed managed arrays and the other uses native payload pages. The study keeps its original .NET 10.0.8 runtime and C# 14. Both API hosts, the load and microbenchmark harnesses, and the tests are included in the solution. [Run the study](src/recipes/Chapter08/OffHeapStudy/README.md) · [Study evidence](evidence/index/chapter-08.md#benchmark-result-table-8-7)
 
 ## Chapter 9. Choose Data Structures by Access Pattern
 

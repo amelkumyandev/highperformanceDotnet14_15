@@ -1,2 +1,4 @@
 evidence/artifacts/** -text
 evidence/tables/** -text
+src/recipes/Chapter08/OffHeapStudy/** -text whitespace=cr-at-eol
+evidence/artifacts/off-heap/** whitespace=cr-at-eol

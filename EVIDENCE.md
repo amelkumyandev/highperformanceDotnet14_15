@@ -2,7 +2,7 @@
 
 Find an exhibit using its label in the book. Each entry gives its reader recipe revision, the published data or exhibit, and the archived inputs used to read it. BenchmarkDotNet CSVs retain the job settings and parameter columns. Derived tables explain how the input becomes the displayed values.
 
-Evidence comes from the recorded .NET 11 runs. A diagnostic figure can have its own process, capture time, and source lane. The linked recipe revision supplies the published implementation and instructions for repeating the workload. The report or input files identify the recorded job. Capture hashes identify originals whose raw process data stays with the author's evidence archive.
+Most evidence comes from the recorded .NET 11 runs. Chapter 8.6 preserves the author's .NET 10.0.8 off-heap study and identifies its separate runs. A diagnostic figure can have its own process and capture time. The linked recipe revision supplies the implementation and instructions for repeating the workload. Capture hashes identify originals whose raw process data stays with the author's evidence archive.
 
 Text copies remove local path details where present. Unmodified exports and figures preserve the archived bytes. The machine-readable index hashes every published artifact. [Machine-readable manifest](evidence/manifest.json)
 
