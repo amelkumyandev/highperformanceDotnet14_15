@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 
 [MemoryDiagnoser]
@@ -8,13 +9,16 @@ public class WindowBenchmarks
     private const int Stride = 193;
     private readonly byte[] input = new byte[WindowCount * Stride];
 
+    [Params(2, WindowLength)]
+    public int BytesRead { get; set; }
+
     [GlobalSetup]
     public void Verify()
     {
         new Random(42).NextBytes(input);
         int expected = 0;
         for (int start = 0; start < input.Length; start += Stride)
-            for (int index = start; index < start + WindowLength; index++)
+            for (int index = start; index < start + BytesRead; index++)
                 expected += input[index];
 
         if (CopyWindows() != expected || BorrowWindows() != expected)
@@ -29,7 +33,7 @@ public class WindowBenchmarks
         {
             var copy = new byte[WindowLength];
             Array.Copy(input, start, copy, 0, WindowLength);
-            total += SumWindow(copy);
+            total += SumWindow(copy, BytesRead);
         }
 
         return total;
@@ -40,14 +44,15 @@ public class WindowBenchmarks
     {
         int total = 0;
         for (int start = 0; start < input.Length; start += Stride)
-            total += SumWindow(input.AsSpan(start, WindowLength));
+            total += SumWindow(input.AsSpan(start, WindowLength), BytesRead);
         return total;
     }
 
-    private static int SumWindow(ReadOnlySpan<byte> window)
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static int SumWindow(ReadOnlySpan<byte> window, int count)
     {
         int total = 0;
-        foreach (byte value in window)
+        foreach (byte value in window[..count])
             total += value;
         return total;
     }
