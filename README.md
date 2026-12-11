@@ -414,7 +414,7 @@ For the heap experiment, run `--hold borrow` and `--hold flatten` in separate pr
 
 ## Chapter 17. Build a Measurable ASP.NET Core Request Path
 
-`RequestBenchmarks` uses SDK 11.0.100 and the .NET and ASP.NET Core 11.0.0 shared frameworks. Run from the root of a checkout whose full path contains no commas. The protocol experiment requires QUIC support and binds two Kestrel HTTPS endpoints to dynamically assigned IPv4 loopback ports. The fixture generates its own short-lived certificate and pins its fingerprint for the test. It verifies exact HTTP/2 and HTTP/3 versions and Kestrel connection IDs before timing.
+`RequestBenchmarks` uses SDK 11.0.100 and the .NET and ASP.NET Core 11.0.0 shared frameworks. Run from the root of a checkout whose full path contains no commas. The protocol experiment requires QUIC support and binds two Kestrel HTTPS endpoints to dynamically assigned IPv4 loopback ports. The fixture generates its own short-lived certificate and pins its fingerprint for the test. Each fresh request creates and disposes its own handler and connection pool inside the timed operation. Reused requests share a warmed client. Both paths require the exact HTTP version and verify Kestrel connection IDs on every timed request. [Microsoft’s HttpClient guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines)
 
 ```powershell
 $project = 'src/recipes/Chapter17/RequestBenchmarks'
