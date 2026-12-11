@@ -202,7 +202,7 @@ Archived inputs
 
 Five paired core-harness runs per executed tier.
 
-Match by Repetition within each campaign and tier. Show median operations/s by engine and count pair winners. The median paired change uses (off-heap / managed) − 1 for each pair. The replay rejected the 5 GiB tier. [Exhibit or displayed values](../tables/benchmark-8-8.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+Match by Repetition within each campaign and tier. Calculate off-heap operations/s divided by managed operations/s, minus one, for each pair. Managed won all ten 1 GiB pairs across both campaigns. At 5 GiB the independent off-heap median was 1.5% higher. Managed won four of five pairs and the paired median change was −4.2%. The replay had insufficient physical memory to admit the 5 GiB tier. [Exhibit or displayed values](../tables/benchmark-8-8.csv) · [Matched-pair data](../artifacts/off-heap/paired-capacity-comparisons.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
 
 Archived inputs
 
@@ -225,7 +225,7 @@ Archived inputs
 
 Post-workload memory and preload duration.
 
-Use the median of the five children per engine and tier. Convert each byte measure using 1 GiB = 2³⁰ bytes. ManagedHeapBytes reports the last GC snapshot. WorkingSetAfterBytes and PrivateBytesAfter use process metrics. [Exhibit or displayed values](../tables/diagnostic-8-1.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+Use the median of the five children per engine and tier. Convert each byte measure using 1 GiB = 2³⁰ bytes. ManagedHeapBytes reports the last GC snapshot. WorkingSetAfterBytes and PrivateBytesAfter are process metrics. At 5 GiB the off-heap case lowered both metrics in all five pairs, with median paired reductions of 6.5% and 6.9% respectively. [Exhibit or displayed values](../tables/diagnostic-8-1.csv) · [Matched-pair data](../artifacts/off-heap/paired-capacity-comparisons.csv) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
 
 Archived inputs
 
@@ -237,7 +237,7 @@ Archived inputs
 
 Original paired throughput at the admitted tiers.
 
-Original study graphic. Within each repetition both modes use the same logical dataset and seed. Bars show each measured child. [Exhibit or displayed values](../artifacts/off-heap/original-paired-throughput.png) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
+Original study graphic. Within each repetition both modes use the same logical dataset and seed. Each bar gives the percent change in operations/s from managed to off-heap for one matched repetition. [Exhibit or displayed values](../artifacts/off-heap/original-paired-throughput.png) · [Original recipe revision](https://github.com/amelkumyandev/off-heap-memory/tree/6f6c024124d0f39ca6935e467e46f5e35c82fcb7/off-heap%20memory) · [Companion recipe](../../src/recipes/Chapter08/OffHeapStudy/README.md)
 
 Archived inputs
 

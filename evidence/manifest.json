@@ -2603,9 +2603,10 @@
         "evidence/artifacts/off-heap/replay-1gib-plan.json",
         "evidence/artifacts/off-heap/replay-1gib-admission.json",
         "evidence/artifacts/off-heap/replay-5gib-admission.json",
-        "evidence/artifacts/off-heap/source-provenance.json"
+        "evidence/artifacts/off-heap/source-provenance.json",
+        "evidence/artifacts/off-heap/paired-capacity-comparisons.csv"
       ],
-      "interpretation": "Match by Repetition within each campaign and tier. Show median operations/s by engine and count pair winners. The median paired change uses (off-heap / managed) − 1 for each pair. The replay rejected the 5 GiB tier.",
+      "interpretation": "Match by Repetition within each campaign and tier. Read median operations/s separately by engine and calculate paired changes from the child results. Managed won 10 of 10 pairs across the two 1 GiB campaigns and four of five in the original 5 GiB campaign. The independent 5 GiB off-heap median was 1.5% higher. The median paired change was 4.2% lower.",
       "sdk": "10.0.300",
       "targetFramework": "net10.0",
       "language": "C# 14",
@@ -2623,9 +2624,10 @@
       "inputs": [
         "evidence/artifacts/off-heap/original-1gib-children.json",
         "evidence/artifacts/off-heap/original-5gib-children.json",
-        "evidence/artifacts/off-heap/replay-1gib-children.json"
+        "evidence/artifacts/off-heap/replay-1gib-children.json",
+        "evidence/artifacts/off-heap/paired-capacity-comparisons.csv"
       ],
-      "interpretation": "Use the median of the five children per engine and tier. Convert each byte measure using 1 GiB = 2³⁰ bytes. ManagedHeapBytes reports the last GC snapshot. WorkingSetAfterBytes and PrivateBytesAfter use process metrics.",
+      "interpretation": "Use the median of the five children per engine and tier. Convert bytes using 1 GiB = 2³⁰ bytes. At 5 GiB native working set and private memory were lower in every pair. WorkingSetAfterBytes samples resident process pages and ManagedHeapBytes reports the last GC snapshot.",
       "sdk": "10.0.300",
       "targetFramework": "net10.0",
       "language": "C# 14",
@@ -2646,7 +2648,7 @@
         "evidence/artifacts/off-heap/original-5gib-children.json",
         "evidence/artifacts/off-heap/original-5gib-order.json"
       ],
-      "interpretation": "Original study graphic. Within each repetition both modes use the same logical dataset and seed. Bars show each measured child.",
+      "interpretation": "Original study graphic. Each bar represents the percent change in operations/s from managed to off-heap in one matched repetition.",
       "sdk": "10.0.300",
       "targetFramework": "net10.0",
       "language": "C# 14",
@@ -4310,6 +4312,9 @@
     },
     "evidence/artifacts/off-heap/original-5gib-memory.png": {
       "sha256": "b69e48524c87b7b58f378fd464dce3de8b835e879d81c9c7a8561840e98155a4"
+    },
+    "evidence/artifacts/off-heap/paired-capacity-comparisons.csv": {
+      "sha256": "7864ddc592ffae142b31bbd76311a2c307125d84d928a8e445697288edb9cb05"
     }
   }
 }

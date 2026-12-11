@@ -24,11 +24,15 @@ The root verifier runs the same test suite with the archived differential settin
 
 ## Reproduce the workload
 
-Run the original hot-read and mutation benchmarks after the Release build. The capacity command matches the archived five paired runs per tier. Each child has a ten-second measured window after preload and a 20,000-operation warm-up. The admission check can reject a tier before allocation if the host lacks headroom. [Microsoft's GC fundamentals](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals)
+The two capacity experiments use the same 1 KiB values, 2 MiB pages, 80% reads, 15% writes, 5% removals, and five matched repetitions at each tier. Each child measures ten seconds after preload and a 20,000-operation warm-up. Managed pages are the baseline at both tiers. The admission check can reject a tier before allocation if the host lacks headroom. [Microsoft's GC fundamentals](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals)
 
 ```powershell
-& ./scripts/run-microbenchmarks.ps1 -NoBuild
-& ./scripts/run-capacity.ps1 -DatasetGiB '1,5' -Repetitions 5 -Duration '00:00:10' -NoBuild
+& ./scripts/run-capacity.ps1 -DatasetGiB '1' -Repetitions 5 -Duration '00:00:10' -NoBuild
+& ./scripts/run-capacity.ps1 -DatasetGiB '5' -Repetitions 5 -Duration '00:00:10' -NoBuild
 ```
 
-Each runner creates a new folder under `artifacts/`. The capacity files preserve each child, randomized pair order, exact preload counts, and process snapshots. The original 10, 25, and 50 GiB plans were rejected by admission control. The short pilot supports a local comparison of ownership and accounting boundaries.
+At **1 GiB**, the managed cache had higher throughput in all five original pairs and all five replay pairs. The median paired off-heap change was −11.2% in the original campaign and −8.1% in the replay. [Throughput evidence](../../../../evidence/index/chapter-08.md#benchmark-result-table-8-8)
+
+At **5 GiB**, the original off-heap cache used less working set and private memory in all five pairs. Median working set was 5.93 GiB off-heap and 6.34 GiB managed. The median paired off-heap throughput change was −4.2%, including one pair that favored off-heap by 1.51%. The replay had insufficient available physical memory to admit this tier. [Memory evidence](../../../../evidence/index/chapter-08.md#diagnostic-result-table-8-1) · [Matched-pair data](../../../../evidence/artifacts/off-heap/paired-capacity-comparisons.csv)
+
+Run `& ./scripts/run-microbenchmarks.ps1 -NoBuild` to inspect the separate single-operation read and mutation measurements. Each runner writes its original child output, order, and results under `artifacts/`.
