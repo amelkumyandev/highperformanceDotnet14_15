@@ -1,13 +1,15 @@
 using System.Diagnostics;
 using System.Globalization;
 
-internal sealed class BatchObservation(bool verifyBytes = false)
+internal sealed class BatchObservation(bool verifyBytes = false, bool trackQueue = false)
 {
     private readonly long[] completed = new long[BatchWork.Count];
     internal long StartAt { get; } = Stopwatch.GetTimestamp();
     internal bool VerifyBytes { get; } = verifyBytes;
+    internal bool TrackQueue { get; } = trackQueue;
     internal PeakCounter Http { get; } = new();
     internal PeakCounter Cpu { get; } = new();
+    internal PeakCounter Queue { get; } = new();
 
     internal void Complete(int id) => completed[id] = Stopwatch.GetTimestamp();
 
@@ -27,7 +29,11 @@ internal sealed class PeakCounter
 
     internal void Enter()
     {
-        int now = Interlocked.Increment(ref active);
+        Observe(Interlocked.Increment(ref active));
+    }
+
+    internal void Observe(int now)
+    {
         int previous = Peak;
         while (now > previous)
         {

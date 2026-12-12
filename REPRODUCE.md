@@ -281,6 +281,88 @@ foreach ($suite in 'PointRead', 'AggregateRead', 'LineRead', 'Commit') {
     Import-Csv $csv | Select-Object Method, Rows, Mean, Error, StdDev, Allocated
 }
 ```
+## Chapter 4 heap root
+
+Use the pinned toolchain above and PowerShell 7. The worker keeps its boxed readings alive while you capture it. Run these two blocks in separate terminals in the same checkout. Substitute the actual printed PID and the addresses SOS returns.
+
+```powershell
+dotnet tool restore
+dotnet run --project src/recipes/Chapter04/AbstractionBenchmarks -c Release -- --retain-boxes
+```
+
+```powershell
+$samplePid = Read-Host 'PID printed by the retained-box worker'
+dotnet tool run dotnet-dump -- collect -p $samplePid --type Heap -o chapter04.dmp
+dotnet tool run dotnet-dump -- analyze chapter04.dmp
+```
+
+Run `dumpheap -stat -type Chapter04Reading`, then `dumpheap -short -type Chapter04Reading`. Use one resulting address in `gcroot -nostacks ADDRESS`. The switch excludes stack roots from this owner walk. Use `name2ee AbstractionBenchmarks.dll RetentionSample` and `dumpclass METHOD_TABLE`, then compare the array address with the value in `RetentionSample.retained`. Keep heap files local and redact local paths from published transcripts. [Microsoft SOS commands](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+## Chapter 8 Server Gen 2
+
+Use the same .NET 11 toolchain. Install the pinned trace collector into a new directory. The seven rounds alternate mode order. The reader requires positive overlap in the background case and collection completion before traversal in the blocking case.
+
+```powershell
+$gcProject = './src/recipes/Chapter08/MemoryPressureLab'
+dotnet restore $gcProject --locked-mode
+dotnet build $gcProject -c Release --no-restore
+dotnet tool install dotnet-trace --version 10.0.750501 --tool-path ./gen2-tools --allow-roll-forward
+& "$gcProject/Compare-ServerGen2.ps1" -Dll "$gcProject/bin/Release/net11.0/MemoryPressureLab.dll" `
+    -TraceTool ./gen2-tools/dotnet-trace.exe -Output ./replay/gen2 -Repeats 7
+```
+
+## Chapter 14 fixed arrival sweep
+
+The runner starts a separate Kestrel process and points the generator at that process. It records 96-item batches at 8, 20 and 40 scheduled arrivals per second. Every window lasts three seconds plus drain, with four warm-up batches and a maximum of four admitted batches outstanding. Each policy runs two windows at each rate. The staged paths have eight fetchers and an eight-slot queue. Their encoder limits are four and eight. The fused path has eight shared workers per batch.
+
+```powershell
+New-Item -ItemType Directory -Path ./replay -Force | Out-Null
+& ./src/recipes/Chapter14/WorkloadComparison/Run-LoadSweep.ps1 -Output ./replay/ch14
+```
+
+Keep `sweep.csv`, `arrivals.csv`, `runtime.txt`, and `load.txt`. Item p95 is from scheduled arrival to item completion among successful batches. Arrivals rejected by the admission cap stay visible in the offered count. Queue depth is the largest sampled per-batch channel occupancy after a write. CPU per item includes the generator and client work in the same process.
+
+## Chapter 18 TCP workflows
+
+The comparison uses SQL Server 2025 Developer build 17.0.5075.4 in a dedicated Linux container. The recorded image is pinned by digest. The Windows client connects over TCP, with an isolated loopback port and a certificate accepted for this fixture. Use a private fixture password meeting SQL Server's password rules. The database setup seeds disposable book data. [Microsoft SQL Server container setup](https://learn.microsoft.com/sql/linux/install-upgrade/quickstart-install-docker)
+
+```powershell
+$image = 'mcr.microsoft.com/mssql/server@sha256:8b39805405ae65bd6342cc9e848ee8fe33f7af819b85899654610c368ebfb901'
+$secret = Read-Host 'SQL Server fixture password' -AsSecureString
+$env:MSSQL_SA_PASSWORD = [Net.NetworkCredential]::new('', $secret).Password
+docker run --rm -d --name hpnet-ch18-tcp-audit -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD `
+    -e MSSQL_PID=Developer -p 127.0.0.1:15433:1433 $image
+$env:SQLCMDPASSWORD = $env:MSSQL_SA_PASSWORD
+```
+
+Wait until the readiness query succeeds, then seed the dedicated database. Every timed write saves the same 128 rows in a Read Committed transaction. The verifier checks that an explicit rollback leaves zero rows and checks each committed value before the run's rows are removed.
+
+```powershell
+docker exec -e SQLCMDPASSWORD hpnet-ch18-tcp-audit /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT @@VERSION'
+docker cp src/recipes/Chapter18/setup.sql hpnet-ch18-tcp-audit:/tmp/hpnet-setup.sql
+docker exec -e SQLCMDPASSWORD hpnet-ch18-tcp-audit /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -i /tmp/hpnet-setup.sql
+$connection = [Data.Common.DbConnectionStringBuilder]::new()
+$connection['Server'] = 'tcp:127.0.0.1,15433'
+$connection['Database'] = 'HpNetChapter18'
+$connection['User ID'] = 'sa'
+$connection['Password'] = $env:MSSQL_SA_PASSWORD
+$connection['Encrypt'] = 'True'
+$connection['TrustServerCertificate'] = 'True'
+$env:HPNET_CH18_TCP = $connection.ConnectionString
+& ./src/recipes/Chapter18/DataAccessComparison/Run-TcpWorkflows.ps1 -Output ./replay/ch18
+```
+
+Keep the per-operation file and the per-round summary. The procedure samples SQL Server CPU for the session and counts application data commands. Transaction control and validation queries have separate boundaries. When finished, stop the dedicated container with `docker stop hpnet-ch18-tcp-audit` and clear the three fixture environment variables.
+
+## Verify publication evidence
+
+The first command checks the archive and exports the replay-guide mapping for every evidence record. Add `-ReplayRoot` after running the three procedures above into a common directory. It verifies the new measurement windows, case identities, runtime builds, and raw trace presence. The chapter guides cover the other experiments and specify their prerequisites.
+
+```powershell
+./scripts/Verify-Publication.ps1 -Report ./publication-check.csv
+./scripts/Verify-Publication.ps1 -ReplayRoot ./replay -Report ./publication-check.csv
+```
+
 ## Chapter commands
 
 | Chapter at the companion revision | Procedures |

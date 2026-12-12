@@ -39,7 +39,8 @@ internal static class ServerGen2Trace
         double[] windowEnds = restarts.Where(time => time >= begin && time <= end).Order().ToArray();
         int heapCount = heaps.Single(heap => heap.Time >= gc.Time && heap.Time <= end).Count;
         if (trace.EventsLost != 0 || gc.Depth != 2 || gc.Type != expected || heapCount != 4 ||
-            !(begin <= workStart && workStart <= workEnd && workEnd <= end && gc.Time <= stop) ||
+            !(begin <= workStart && workStart <= workEnd && workEnd <= end && gc.Time <= stop && stop <= end) ||
+            (background && overlap <= 0) ||
             (!background && stop > workStart) ||
             windowStarts.Length == 0 || windowStarts.Length != windowEnds.Length)
             throw new InvalidDataException("The trace does not prove the requested Gen 2 collection and work ordering.");

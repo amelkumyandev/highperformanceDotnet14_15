@@ -19,23 +19,27 @@ internal sealed class BatchWork : IAsyncDisposable
     private static readonly int[] Ids = Enumerable.Range(0, Count).ToArray();
     private static readonly byte[][] Bodies = Ids.Select(CreateBody).ToArray();
     private static readonly string[] Paths = Ids.Select(id => $"/part/{id}").ToArray();
-    private readonly WebApplication app;
+    private readonly WebApplication? app;
     private readonly HttpClient client;
 
-    private BatchWork(WebApplication app)
+    private BatchWork(Uri address, WebApplication? app = null)
     {
         this.app = app;
-        client = LocalHttp.Client(app, connectionLimit: Count);
+        client = LocalHttp.Client(address, connectionLimit: Count);
     }
 
     internal static async Task<BatchWork> StartAsync()
     {
-        var app = await LocalHttp.StartAsync(server =>
-            server.MapGet("/part/{id:int}", (int id) =>
-                (uint)id < Count ? Results.Bytes(Bodies[id], "application/octet-stream")
-                    : Results.NotFound()));
-        return new BatchWork(app);
+        var app = await ServeAsync();
+        return new BatchWork(new Uri(app.Urls.Single()), app);
     }
+
+    internal static BatchWork Connect(Uri address) => new(address);
+
+    internal static Task<WebApplication> ServeAsync() => LocalHttp.StartAsync(server =>
+        server.MapGet("/part/{id:int}", (int id) =>
+            (uint)id < Count ? Results.Bytes(Bodies[id], "application/octet-stream")
+                : Results.NotFound()));
 
     internal async Task<ItemResult[]> Sequential(bool compress, BatchObservation? observation = null)
     {
@@ -108,6 +112,8 @@ internal sealed class BatchWork : IAsyncDisposable
                 {
                     byte[] payload = await FetchAsync(id, token, observation);
                     await queue.Writer.WriteAsync((id, payload), token);
+                    if (observation?.TrackQueue == true)
+                        observation.Queue.Observe(queue.Reader.Count);
                 });
             }
             catch (Exception error)
@@ -210,6 +216,7 @@ internal sealed class BatchWork : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         client.Dispose();
-        await app.DisposeAsync();
+        if (app is not null)
+            await app.DisposeAsync();
     }
 }

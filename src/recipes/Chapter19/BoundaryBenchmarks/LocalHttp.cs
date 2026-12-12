@@ -27,6 +27,9 @@ internal static class LocalHttp
     }
 
     internal static HttpClient Client(WebApplication app, int connectionLimit) =>
+        Client(new Uri(app.Urls.Single()), connectionLimit);
+
+    internal static HttpClient Client(Uri address, int connectionLimit) =>
         new(new SocketsHttpHandler
         {
             UseProxy = false,
@@ -34,7 +37,7 @@ internal static class LocalHttp
             MaxConnectionsPerServer = connectionLimit
         })
         {
-            BaseAddress = new Uri(app.Urls.Single()),
+            BaseAddress = address,
             DefaultRequestVersion = HttpVersion.Version11,
             DefaultVersionPolicy = HttpVersionPolicy.RequestVersionExact,
             Timeout = Timeout.InfiniteTimeSpan

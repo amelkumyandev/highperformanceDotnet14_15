@@ -1,6 +1,7 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using System.Reflection;
 
 internal sealed class ChapterDb(DbContextOptions<ChapterDb> options) : DbContext(options)
 {
@@ -55,7 +56,8 @@ internal sealed class ChapterDb(DbContextOptions<ChapterDb> options) : DbContext
         if (!print)
             return;
         Console.WriteLine($"DATABASE version={read.GetString(0)} edition={read.GetString(1)} compatibility={read.GetByte(2)} recovery={read.GetString(3)} delayed-durability={read.GetString(4)} rcsi={read.GetBoolean(5)} transport={read.GetString(6)} parts={read.GetInt32(7)} orders={read.GetInt32(8)} lines={read.GetInt32(9)}");
-        Console.WriteLine($"RUNTIME {Environment.Version} EF {typeof(DbContext).Assembly.GetName().Version} SqlClient {typeof(SqlConnection).Assembly.GetName().Version}");
+        Assembly sqlClient = typeof(SqlConnection).Assembly;
+        Console.WriteLine($"RUNTIME {Environment.Version} EF.AssemblyVersion {typeof(DbContext).Assembly.GetName().Version} SqlClient.AssemblyVersion {sqlClient.GetName().Version} SqlClient.InformationalVersion {sqlClient.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion}");
     }
 }
 

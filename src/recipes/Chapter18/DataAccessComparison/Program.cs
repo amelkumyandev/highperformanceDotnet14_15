@@ -2,6 +2,12 @@ using System.Reflection;
 using BenchmarkDotNet.Running;
 using Dapper;
 
+if (args is ["--tcp-workflows", string output])
+{
+    await TcpWorkflows.RunAsync(output);
+    return 0;
+}
+
 if (args is ["--verify"])
 {
     await ChapterDb.PrintEnvironmentAsync();

@@ -13,6 +13,17 @@ switch (args)
         await using (var work = await BatchWork.StartAsync())
             await ObservedRun.MeasureAsync(work, output);
         return 0;
+    case ["--serve"]:
+        await using (var server = await BatchWork.ServeAsync())
+        {
+            Console.WriteLine($"READY {server.Urls.Single()}");
+            Console.ReadLine();
+            await server.StopAsync();
+        }
+        return 0;
+    case ["--load-sweep", string address, string output]:
+        await LoadSweep.RunAsync(new Uri(address), output);
+        return 0;
 }
 
 var summaries = BenchmarkSwitcher.FromAssembly(typeof(IoBenchmarks).Assembly).Run(args).ToArray();
