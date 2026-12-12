@@ -200,3 +200,69 @@ Four open workload connections. Warm up each connection, then complete 160 measu
 ## Figure 18-11
 
 [Measured four-connection report](../artifacts/figures/figure-18-11.png) · [HTML used for capture](../artifacts/18/controlled-workflows/report-4.html)
+
+## SQL control drift follow-up
+
+The Appendix A replay flagged three `Read32` windows. The separate 24-request `SELECT 1` control timed each request from the client. In these three windows, both control p95 values stayed below 20 ms and the ratio of the larger median to the smaller exceeded 2.00. Every window still completed its 160 checked operations.
+
+| Connections | Case | Round | Before median (ms) | After median (ms) | Larger ÷ smaller |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Dapper | 1 | 1.3364 | 3.0838 | 2.31 |
+| 1 | ADO.NET | 2 | 4.1535 | 1.4242 | 2.92 |
+| 4 | Dapper | 2 | 2.1836 | 0.8024 | 2.72 |
+
+The timed workload sessions recorded 1 ms of `SOS_SCHEDULER_YIELD` in the ADO.NET window and no positive wait deltas in the other two. Those samples belong to the workload sessions. The client-side control timings alone cannot locate the change inside the SQL engine, transport, or client. [Microsoft’s SQL Server session wait statistics](https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-session-wait-stats-transact-sql?view=sql-server-ver17)
+
+Two complete repeats used the [same TCP procedure](../../REPRODUCE.md#chapter-18-tcp-workflows) from the [pinned checkout](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/fd4ac4a61cf5d124e4d2bac16b0697f8044a3532), on SDK 11.0.100 and .NET 11.0.0 build 11.0.26.53018. Each started with a newly seeded SQL Server 2025 Developer 17.0.5075.4 container using the same image digest and four-CPU limit. Each completed all 36 windows and 5,760 checked operations. The first repeat flagged one four-connection write window. The second flagged nine four-connection windows, covering reads and writes. One of those nine also exceeded the 20 ms control p95 limit. The procedure always runs one connection before four, so connection count and run order are coupled in this series.
+
+In repeat 1, the three-window median of the four-connection `Commit128` p95 was 12.34 ms for ADO.NET and 10.72 ms for Dapper. Reporting the observations with in-band controls gives 9.83 ms for ADO.NET (two windows) and 10.72 ms for Dapper (three windows). The ordering is sensitive to the window set. In repeat 2, just one of three four-connection write windows qualified for each of ADO.NET and EF Core. That coverage is too small to reproduce the three-window comparison in Tables 18-8 and 18-9. All windows remain in the exports. The tracked EF Core write still used four application commands per operation in both repeats, while the SQL-first writes used one each.
+
+| Run | Flagged windows | Calibration | Windows | Operations | Workload waits | Environment |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Initial replay | 3 / 36 | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/initial-replay/calibration.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/initial-replay/workflows.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/initial-replay/operations.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/initial-replay/waits.csv) | [Text](../artifacts/18/controlled-workflows/drift-follow-up/initial-replay/environment.txt) |
+| Repeat 1 | 1 / 36 | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-1/calibration.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-1/workflows.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-1/operations.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-1/waits.csv) | [Text](../artifacts/18/controlled-workflows/drift-follow-up/repeat-1/environment.txt) |
+| Repeat 2 | 9 / 36 | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-2/calibration.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-2/workflows.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-2/operations.csv) | [CSV](../artifacts/18/controlled-workflows/drift-follow-up/repeat-2/waits.csv) | [Text](../artifacts/18/controlled-workflows/drift-follow-up/repeat-2/environment.txt) |
+
+### LocalDB replay
+
+The LocalDB rerun used the chapter’s original benchmark jobs on SDK 11.0.100 and .NET 11.0.0 build 11.0.26.53018. The pinned SQL Server Express LocalDB 17.0.4025.3 engine used named pipes. The seven suites completed 38 cases and 114 successful child launches. The separate fixture checks verified reads, commits, rollbacks and commit reconciliation. [Chapter recipe](../../README.md#chapter-18-measure-data-access-where-it-executes) · [Comparison replay commands](../../REPRODUCE.md#chapter-18-ef-core-dapper-and-adonet) · [Runtime and launch checks](../artifacts/18/controlled-workflows/drift-follow-up/localdb/verification.json) · [Query-shape fixture](../artifacts/18/controlled-workflows/drift-follow-up/localdb/query-shape-verification.txt) · [Comparison fixture](../artifacts/18/controlled-workflows/drift-follow-up/localdb/comparison-verification.txt)
+
+At 40 IDs, `InlineConstants` had the lowest archived mean of 194.7 μs. `PaddedScalars` had the lowest replay mean of 767.2 μs and `InlineConstants` averaged 1,272.5 μs. The SQL plan replay again returned 162 regular logical reads for padded scalars and 120 for both constants and JSON. The projection replay again recorded 751 regular logical reads for `EntityGraph` and 30 for `ProjectedTotals`. These page counts describe work at the SQL engine boundary. The benchmark times describe the complete operation in each run. [Collection benchmark](../artifacts/18/controlled-workflows/drift-follow-up/localdb/CollectionBenchmarks-report.csv) · [Graph IO](../artifacts/18/controlled-workflows/drift-follow-up/localdb/EntityGraph.io.txt) · [Projection IO](../artifacts/18/controlled-workflows/drift-follow-up/localdb/ProjectedTotals.io.txt) · [Projection benchmark](../artifacts/18/controlled-workflows/drift-follow-up/localdb/ProjectionBenchmarks-report.csv) · [Write command benchmark](../artifacts/18/controlled-workflows/drift-follow-up/localdb/WriteBenchmarks-report.csv)
+
+- [Point lookup](../artifacts/18/controlled-workflows/drift-follow-up/localdb/PointReadBenchmarks-report.csv)
+- [Grouped reads](../artifacts/18/controlled-workflows/drift-follow-up/localdb/AggregateReadBenchmarks-report.csv)
+- [Buffered and streamed reads](../artifacts/18/controlled-workflows/drift-follow-up/localdb/LineReadBenchmarks-report.csv)
+- [Transactional inserts](../artifacts/18/controlled-workflows/drift-follow-up/localdb/CommitBenchmarks-report.csv)
+
+### SQL control trace
+
+A separate diagnostic run used SQL Server Extended Events to time batches and remote procedure calls at their server completion boundary. The capture matched 1,848 `SELECT 1` events on one session. That accounts for five 24-request calibration blocks and two 24-request controls for each of 36 windows. Across all captured control requests, server duration was 129 μs at the median and 261 μs at p95. All 36 windows were in band in this diagnostic run. There is no corresponding server trace for the original three flagged windows, so their cause remains undetermined. [Microsoft’s Extended Events guide](https://learn.microsoft.com/en-us/sql/relational-databases/extended-events/quick-start-extended-events-in-sql-server?view=sql-server-ver17) · [Microsoft’s XEL reader documentation](https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/sys-fn-xe-file-target-read-file-transact-sql?view=sql-server-ver17)
+
+Use the same dedicated container and connection setup as the [TCP procedure](../../REPRODUCE.md#chapter-18-tcp-workflows). Run the first block after seeding the database and setting `HPNET_CH18_TCP`. This is a diagnostic pass with tracing enabled. Keep its measurements separate from the TCP timing repeats.
+
+```powershell
+$container = 'hpnet-ch18-tcp-audit'
+$tools = 'src/recipes/Chapter18/DataAccessComparison/diagnostics'
+docker cp "$tools/start-control-trace.sql" "${container}:/tmp/start-control-trace.sql"
+docker exec -e SQLCMDPASSWORD $container /opt/mssql-tools18/bin/sqlcmd `
+    -S localhost -U sa -C -b -i /tmp/start-control-trace.sql
+./src/recipes/Chapter18/DataAccessComparison/Run-TcpWorkflows.ps1 `
+    -Output ./replay/ch18-traced
+docker exec -e SQLCMDPASSWORD $container /opt/mssql-tools18/bin/sqlcmd `
+    -S localhost -U sa -C -b -Q 'ALTER EVENT SESSION [hpnet_read_control] ON SERVER STATE = STOP;'
+docker exec $container ls /var/opt/mssql/log
+```
+
+Copy the `hpnet_read_control*.xel` file from that directory before stopping the container. Read it with the same SQL Server engine or copy it to a directory that your chapter LocalDB instance can read. Pass the full copied filename as `TracePath`. Save the event order and session ID when joining the events to the control blocks. [Start trace](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/start-control-trace.sql) · [Decode trace](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/read-control-trace.sql)
+
+```powershell
+$traceFolder = (Get-Item -LiteralPath './replay/ch18-traced').FullName
+$tracePath = Join-Path $traceFolder 'hpnet_read_control*.xel'
+$traceArg = 'TracePath="' + $tracePath.Replace("'", "''") + '"'
+$events = './replay/ch18-traced/control-events.csv'
+'Sequence,TimestampUtc,SessionId,DurationUs,CpuUs,Event' | Set-Content -LiteralPath $events
+sqlcmd -S '(localdb)\HPNetChapter18' -E -C -b -h -1 -W -s ',' `
+    -i "$tools/read-control-trace.sql" -v $traceArg | Add-Content -LiteralPath $events
+```
+
+[Raw XEL](../artifacts/18/controlled-workflows/drift-follow-up/trace/hpnet_read_control_0_134415631927480000.xel) · [Decoded events](../artifacts/18/controlled-workflows/drift-follow-up/trace/control-events.csv) · [Paired control blocks](../artifacts/18/controlled-workflows/drift-follow-up/trace/control-by-window.csv) · [Calibration](../artifacts/18/controlled-workflows/drift-follow-up/trace/calibration.csv) · [Workload windows](../artifacts/18/controlled-workflows/drift-follow-up/trace/workflows.csv)

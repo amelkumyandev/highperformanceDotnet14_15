@@ -1,0 +1,55 @@
+{
+  "sdk": "11.0.100",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "sqlServer": "17.0.4025.3",
+  "transport": "Named pipe",
+  "logicalReads": {
+    "EntityGraph.io.txt": 751,
+    "InlineConstants-40.io.txt": 120,
+    "InlineConstants-8.io.txt": 24,
+    "JsonParameter-40.io.txt": 120,
+    "JsonParameter-8.io.txt": 24,
+    "PaddedScalars-40.io.txt": 162,
+    "PaddedScalars-8.io.txt": 24,
+    "ProjectedTotals.io.txt": 30
+  },
+  "sourceRevision": "fd4ac4a61cf5d124e4d2bac16b0697f8044a3532",
+  "suites": {
+    "PointRead": {
+      "cases": 3,
+      "successfulLaunches": 9,
+      "file": "PointReadBenchmarks-report.csv"
+    },
+    "AggregateRead": {
+      "cases": 6,
+      "successfulLaunches": 18,
+      "file": "AggregateReadBenchmarks-report.csv"
+    },
+    "LineRead": {
+      "cases": 12,
+      "successfulLaunches": 36,
+      "file": "LineReadBenchmarks-report.csv"
+    },
+    "Commit": {
+      "cases": 6,
+      "successfulLaunches": 18,
+      "file": "CommitBenchmarks-report.csv"
+    },
+    "Collection": {
+      "cases": 6,
+      "successfulLaunches": 18,
+      "file": "CollectionBenchmarks-report.csv"
+    },
+    "Projection": {
+      "cases": 2,
+      "successfulLaunches": 6,
+      "file": "ProjectionBenchmarks-report.csv"
+    },
+    "Write": {
+      "cases": 3,
+      "successfulLaunches": 9,
+      "file": "WriteBenchmarks-report.csv"
+    }
+  }
+}

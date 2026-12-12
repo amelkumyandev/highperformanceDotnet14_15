@@ -5353,6 +5353,120 @@
     },
     "evidence/artifacts/figures/figure-18-11.png": {
       "sha256": "110df4df5a5ea5dc81789da92b3850bd6e21cd4108dfbf601b0ab7b0526e5468"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/calibration.csv": {
+      "sha256": "739c6d21193bae6b72217f68ef0c1db65c88d84c44434d44ae4adb159df21da6"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/workflows.csv": {
+      "sha256": "c0b926392523f7c03bd3badee6c367c11d28ead1cda10016442f84972fccf661"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/operations.csv": {
+      "sha256": "04905eadf068adca19a6eb7c66ebfbcd7da4fc063ec63e0380d846400501fd2c"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/waits.csv": {
+      "sha256": "6b2405cf619848f1b64a462b8a9266a29f66d3ac87e6cb21a57b81498ff92356"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/initial-replay/workflows.log": {
+      "sha256": "8fb64b96b504968c29b254724bd27efa2f2abd617bf75e97d1c0037ba546c36e"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/calibration.csv": {
+      "sha256": "a4938cd2972a10bca62cbd2a691f5742924b0f772fc5e6a3d8b14624e349f148"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/workflows.csv": {
+      "sha256": "667c39fc97f3e4ebf1e8b3ce6a4cbf0dde6601786a629e8f45916491a516fc25"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/operations.csv": {
+      "sha256": "0dd7a80dd8197fceb9b8e27fce2c345dd50b11e4eef5b1b6caee5cee20a3726d"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/waits.csv": {
+      "sha256": "9f2f4cf7df38c610eee599e3213fc8376d61a80a65fd9d9f7c3434e0634e1d9b"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-1/workflows.log": {
+      "sha256": "48252b9b85a4baee0a67af22b11bcd937bd23fd99ef3e65e0f4ab92622c949b5"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/calibration.csv": {
+      "sha256": "48e609ddab562d3e526a40d78edafa4081d34dedc6685d68fec56770370ae50f"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/workflows.csv": {
+      "sha256": "7193dc1143be5913799fba6b0decfe855db5fcf06fa351f0fefa2731b53370f9"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/operations.csv": {
+      "sha256": "e785cdf929dd74fa463e0741d697654beaa3ac7ad6744fc49ef4b43f614943db"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/waits.csv": {
+      "sha256": "8cd0a06f3731e32a96ce7fbf4ce9d8dac0e95719b5f20b2482014f1fd26da295"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/repeat-2/workflows.log": {
+      "sha256": "97bb72ea5512d620ee05282ac2a97d248214c3988be6210d41b0596639d3df22"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/PointReadBenchmarks-report.csv": {
+      "sha256": "c2a0df60fd0629fd2fa157ed09c3989a3b1de059e2df5298275cd268795290eb"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/AggregateReadBenchmarks-report.csv": {
+      "sha256": "fcc4df7f7a41d7bb990c660ca09c16d07804960bccb472cba821d0e0ff8e5540"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/LineReadBenchmarks-report.csv": {
+      "sha256": "a2ca70706426e72d8d350e7bde5b5a6676d4b181d239c616c5a88978433e3d75"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/CommitBenchmarks-report.csv": {
+      "sha256": "dbdf633d495d8979e20a2782c68fcc19c48101892cff25d734f0f48825afe07b"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/CollectionBenchmarks-report.csv": {
+      "sha256": "385bcff624cd166ddb9a4dd9196cef1273be8a956d260890c5e1077b3b59d8e2"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/ProjectionBenchmarks-report.csv": {
+      "sha256": "5023fe84b2b0810810abcccf104907754c3a05cfe93e0d98bec48eb09f8bf3d3"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/WriteBenchmarks-report.csv": {
+      "sha256": "09ffc26abf86441bc00b3a54daf611f4bbd6dc3fda454bb0714d114e66499d62"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/EntityGraph.io.txt": {
+      "sha256": "fd3124e358f11238f418f4df424cd0fd4846cc6b4f7d8beac7c6315d63525f10"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/ProjectedTotals.io.txt": {
+      "sha256": "a72a24cb11017a19c1a90b2bd8e52db8722ead55021af738c526eb2754de527c"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/comparison-verification.txt": {
+      "sha256": "fcd8c22ed80215a4fbf47f51eb8776fbf955c015ca83fde782aa1d2bc35f8cf8"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/query-shape-verification.txt": {
+      "sha256": "78a322d3fa566d2bf35011a9c7f52559ff8ceaef13754b9e9f96947bb49ad584"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/localdb/verification.json": {
+      "sha256": "01ccf61b73d5b2958aa48608422864bbf1770fd0e4aec9b4de25292852dbf113"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/hpnet_read_control_0_134415631927480000.xel": {
+      "sha256": "e2db4e45891713b2e75c85af34af2196582aa36555a47167130e9818de88dcbe"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/control-events.csv": {
+      "sha256": "fab5a260a5dc9b2a25d758971cd8367788630ea29e61b854dcde041563cca96d"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/control-by-window.csv": {
+      "sha256": "68f3bf94bf9e96566fedda2aa647e1155b0f37f56817185b2c4c95baa187a6c2"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/calibration.csv": {
+      "sha256": "7acea7367c34bfbcb12062d0652aaa0d95c9cda20a14e3fffecbe3dd865651a4"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/workflows.csv": {
+      "sha256": "de6beb26b3877bd1c82e71ed39e164cf89d09c4b90067e76c8df15f4fc1c21a2"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/operations.csv": {
+      "sha256": "db42129735f51dbd416a3d711841f1d625657756e20ec8f887e339e21756b33d"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/waits.csv": {
+      "sha256": "2e62ce957014836e1a9e6b522c8ea02dddc58486a4b499ef175fcf5cb3eb4089"
+    },
+    "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
     }
   }
 }
