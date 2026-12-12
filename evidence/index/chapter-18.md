@@ -266,3 +266,36 @@ sqlcmd -S '(localdb)\HPNetChapter18' -E -C -b -h -1 -W -s ',' `
 ```
 
 [Raw XEL](../artifacts/18/controlled-workflows/drift-follow-up/trace/hpnet_read_control_0_134415631927480000.xel) · [Decoded events](../artifacts/18/controlled-workflows/drift-follow-up/trace/control-events.csv) · [Paired control blocks](../artifacts/18/controlled-workflows/drift-follow-up/trace/control-by-window.csv) · [Calibration](../artifacts/18/controlled-workflows/drift-follow-up/trace/calibration.csv) · [Workload windows](../artifacts/18/controlled-workflows/drift-follow-up/trace/workflows.csv)
+
+### Matched client and SQL traces from flagged windows
+
+The traced TCP experiment used SDK 11.0.100, C# 15, runtime 11.0.0 build 11.0.26.53018, and the chapter’s pinned SQL Server Developer 17.0.5075.4 container. The fourth lower-volume capture contained two out-of-band commit windows. All 36 windows completed 5,760 checked workload operations. The analysis matched all 1,800 serial `SELECT 1` controls using the client connection ID and ordinal. The client trace reported zero lost events. Each Linux TCP request and reply was paired by sequence and acknowledgment on the control connection’s server-side port. SQL Server, the Linux interface, and Windows each supplied elapsed durations on their own clocks. [Fixture and runtime](../artifacts/18/controlled-workflows/correlated-control/environment.txt) · [Verification summary](../artifacts/18/controlled-workflows/correlated-control/verification.json)
+
+Each pair of columns below shows the before and after block medians in milliseconds. Each block contained 24 requests. The last column uses the median of the per-request difference between the complete client time and the Linux interface turnaround. Compute that difference before taking a median.
+
+| Commit128 window | Client round trip | SqlClient execute | Linux TCP turnaround | SQL batch | Client time minus Linux turnaround |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EF Core, one connection, round 3 | 0.738 → 2.297 | 0.713 → 2.222 | 0.312 → 0.854 | 0.102 → 0.251 | 0.431 → 1.217 |
+| ADO.NET, four connections, round 2 | 2.954 → 1.348 | 2.904 → 1.300 | 1.285 → 0.550 | 0.323 → 0.181 | 1.620 → 0.790 |
+
+The change was already present inside the SqlClient execute interval. Part of it was visible in the Linux interface turnaround, and the larger movement in the paired difference lay beyond that turnaround. The change in SQL batch duration was much smaller. No recorded managed GC pause or positive control-session SQL wait overlapped the 96 flagged-window control requests. The two traces localize the variation to the wider command round trip. They leave the contributions of Windows scheduling and the host-to-container path unresolved. [Microsoft SqlClient tracing](https://learn.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver17) · [Microsoft’s EventPipe documentation](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/eventpipe)
+
+A fresh run through the ordinary, untraced entry point also flagged two windows. These were different windows in the same workload. The traced measurements describe their own diagnostic run. [Ordinary replay windows](../artifacts/18/controlled-workflows/correlated-control/untraced-replay/workflows.csv) · [Ordinary calibration](../artifacts/18/controlled-workflows/correlated-control/untraced-replay/calibration.csv)
+
+Use the dedicated fixture in the [TCP workflow guide](../../REPRODUCE.md#chapter-18-tcp-workflows) and `dotnet-trace` 10.0.750501. After seeding and setting the fixture connection string, run [start-correlated-control.sql](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/start-correlated-control.sql) in the SQL container. In a Python 3 container sharing its network namespace, run [capture-control-headers.py](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/capture-control-headers.py) with `NET_RAW` and save its CSV output without the `READY` line. That program records only TCP header-derived metadata. The recorded Python image was locally identified as `sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3`.
+
+```powershell
+$project = './src/recipes/Chapter18/DataAccessComparison'
+$out = './replay/ch18-matched'
+New-Item -ItemType Directory -Path $out | Out-Null
+dotnet restore $project --locked-mode
+dotnet build $project -c Release --no-restore
+$events = 'HPNet-Ch18-Control:0xFFFFFFFFFFFFFFFF:4,Microsoft-Windows-DotNETRuntime:0x18001:4,Microsoft.Data.SqlClient.EventSource:0x1:4'
+dotnet-trace collect --providers $events --buffersize 192 --show-child-io `
+    --output "$out/client.nettrace" -- dotnet exec --fx-version 11.0.0 `
+    "$project/bin/Release/net11.0/DataAccessComparison.dll" --trace-tcp-workflows $out
+```
+
+Stop `hpnet_correlated_control` and copy its XEL before removing the container. Decode it using [read-correlated-control.sql](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/read-correlated-control.sql) with the `TracePath` argument as in the previous section. Use the header `Sequence,Utc,SessionId,ConnectionId,Event,Duration,CpuUs,WaitType` for `server.csv`. Build the [EventPipe reader](../../src/recipes/Chapter18/ControlTraceReader/ClientTraceReader.csproj) with locked restore and pass it `client.nettrace` and `client.jsonl`. Run [correlate-control.py](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/correlate-control.py) on the common capture directory. The reproduction uses the normal flag rule with tracing enabled before any measured window begins.
+
+[Flagged request pairs](../artifacts/18/controlled-workflows/correlated-control/flagged-requests.csv) · [Client control event export](../artifacts/18/controlled-workflows/correlated-control/client.jsonl) · [Raw XEL](../artifacts/18/controlled-workflows/correlated-control/hpnet_correlated_control_0_134415645326460000.xel) · [Decoded SQL events](../artifacts/18/controlled-workflows/correlated-control/server.csv) · [Control TCP metadata](../artifacts/18/controlled-workflows/correlated-control/network.csv) · [All workload windows](../artifacts/18/controlled-workflows/correlated-control/workflows.csv)

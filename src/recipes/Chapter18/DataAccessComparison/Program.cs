@@ -2,9 +2,9 @@ using System.Reflection;
 using BenchmarkDotNet.Running;
 using Dapper;
 
-if (args is ["--tcp-workflows", string output])
+if (args is ["--tcp-workflows" or "--trace-tcp-workflows", string output])
 {
-    await TcpWorkflows.RunAsync(output);
+    await TcpWorkflows.RunAsync(output, traceControls: args[0] == "--trace-tcp-workflows");
     return 0;
 }
 

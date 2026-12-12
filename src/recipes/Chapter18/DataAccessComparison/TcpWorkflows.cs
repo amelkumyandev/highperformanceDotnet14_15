@@ -20,7 +20,7 @@ internal static class TcpWorkflows
             Enumerable.Range(1, ChapterDb.LinesPerOrder).Sum(line => 1 + (id * 17 + line * 5) % 23))).ToArray();
 
 
-    internal static async Task RunAsync(string output)
+    internal static async Task RunAsync(string output, bool traceControls = false)
     {
         var settings = new SqlConnectionStringBuilder(Environment.GetEnvironmentVariable("HPNET_CH18_TCP")
             ?? throw new InvalidOperationException("Set HPNET_CH18_TCP for the dedicated TCP fixture."));
@@ -28,12 +28,24 @@ internal static class TcpWorkflows
             || !settings.InitialCatalog.Equals("HpNetChapter18", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Use a TCP connection to the dedicated HpNetChapter18 database.");
 
-        await using var control = new SqlConnection(settings.ConnectionString);
+        var controlSettings = new SqlConnectionStringBuilder(settings.ConnectionString);
+        if (traceControls)
+            controlSettings.ApplicationName = "HPNetChapter18.ControlTrace";
+        await using var control = new SqlConnection(controlSettings.ConnectionString);
         await control.OpenAsync();
+        var trace = traceControls ? ControlTrace.Log : null;
+        if (trace is not null)
+        {
+            var endpoint = await control.QuerySingleAsync<(int SessionId, int ClientPort)>("""
+                SELECT @@SPID, client_tcp_port
+                FROM sys.dm_exec_connections WHERE session_id = @@SPID;
+                """);
+            trace.Session(control.ClientConnectionId.ToString(), endpoint.SessionId, endpoint.ClientPort, Stopwatch.Frequency);
+        }
         await RecordEnvironmentAsync(control, output);
         using var calibration = new StreamWriter(Path.Combine(output, "calibration.csv")) { AutoFlush = true };
         calibration.WriteLine("Attempt,MedianUs,P95Us,Ready");
-        await CalibrateAsync(control, calibration);
+        await CalibrateAsync(control, calibration, trace);
 
         using var process = Process.GetCurrentProcess();
         using var summary = new StreamWriter(Path.Combine(output, "workflows.csv")) { AutoFlush = true };
@@ -71,7 +83,8 @@ internal static class TcpWorkflows
                                 }
 
                                 await Task.WhenAll(lanes.Select((lane, index) => WarmAsync(lane, index)));
-                                var before = await ReadControlAsync(control);
+                                trace?.Block(connections, workload, kind, round + 1, "Before");
+                                var before = await ReadControlAsync(control, trace);
                                 var serverBefore = await Task.WhenAll(lanes.Select(lane => SnapshotAsync(lane.Connection)));
                                 TimeSpan cpuBefore = ProcessCpu(process);
                                 long start = Stopwatch.GetTimestamp();
@@ -81,7 +94,8 @@ internal static class TcpWorkflows
                                 double wall = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                                 double clientCpu = (ProcessCpu(process) - cpuBefore).TotalMilliseconds;
                                 var serverAfter = await Task.WhenAll(lanes.Select(lane => SnapshotAsync(lane.Connection)));
-                                var after = await ReadControlAsync(control);
+                                trace?.Block(connections, workload, kind, round + 1, "After");
+                                var after = await ReadControlAsync(control, trace);
 
                                 if (write)
                                     await VerifyRowsAsync(control, run, firstBatch: 0, batchCount: totalPerLane * connections);
@@ -158,7 +172,7 @@ internal static class TcpWorkflows
         return new Sample(elapsed, lane.Commands.Count);
     }
 
-    private static async Task CalibrateAsync(SqlConnection connection, StreamWriter log)
+    private static async Task CalibrateAsync(SqlConnection connection, StreamWriter log, ControlTrace? trace)
     {
         const int attempts = 30;
         var recent = new Queue<Control>(3);
@@ -166,7 +180,8 @@ internal static class TcpWorkflows
         {
             if (recent.Count == 3)
                 recent.Dequeue();
-            Control observed = await ReadControlAsync(connection);
+            trace?.Block(0, "Calibration", "SelectOne", i, "Calibration");
+            Control observed = await ReadControlAsync(connection, trace);
             recent.Enqueue(observed);
             bool ready = recent.Count == 3 && WithinControlBand(recent);
             log.WriteLine(FormattableString.Invariant($"{i},{observed.MedianUs:F6},{observed.P95Us:F6},{ready}"));
@@ -177,7 +192,7 @@ internal static class TcpWorkflows
         throw new InvalidOperationException("SQL control did not stabilize. Inspect calibration.csv before retrying.");
     }
 
-    private static async Task<Control> ReadControlAsync(SqlConnection connection)
+    private static async Task<Control> ReadControlAsync(SqlConnection connection, ControlTrace? trace)
     {
         var elapsed = new double[24];
         await using var command = new SqlCommand("SELECT 1", connection);
@@ -185,7 +200,9 @@ internal static class TcpWorkflows
         {
             long started = Stopwatch.GetTimestamp();
             object? result = await command.ExecuteScalarAsync();
-            elapsed[i] = Stopwatch.GetElapsedTime(started).TotalMicroseconds;
+            long completed = Stopwatch.GetTimestamp();
+            elapsed[i] = Stopwatch.GetElapsedTime(started, completed).TotalMicroseconds;
+            trace?.Request(i + 1, started, completed);
             if (result is not 1)
                 throw new InvalidOperationException("The SQL control query did not return its sentinel.");
         }

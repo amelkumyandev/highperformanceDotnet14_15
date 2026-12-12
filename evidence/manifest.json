@@ -5467,6 +5467,48 @@
     },
     "evidence/artifacts/18/controlled-workflows/drift-follow-up/trace/environment.txt": {
       "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/calibration.csv": {
+      "sha256": "f2ad001dbf555e39913b6ba1a3a00cfe7f35d58e84f8c33f7338e4d9e54fcf6e"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/client.jsonl": {
+      "sha256": "8981d0fe70a77db87aff093811c8e0967045cb4b0dba8b3fcf3bac9ab2ef0199"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/flagged-requests.csv": {
+      "sha256": "85f5fa3c8a6af5244223df2bc5ec10ea14e137df6d944dee280e3f7b91778464"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/hpnet_correlated_control_0_134415645326460000.xel": {
+      "sha256": "f8e86adb9623e608cd916e2a91bc914c3ef15a4297e3e3ecb4e133c679cb2104"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/network.csv": {
+      "sha256": "3c54af0866a73faf61e35d6e2041ffa836ff4d25a77ff95a9f555e6a8a287389"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/operations.csv": {
+      "sha256": "35d33ff8fad7b2cd834e9252064325e465c098d5364f84a18aca5254f38a1bc6"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/server.csv": {
+      "sha256": "51b761c2a63c2728d4f3b6211b3604f294616f8882068cec395b3d9f3fb4f7f0"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/verification.json": {
+      "sha256": "e4818653da643bb6237d9d21b7951187cbb72f465faa6a4698404f7f17a27044"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/waits.csv": {
+      "sha256": "8e31161b2f74a28a02d04927e8e55c4e349fe75d11f365d520239086c22912ce"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/workflows.csv": {
+      "sha256": "d59cb353cedf52c15f47bdcc01523cb81391f1885cda9b0f00963a73e463ebfb"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/untraced-replay/calibration.csv": {
+      "sha256": "54c1f09a658c2f2ed44c080780534e793907c7728ab1763b23965f6c03c19cf0"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/untraced-replay/workflows.csv": {
+      "sha256": "e7e8c6d4e836f457ce113fea26373db62890f5640275ae0de3a246e05a9f01d0"
+    },
+    "evidence/artifacts/18/controlled-workflows/correlated-control/untraced-replay/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
     }
   }
 }

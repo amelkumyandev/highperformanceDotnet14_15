@@ -75,6 +75,7 @@
     <Project Path="src/recipes/Chapter17/RequestBenchmarks/RequestBenchmarks.csproj" />
   </Folder>
   <Folder Name="/src/recipes/Chapter18/">
+    <Project Path="src/recipes/Chapter18/ControlTraceReader/ClientTraceReader.csproj" />
     <Project Path="src/recipes/Chapter18/DataAccessBenchmarks/DataAccessBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter18/DataAccessComparison/DataAccessComparison.csproj" />
   </Folder>

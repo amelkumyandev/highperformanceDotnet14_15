@@ -1,0 +1,77 @@
+{
+  "controlRequests": 1800,
+  "eventPipeEventsLost": 0,
+  "windows": 36,
+  "workloadOperations": 5760,
+  "clientCaptureSha256": "5216a68edc1f17f534d139d9bb8fb93c4f59ce4f57db59961ce379a730863eec",
+  "flagged": [
+    {
+      "window": [
+        "1",
+        "Commit128",
+        "EfCore",
+        "3",
+        "Before"
+      ],
+      "controlRequests": 24,
+      "clientMedianUs": 738.0,
+      "sqlClientMedianUs": 713.1,
+      "linuxTcpMedianUs": 311.866,
+      "sqlBatchMedianUs": 102,
+      "pairedClientMinusLinuxMedianUs": 430.876,
+      "requestsOverlappingGc": 0,
+      "positiveSqlWaits": 0
+    },
+    {
+      "window": [
+        "1",
+        "Commit128",
+        "EfCore",
+        "3",
+        "After"
+      ],
+      "controlRequests": 24,
+      "clientMedianUs": 2296.6,
+      "sqlClientMedianUs": 2221.6,
+      "linuxTcpMedianUs": 853.581,
+      "sqlBatchMedianUs": 251,
+      "pairedClientMinusLinuxMedianUs": 1217.35,
+      "requestsOverlappingGc": 0,
+      "positiveSqlWaits": 0
+    },
+    {
+      "window": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "2",
+        "Before"
+      ],
+      "controlRequests": 24,
+      "clientMedianUs": 2953.9,
+      "sqlClientMedianUs": 2903.7,
+      "linuxTcpMedianUs": 1285.349,
+      "sqlBatchMedianUs": 323,
+      "pairedClientMinusLinuxMedianUs": 1619.672,
+      "requestsOverlappingGc": 0,
+      "positiveSqlWaits": 0
+    },
+    {
+      "window": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "2",
+        "After"
+      ],
+      "controlRequests": 24,
+      "clientMedianUs": 1348.4,
+      "sqlClientMedianUs": 1299.8,
+      "linuxTcpMedianUs": 550.349,
+      "sqlBatchMedianUs": 181,
+      "pairedClientMinusLinuxMedianUs": 789.903,
+      "requestsOverlappingGc": 0,
+      "positiveSqlWaits": 0
+    }
+  ]
+}
