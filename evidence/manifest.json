@@ -5560,6 +5560,39 @@
     },
     "evidence/artifacts/18/controlled-workflows/elevated-windows/verification.json": {
       "sha256": "927d9bb64f5e5d73901cfae226eae7e0fae8ecb7436239d325b58757910a8711"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/calibration.csv": {
+      "sha256": "123384f8430429e7cc4914e8c8415b8d7e8b68acb269b9e4f19ffa126ae45559"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/guest-function-verification.json": {
+      "sha256": "1ad196b5fdb1d8f554767aa2bb04e804b974c78b95307873c5823e0c354854a3"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/guest-trace-config.txt": {
+      "sha256": "cf58a6d7ec7307effc176476ccb35e52c3a868dfaa4373c6a2871db2da9998db"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/guest-trace-stats.txt": {
+      "sha256": "2b459b833c8ffaeb4bbe90537e0b364d5bf9ce2d7aa3e15950e8576f70082bff"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/handoff-requests.csv": {
+      "sha256": "02a8346b09b4bbd49d8019d9eba762f01a83c2b817be42e124cdc4586283432f"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/operations.csv": {
+      "sha256": "3b150e74571f54fd250d1d01ec54e3747f0f44717ebe05cbd146e618d3dee278"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/verification.json": {
+      "sha256": "8fc16ccc3d32bd026ce018cf135ffc8a715d923ae850aece864d66d812dafecd"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/waits.csv": {
+      "sha256": "a7786a2f3dd7f9019282eda57ca464810299884a2a828d9a607c50fc586b6f0d"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/windows-tcpip-decode.json": {
+      "sha256": "8eee04797ddcaf588af9215a1c59c62475c5d02e1baefa5319aff86019829fa0"
+    },
+    "evidence/artifacts/18/controlled-workflows/guest-handoff/workflows.csv": {
+      "sha256": "3508b37f5e3af83d3c40b98de6119abe91c3585685e9de545005fad0cf10cd51"
     }
   }
 }

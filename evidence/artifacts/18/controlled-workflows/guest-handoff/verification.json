@@ -1,0 +1,514 @@
+{
+  "windows": 36,
+  "operations": 5760,
+  "controls": 1800,
+  "flaggedWindows": 5,
+  "matchedRequests": 240,
+  "linuxCapture": {
+    "eth0": {
+      "received": 385255,
+      "dropped": 28
+    },
+    "docker0": {
+      "received": 380672,
+      "dropped": 74
+    }
+  },
+  "guestClockSamples": 398,
+  "guestObservedRealtimeMinusMonoBoundsNs": [
+    1796951110979678377,
+    1796951110979690036
+  ],
+  "groups": [
+    {
+      "group": [
+        "1",
+        "Commit128",
+        "AdoNet",
+        "1",
+        "Before"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 882.4,
+          "p95": 1141.2
+        },
+        "proxyUs": {
+          "median": 681.6,
+          "p95": 877.2
+        },
+        "tapUs": {
+          "median": 376.557,
+          "p95": 472.544
+        },
+        "containerUs": {
+          "median": 337.441,
+          "p95": 432.448
+        },
+        "sqlUs": {
+          "median": 101,
+          "p95": 192
+        },
+        "windowsToTapAndBackUs": {
+          "median": 313.655,
+          "p95": 404.656
+        },
+        "clientOutsideTapUs": {
+          "median": 522.204,
+          "p95": 668.656
+        },
+        "guestIngressUs": {
+          "median": 17.567,
+          "p95": 27.364
+        },
+        "guestReturnUs": {
+          "median": 22.025,
+          "p95": 38.688
+        }
+      }
+    },
+    {
+      "group": [
+        "1",
+        "Commit128",
+        "AdoNet",
+        "1",
+        "After"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 2403.5,
+          "p95": 4419.5
+        },
+        "proxyUs": {
+          "median": 2017.3,
+          "p95": 3967.4
+        },
+        "tapUs": {
+          "median": 960.738,
+          "p95": 2811.378
+        },
+        "containerUs": {
+          "median": 818.577,
+          "p95": 2662.475
+        },
+        "sqlUs": {
+          "median": 263,
+          "p95": 335
+        },
+        "windowsToTapAndBackUs": {
+          "median": 870.186,
+          "p95": 2017.316
+        },
+        "clientOutsideTapUs": {
+          "median": 1208.997,
+          "p95": 2526.016
+        },
+        "guestIngressUs": {
+          "median": 48.344,
+          "p95": 75.145
+        },
+        "guestReturnUs": {
+          "median": 88.084,
+          "p95": 130.198
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "1",
+        "Before"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 4571.4,
+          "p95": 26653.3
+        },
+        "proxyUs": {
+          "median": 4131.0,
+          "p95": 26032.3
+        },
+        "tapUs": {
+          "median": 2758.465,
+          "p95": 23376.391
+        },
+        "containerUs": {
+          "median": 2429.747,
+          "p95": 18331.62
+        },
+        "sqlUs": {
+          "median": 424,
+          "p95": 2507
+        },
+        "windowsToTapAndBackUs": {
+          "median": 1292.233,
+          "p95": 7857.651
+        },
+        "clientOutsideTapUs": {
+          "median": 1864.754,
+          "p95": 8630.551
+        },
+        "guestIngressUs": {
+          "median": 52.182,
+          "p95": 353.54
+        },
+        "guestReturnUs": {
+          "median": 104.284,
+          "p95": 453.451
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "1",
+        "After"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 4312.1,
+          "p95": 10767.4
+        },
+        "proxyUs": {
+          "median": 3081.7,
+          "p95": 9419.9
+        },
+        "tapUs": {
+          "median": 1621.47,
+          "p95": 7882.661
+        },
+        "containerUs": {
+          "median": 1385.199,
+          "p95": 7741.495
+        },
+        "sqlUs": {
+          "median": 420,
+          "p95": 3543
+        },
+        "windowsToTapAndBackUs": {
+          "median": 850.706,
+          "p95": 3004.53
+        },
+        "clientOutsideTapUs": {
+          "median": 1411.663,
+          "p95": 3637.43
+        },
+        "guestIngressUs": {
+          "median": 46.547,
+          "p95": 112.743
+        },
+        "guestReturnUs": {
+          "median": 82.028,
+          "p95": 219.022
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "EfCore",
+        "1",
+        "Before"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 8798.6,
+          "p95": 23947.0
+        },
+        "proxyUs": {
+          "median": 8001.1,
+          "p95": 22946.2
+        },
+        "tapUs": {
+          "median": 2236.177,
+          "p95": 14163.876
+        },
+        "containerUs": {
+          "median": 2069.308,
+          "p95": 13974.431
+        },
+        "sqlUs": {
+          "median": 482,
+          "p95": 1096
+        },
+        "windowsToTapAndBackUs": {
+          "median": 2724.968,
+          "p95": 17326.505
+        },
+        "clientOutsideTapUs": {
+          "median": 3458.405,
+          "p95": 18044.205
+        },
+        "guestIngressUs": {
+          "median": 48.447,
+          "p95": 270.758
+        },
+        "guestReturnUs": {
+          "median": 137.158,
+          "p95": 367.939
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "EfCore",
+        "1",
+        "After"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 4249.1,
+          "p95": 16062.9
+        },
+        "proxyUs": {
+          "median": 3704.5,
+          "p95": 15477.6
+        },
+        "tapUs": {
+          "median": 2620.301,
+          "p95": 13582.895
+        },
+        "containerUs": {
+          "median": 2385.229,
+          "p95": 13434.72
+        },
+        "sqlUs": {
+          "median": 378,
+          "p95": 4272
+        },
+        "windowsToTapAndBackUs": {
+          "median": 1894.705,
+          "p95": 7449.353
+        },
+        "clientOutsideTapUs": {
+          "median": 2480.005,
+          "p95": 8053.953
+        },
+        "guestIngressUs": {
+          "median": 34.269,
+          "p95": 647.294
+        },
+        "guestReturnUs": {
+          "median": 55.986,
+          "p95": 173.161
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "Dapper",
+        "2",
+        "Before"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 2894.6,
+          "p95": 17695.5
+        },
+        "proxyUs": {
+          "median": 2524.2,
+          "p95": 17176.4
+        },
+        "tapUs": {
+          "median": 1458.709,
+          "p95": 16371.483
+        },
+        "containerUs": {
+          "median": 1348.225,
+          "p95": 15645.934
+        },
+        "sqlUs": {
+          "median": 347,
+          "p95": 4368
+        },
+        "windowsToTapAndBackUs": {
+          "median": 743.581,
+          "p95": 2291.427
+        },
+        "clientOutsideTapUs": {
+          "median": 1178.281,
+          "p95": 2750.727
+        },
+        "guestIngressUs": {
+          "median": 74.32,
+          "p95": 139.518
+        },
+        "guestReturnUs": {
+          "median": 93.526,
+          "p95": 540.397
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "Dapper",
+        "2",
+        "After"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 7112.7,
+          "p95": 17751.7
+        },
+        "proxyUs": {
+          "median": 6589.3,
+          "p95": 16970.3
+        },
+        "tapUs": {
+          "median": 2579.993,
+          "p95": 9746.937
+        },
+        "containerUs": {
+          "median": 2125.31,
+          "p95": 9295.207
+        },
+        "sqlUs": {
+          "median": 406,
+          "p95": 2912
+        },
+        "windowsToTapAndBackUs": {
+          "median": 1752.657,
+          "p95": 6837.848
+        },
+        "clientOutsideTapUs": {
+          "median": 2276.102,
+          "p95": 9834.24
+        },
+        "guestIngressUs": {
+          "median": 39.77,
+          "p95": 121.817
+        },
+        "guestReturnUs": {
+          "median": 83.419,
+          "p95": 449.054
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "2",
+        "Before"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 4638.1,
+          "p95": 23482.1
+        },
+        "proxyUs": {
+          "median": 4109.3,
+          "p95": 21684.0
+        },
+        "tapUs": {
+          "median": 2016.371,
+          "p95": 14400.811
+        },
+        "containerUs": {
+          "median": 1541.229,
+          "p95": 14265.763
+        },
+        "sqlUs": {
+          "median": 397,
+          "p95": 4809
+        },
+        "windowsToTapAndBackUs": {
+          "median": 2567.541,
+          "p95": 13576.657
+        },
+        "clientOutsideTapUs": {
+          "median": 3029.941,
+          "p95": 14059.557
+        },
+        "guestIngressUs": {
+          "median": 36.65,
+          "p95": 154.66
+        },
+        "guestReturnUs": {
+          "median": 87.82,
+          "p95": 137.19
+        }
+      }
+    },
+    {
+      "group": [
+        "4",
+        "Commit128",
+        "AdoNet",
+        "2",
+        "After"
+      ],
+      "metrics": {
+        "clientUs": {
+          "median": 4933.3,
+          "p95": 15138.4
+        },
+        "proxyUs": {
+          "median": 4434.8,
+          "p95": 14654.6
+        },
+        "tapUs": {
+          "median": 3586.524,
+          "p95": 10752.75
+        },
+        "containerUs": {
+          "median": 3495.309,
+          "p95": 10632.883
+        },
+        "sqlUs": {
+          "median": 386,
+          "p95": 3231
+        },
+        "windowsToTapAndBackUs": {
+          "median": 997.753,
+          "p95": 4745.726
+        },
+        "clientOutsideTapUs": {
+          "median": 1438.553,
+          "p95": 5203.626
+        },
+        "guestIngressUs": {
+          "median": 38.652,
+          "p95": 210.518
+        },
+        "guestReturnUs": {
+          "median": 71.178,
+          "p95": 148.199
+        }
+      }
+    }
+  ],
+  "workloadCommit": "1529069ee90b095e010fa07f48b3f1c0d4640ca2",
+  "sdk": "11.0.100",
+  "target": "net11.0",
+  "csharp": "15.0",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "runtimeArchitecture": "Windows x64",
+  "sqlServer": "17.0.5075.4",
+  "guestKernel": "6.6.114.1-microsoft-standard-WSL2",
+  "proxy": "Rancher Desktop host-switch.exe",
+  "qpcHz": 10000000,
+  "clientEventPipeEventsLost": 0,
+  "windowsTcpEventsLost": 0,
+  "localCaptureSha256": {
+    "windows-network.etl": "4117042b6b35a13f8c3bd193dae1b0d4e76e1021a77fcd5e2761523c3141b7c8",
+    "guest-trace.txt": "510e0a06e1baf2c07f2a216d8565801b75ec3de8da8eb9035274502c696f9c6a",
+    "client.nettrace": "024dbe737e69012839bb5b5497f5a9ccae9a93e12b3ff1fde3395f82a14eb5b8",
+    "guest-packets.csv": "e9a73754633d6b6727e089ffb5509980dbe7e33878404dffa4f413f269839e0f",
+    "network.csv": "cba7b3893522f73e8ca7c9d562ae14c8ce3a6828a32aef1e6165380462258e80"
+  }
+}

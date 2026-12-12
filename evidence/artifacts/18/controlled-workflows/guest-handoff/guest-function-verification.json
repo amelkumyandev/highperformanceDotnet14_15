@@ -1,0 +1,77 @@
+{
+  "guestFunctionCalls": {
+    "enqueue": 305029,
+    "dequeue": 466202
+  },
+  "guestFunctionOverrun": 0,
+  "guestFunctionCommitOverrun": 0,
+  "guestFunctionDropped": 0,
+  "matchedControlsWithNearbyInbound": 236,
+  "matchedControlsWithNearbyOutbound": 200,
+  "realtimeMinusMonotonicOffsetBandNs": [
+    1796951110979678377,
+    1796951110979690036
+  ],
+  "causalBounds": {
+    "1/Commit128/AdoNet/1": {
+      "clockOffsetBoundWidthUs": 238.21,
+      "ordinal": 529,
+      "inboundUs": [
+        234.293,
+        472.503
+      ],
+      "outboundUs": [
+        1801.508,
+        2039.718
+      ]
+    },
+    "4/Commit128/AdoNet/1": {
+      "clockOffsetBoundWidthUs": 455.502,
+      "ordinal": 1373,
+      "inboundUs": [
+        13783.62,
+        14239.122
+      ],
+      "outboundUs": [
+        918.928,
+        1374.43
+      ]
+    },
+    "4/Commit128/EfCore/1": {
+      "clockOffsetBoundWidthUs": 466.086,
+      "ordinal": 1466,
+      "inboundUs": [
+        1134.136,
+        1600.222
+      ],
+      "outboundUs": [
+        16225.905,
+        16691.991
+      ]
+    },
+    "4/Commit128/Dapper/2": {
+      "clockOffsetBoundWidthUs": 399.597,
+      "ordinal": 1552,
+      "inboundUs": [
+        14852.375,
+        15251.972
+      ],
+      "outboundUs": [
+        260.171,
+        659.768
+      ]
+    },
+    "4/Commit128/AdoNet/2": {
+      "clockOffsetBoundWidthUs": 452.301,
+      "ordinal": 1630,
+      "inboundUs": [
+        17216.476,
+        17668.777
+      ],
+      "outboundUs": [
+        2783.939,
+        3236.24
+      ]
+    }
+  }
+}

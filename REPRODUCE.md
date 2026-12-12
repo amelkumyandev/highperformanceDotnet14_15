@@ -378,7 +378,7 @@ Before timing, run sample blocks of 24 `SELECT 1` operations on a separate contr
 
 Keep the per-operation file, per-round summary, calibration, and session waits. The procedure captures workload-session SQL CPU and wait deltas and client process CPU. It counts application data commands separately from transaction control and validation. When finished, stop the dedicated container with `docker stop hpnet-ch18-tcp-audit` and clear the three fixture environment variables. [SQL Server session wait statistics](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-exec-session-wait-stats-transact-sql?view=sql-server-ver17)
 
-For a diagnostic pass, follow the same fixture with [matched SQL, client, Linux, and elevated Windows TCP and scheduling traces](evidence/index/chapter-18.md#elevated-windows-traces). The trace evidence includes the Windows capture settings and before-and-after requests for each naturally flagged window.
+For a diagnostic pass, follow the same fixture with [matched SQL, client, Linux, and elevated Windows TCP and scheduling traces](evidence/index/chapter-18.md#elevated-windows-traces). The trace evidence includes the Windows capture settings and before-and-after requests for each naturally flagged window. For the next boundary, use the [Windows proxy and Linux guest handoff capture](evidence/index/chapter-18.md#windows-proxy-to-linux-guest-handoff).
 
 ## Verify publication evidence
 

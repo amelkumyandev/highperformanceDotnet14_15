@@ -1,0 +1,144 @@
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu0/stats
+entries: 363170
+overrun: 0
+commit overrun: 0
+bytes: 10219884
+oldest event ts: 143597.724663
+now ts: 143802.740042
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu1/stats
+entries: 98431
+overrun: 0
+commit overrun: 0
+bytes: 2770756
+oldest event ts: 143597.902079
+now ts: 143802.741512
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu10/stats
+entries: 44887
+overrun: 0
+commit overrun: 0
+bytes: 1264088
+oldest event ts: 143604.064366
+now ts: 143802.743500
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu11/stats
+entries: 30029
+overrun: 0
+commit overrun: 0
+bytes: 845744
+oldest event ts: 143597.724315
+now ts: 143802.749990
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu12/stats
+entries: 37393
+overrun: 0
+commit overrun: 0
+bytes: 1053324
+oldest event ts: 143602.723246
+now ts: 143802.753342
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu13/stats
+entries: 42943
+overrun: 0
+commit overrun: 0
+bytes: 1209520
+oldest event ts: 143601.834590
+now ts: 143802.754954
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu14/stats
+entries: 26783
+overrun: 0
+commit overrun: 0
+bytes: 754968
+oldest event ts: 143600.237439
+now ts: 143802.762723
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu15/stats
+entries: 28420
+overrun: 0
+commit overrun: 0
+bytes: 800544
+oldest event ts: 143597.849259
+now ts: 143802.769741
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu2/stats
+entries: 106034
+overrun: 0
+commit overrun: 0
+bytes: 2983964
+oldest event ts: 143598.017250
+now ts: 143802.776182
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu3/stats
+entries: 75281
+overrun: 0
+commit overrun: 0
+bytes: 2118924
+oldest event ts: 143597.849263
+now ts: 143802.780651
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu4/stats
+entries: 66546
+overrun: 0
+commit overrun: 0
+bytes: 1873368
+oldest event ts: 143597.727778
+now ts: 143802.782234
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu5/stats
+entries: 73242
+overrun: 0
+commit overrun: 0
+bytes: 2061752
+oldest event ts: 143597.902034
+now ts: 143802.783646
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu6/stats
+entries: 64072
+overrun: 0
+commit overrun: 0
+bytes: 1803520
+oldest event ts: 143603.891108
+now ts: 143802.785186
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu7/stats
+entries: 58937
+overrun: 0
+commit overrun: 0
+bytes: 1659356
+oldest event ts: 143600.205913
+now ts: 143802.788429
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu8/stats
+entries: 48350
+overrun: 0
+commit overrun: 0
+bytes: 1361432
+oldest event ts: 143597.883042
+now ts: 143802.791289
+dropped events: 0
+read events: 0
+/sys/kernel/tracing/instances/hpnet_ch18_vsock_22434/per_cpu/cpu9/stats
+entries: 27913
+overrun: 0
+commit overrun: 0
+bytes: 786680
+oldest event ts: 143601.823799
+now ts: 143802.802367
+dropped events: 0
+read events: 0

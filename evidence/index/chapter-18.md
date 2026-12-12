@@ -347,3 +347,56 @@ wpr -stop "$($out.FullName)/windows-scheduling.etl" -skipPdbGen -instancename HP
 
 In the trace viewer, the TCP provider's `TcpDataTransferSend` and `TcpDeliverySatisfied` events mark the four Windows boundaries. Correlate the client and proxy process IDs with the reverse socket directions and capture the Windows performance-counter timestamps. For a ready-to-dispatch pair, use the matching thread ID from the ready event and the next context switch onto a CPU. Confirm request nesting and inspect loss counters before interpreting any absence of activity. A control breach can occur in different cases or rounds on another run. [Microsoft netsh trace reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-trace) · [Thread scheduling in WPA](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-xperf-wpa-wpr)
 
+### Windows proxy to Linux guest handoff
+
+This diagnostic pass used SDK 11.0.100, `net11.0`, C# 15, Windows x64 runtime build 11.0.26.53018, the pinned SQL Server 17.0.5075.4 image, and WSL 2 kernel 6.6.114.1. It completed 5,760 verified operations across 36 windows and correlated all 1,800 serial calibration and control requests against SqlClient, SQL Server, and the container interface. Five windows crossed the existing control band. All 240 before-and-after controls from those windows matched the additional Windows proxy, guest TAP, and guest bridge observations. Each block had 24 controls and used the same separate SqlClient connection. The library names below identify the workload next to the controls. [Run settings and verification](../artifacts/18/controlled-workflows/guest-handoff/verification.json) · [All windows](../artifacts/18/controlled-workflows/guest-handoff/workflows.csv) · [All workload operations](../artifacts/18/controlled-workflows/guest-handoff/operations.csv)
+
+A TAP interface lets a user-space process pass Ethernet frames to and from the guest kernel. The guest's `vm-switch` held a `/dev/net/tun` descriptor attached to the TAP interface named `eth0`. Linux function tracing recorded `vm-switch` using Hyper-V socket read and write paths. Hyper-V sockets carry streams across the host and guest boundary using the virtualization transport. The function events identify the process and transport. They lack a fixture stream identifier, so the timed per-request boundary is the identifiable frame at TAP. Within Linux, the same TCP sequence, acknowledgment, and length matched each frame through `docker0` to the SQL container. The encrypted payload digests agreed between TAP and `docker0`. On Windows, the TCP send and delivery events identified the matching loopback connection and `host-switch.exe`. [Microsoft Hyper-V sockets](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/make-integration-service) · [Guest configuration](../artifacts/18/controlled-workflows/guest-handoff/guest-trace-config.txt) · [Matched request timestamps](../artifacts/18/controlled-workflows/guest-handoff/handoff-requests.csv)
+
+| Flagged Commit128 window | Client round trip, ms | Proxy receive to reply, ms | Guest TAP round trip, ms | Paired time between proxy and TAP in both directions, ms |
+| --- | ---: | ---: | ---: | ---: |
+| ADO.NET, one connection, round 1 | 0.882 → 2.404 | 0.682 → 2.017 | 0.377 → 0.961 | 0.314 → 0.870 |
+| ADO.NET, four connections, round 1 | 4.571 → 4.312 | 4.131 → 3.082 | 2.758 → 1.621 | 1.292 → 0.851 |
+| EF Core, four connections, round 1 | 8.799 → 4.249 | 8.001 → 3.705 | 2.236 → 2.620 | 2.725 → 1.895 |
+| Dapper, four connections, round 2 | 2.895 → 7.113 | 2.524 → 6.589 | 1.459 → 2.580 | 0.744 → 1.753 |
+| ADO.NET, four connections, round 2 | 4.638 → 4.933 | 4.109 → 4.435 | 2.016 → 3.587 | 2.568 → 0.998 |
+
+The table shows nearest-rank before and after medians. The final column subtracts the guest TAP elapsed time from the Windows proxy elapsed time for each request before taking the median. Each duration uses its own clock. The result contains both directions of the handoff. It includes user-space work at the proxy and guest switch and any time in the transport between them.
+
+The directions can be bounded without treating the two clocks as synchronized. Let `wIn` and `wOut` be the Windows proxy receive and reply timestamps, and let `gIn` and `gOut` be the corresponding guest TAP timestamps, expressed in the same units. If one clock offset applies across the paired blocks, causality requires `wIn - gIn ≤ offset ≤ wOut - gOut` for every request. Intersect those intervals and apply the resulting offset range to each direction. This calculation bounds elapsed time across the observed endpoints under the fixed-offset assumption. It gives no timestamp for the moment the Hyper-V transport made the data available. [Direction calculations](../artifacts/18/controlled-workflows/guest-handoff/guest-function-verification.json)
+
+- **Inbound delay.** Control 1630, in the four-connection ADO.NET round 2 before block, took 23.482 ms end to end. The guest TAP exchange took 1.231 ms, leaving 20.453 ms of the Windows proxy interval outside the TAP exchange. Under the clock assumption, 17.216–17.669 ms lay from Windows proxy receive to guest TAP ingress.
+- **Return delay.** Control 1466, in the four-connection EF Core round 1 before block, took 27.235 ms. It spent 8.784 ms inside the TAP exchange. Of the 17.826 ms outside that exchange within the proxy interval, 16.226–16.692 ms lay on the return leg under the same assumption.
+- **Delay inside the guest.** Control 1369, in the four-connection ADO.NET round 1 before block, took 60.385 ms. TAP turnaround was 51.754 ms and the container-interface exchange took 51.617 ms. The recorded SQL batch took 0.768 ms. Those observations locate most of this tail in the container-side exchange and leave the activity within that exchange unresolved.
+
+The Windows TCP and client EventPipe traces reported zero lost events. The guest function recorder reported zero trace-buffer overruns or dropped events. Across the interface capture, the TAP socket dropped 28 packets and the bridge socket dropped 74. All 240 selected controls still had a unique matching packet pair at every required checkpoint. No client GC pause or positive SQL wait was recorded on those controls. The individual observations explain where the sampled requests spent time. The captures leave the split among proxy processing, guest switch scheduling, and Hyper-V transport within the handoff intervals unresolved. [Windows decode counts](../artifacts/18/controlled-workflows/guest-handoff/windows-tcpip-decode.json) · [Guest trace loss counters](../artifacts/18/controlled-workflows/guest-handoff/guest-trace-stats.txt) · [Capture counts and raw trace digests](../artifacts/18/controlled-workflows/guest-handoff/verification.json)
+
+#### Capture the guest handoff
+
+Use the [matched control setup](#matched-client-and-sql-traces-from-flagged-windows), including the existing SQL-container packet capture. On the measured Rancher Desktop topology, the added Linux capture observes ports 15433 at TAP and 1433 at `docker0`. Use the Linux guest that owns the container host network namespace. In an elevated PowerShell, start the Windows TCP provider with a named file session. The capture writes timestamped TCP metadata. [Microsoft logman reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-trace)
+
+```powershell
+$trace = New-Item -ItemType Directory -Path ./replay/ch18-guest-handoff
+logman create trace HPNetChapter18GuestTcp -ets -o "$($trace.FullName)/windows-network.etl" `
+    -f bin -max 1536 -ct perf -bs 128 -nb 64 256 -p Microsoft-Windows-TCPIP 0x0000000700000000 5
+```
+
+In the ordinary PowerShell, start the guest interface capture using the same pinned local Python image as the matched procedure. Wait for `READY` before starting the workload. In a separate shell, run the linked guest function script as root in the WSL distribution. Pass the Linux path to an existing capture directory as its only argument. The measured run invoked it with `unshare -m sh` to put the `tracefs` mount in a private mount namespace. After the workload ends, create the `guest-stop` file in that directory and wait for `guest-finished`. [Guest packet capture](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/capture-guest-tap.py) · [Guest function capture](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/capture-guest-vsock.sh)
+
+```powershell
+$diag = (Resolve-Path './src/recipes/Chapter18/DataAccessComparison/diagnostics').Path
+docker run -d --name hpnet-ch18-guest-tap --cap-drop ALL --cap-add NET_RAW --network host `
+    --mount "type=bind,source=$diag,target=/tools,readonly" `
+    sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 `
+    python -u /tools/capture-guest-tap.py
+docker logs hpnet-ch18-guest-tap
+```
+
+Run `--trace-tcp-workflows` as above. After the workload, terminate the guest packet collector so it writes its loss counters, save its output, and remove that collector. Stop the named Windows trace in the elevated shell.
+
+```powershell
+docker kill --signal TERM hpnet-ch18-guest-tap
+docker logs -f hpnet-ch18-guest-tap | Set-Content ./replay/ch18-guest-handoff/guest-packets.csv
+docker rm hpnet-ch18-guest-tap
+logman stop HPNetChapter18GuestTcp -ets
+```
