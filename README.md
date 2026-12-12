@@ -204,6 +204,8 @@ For a separate managed heap capture, run `dotnet run --project $sample -c Releas
 
 `MemoryPressureLab` runs an allocation burst against a fixed-size ring and compares the cost of stores to an older reference array with the time of a separate collection. Both projects target net11.0. Use SDK 11.0.100 and runtime 11.0.0 across heap budgets, source ages, and pooling strategies.
 
+[Reproduce the LOH sweep and CompactOnce comparison](REPRODUCE.md#chapter-8-loh-sweeping-and-compaction). The same alternating live and dead buffers feed both blocking Gen 2 collections. The trace reader matches survivor address changes against the runtime's movement ranges.
+
 Run the following in PowerShell 7. The driver starts a fresh sample process per limit, clears inherited GC overrides and checks the effective cap and GC flavor. The 24 MiB case reports elapsed time to allocation failure when it cannot finish. [Microsoft’s GC configuration reference](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector#heap-hard-limit)
 
 ```powershell

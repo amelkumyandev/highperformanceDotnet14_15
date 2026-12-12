@@ -411,6 +411,30 @@ dotnet tool install dotnet-trace --version 10.0.750501 --tool-path ./gen2-tools 
     -TraceTool ./gen2-tools/dotnet-trace.exe -Output ./replay/gen2 -Repeats 7
 ```
 
+## Chapter 8 LOH sweeping and compaction
+
+Use PowerShell 7 on Windows x64 with SDK 11.0.100 and runtime 11.0.0 build 11.0.26.53018. Put that SDK's `dotnet` on PATH and point DOTNET_ROOT at its installation directory. The driver starts a fresh process per case and alternates order across seven pairs. Both use one Workstation GC heap, background GC off, Batch latency, DATAS off, four visible logical processors, and the default 85,000-byte LOH threshold. Both allocate and fill 384 arrays of 256 KiB, then release the even slots. Only the measured call's LOH policy changes. [Microsoft's LOH compaction API](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.gcsettings.largeobjectheapcompactionmode?view=net-11.0)
+
+```powershell
+$lab = './src/recipes/Chapter08/MemoryPressureLab'
+dotnet restore $lab --locked-mode
+dotnet build $lab -c Release --no-restore -p:LangVersion=15.0
+$tools = Join-Path $env:TEMP ('loh-tools-' + (New-Guid).ToString('N'))
+dotnet tool install dotnet-trace --version 10.0.750501 --tool-path $tools --allow-roll-forward
+$runs = Join-Path $env:TEMP ('loh-runs-' + (New-Guid).ToString('N'))
+$app = "$lab/bin/Release/net11.0/MemoryPressureLab.dll"
+& "$lab/Compare-LohCompaction.ps1" -Dll $app -Output $runs -TraceTool "$tools/dotnet-trace.exe" -Repeats 7
+```
+
+The runner writes each raw trace, worker JSON, decoded events, and a combined CSV. To read the same published pair from the archive, substitute these paths with the corresponding local run files if needed. The reader checks the blocking Gen 2 window, the LOH size, and the address changes covered by runtime movement records. [Microsoft's GC event reference](https://learn.microsoft.com/en-us/dotnet/fundamentals/diagnostics/runtime-garbage-collection-events)
+
+```powershell
+$archive = './evidence/artifacts/08/loh'
+foreach ($case in 'default', 'compact-once') {
+    dotnet exec --fx-version 11.0.0 $app --read-loh "$archive/loh-$case-01.nettrace" "$archive/loh-$case-01.worker.json"
+}
+```
+
 ## Chapter 14 fixed arrival sweep
 
 The Windows runner starts three processes. A process affinity mask restricts the arrival generator to one logical processor, where it sends timestamped releases through a named pipe. The workload process applies admission, fetches the payloads, and runs compression. A Kestrel process serves the fixture bodies. These two processes exclude the generator's logical processor from their masks. Windows can still schedule other work on that processor. Use a host with at least two available logical processors. The shared high-resolution Windows clock lets the reader separate generator lateness from pipe delivery and receiving delay. [Windows process affinity](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setprocessaffinitymask) · [Windows high-resolution time stamps](https://learn.microsoft.com/windows/win32/sysinfo/acquiring-high-resolution-time-stamps)

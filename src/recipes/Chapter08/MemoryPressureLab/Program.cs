@@ -25,8 +25,14 @@ switch (args)
         return 0;
     case ["--read-server-gen2", var path, var background] when (background is "on" or "off") && File.Exists(path):
         return ServerGen2Trace.Run(path, background == "on");
+    case ["--loh", var policy] when policy is "default" or "compact-once":
+        LohCompaction.Run(policy == "compact-once");
+        return 0;
+    case ["--read-loh", var path, var worker] when File.Exists(path) && File.Exists(worker):
+        return LohCompactionTrace.Run(path, worker);
     default:
         Console.Error.WriteLine("Usage: MemoryPressureLab --mode-probe <mode> <blocks> | --ceiling | --stores old|young | --read-trace <file> [--timeline] | --server-gen2 on|off | --read-server-gen2 <file> on|off");
+        Console.Error.WriteLine("       MemoryPressureLab --loh default|compact-once | --read-loh <trace> <worker.json>");
         return 2;
 }
 
