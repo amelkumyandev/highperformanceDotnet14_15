@@ -33,6 +33,16 @@ if (args is ["--inspect"])
                 throw new InvalidOperationException($"Unexpected opcode {opcode} in the sample call site.");
         }
     }
+
+    byte[]? missing = null;
+    try
+    {
+        Console.WriteLine($"Null array: {missing!.SumBytes()}.");
+    }
+    catch (NullReferenceException)
+    {
+        Console.WriteLine("Null array: NullReferenceException.");
+    }
 }
 else
 {

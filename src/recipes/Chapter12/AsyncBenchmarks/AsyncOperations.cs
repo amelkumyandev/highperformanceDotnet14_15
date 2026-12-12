@@ -67,6 +67,31 @@ internal static class AsyncOperations
         AsyncEvents.Log.Phase("FaultObserved");
 
         Console.WriteLine("Inline, suspended, canceled and faulted cases verified for Task and ValueTask.");
+        await VerifyAmbientFlow();
+    }
+
+    private static async Task VerifyAmbientFlow()
+    {
+        var ambient = new AsyncLocal<string?> { Value = "await-caller" };
+        var gate = NewGate();
+        Task<string?> pending = ReadAmbientAfterAwait(gate.Task, ambient);
+        if (pending.IsCompleted)
+            throw new InvalidOperationException("The ambient-state check did not suspend.");
+
+        ambient.Value = "gate-completer";
+        gate.SetResult(Input);
+        string? resumedValue = await pending;
+        if (resumedValue != "await-caller" || ambient.Value != "gate-completer")
+            throw new InvalidOperationException("The continuation or caller observed the wrong ambient state.");
+
+        Console.WriteLine("AsyncLocal flow verified across suspension with ConfigureAwait(false).");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static async Task<string?> ReadAmbientAfterAwait(Task gate, AsyncLocal<string?> ambient)
+    {
+        await gate.ConfigureAwait(false);
+        return ambient.Value;
     }
 
     private static async Task ObserveCancellation(ValueTask<int> value, CancellationToken expected)
@@ -97,7 +122,12 @@ internal static class AsyncOperations
 
     internal static async Task Inspect()
     {
-        foreach (string name in new[] { nameof(ReadTask), nameof(ReadValueTask), nameof(StackEntry), nameof(StackChild) })
+        string[] inspectedMethods =
+        [
+            nameof(ReadTask), nameof(ReadValueTask), nameof(ReadAmbientAfterAwait),
+            nameof(StackEntry), nameof(StackChild)
+        ];
+        foreach (string name in inspectedMethods)
         {
             MethodInfo method = typeof(AsyncOperations).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic)!;
             var state = method.GetCustomAttribute<AsyncStateMachineAttribute>();

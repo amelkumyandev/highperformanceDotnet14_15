@@ -215,8 +215,10 @@ Companion source [SpanMigration.csproj](src/recipes/Chapter05/SpanMigration/Span
 Companion source [Program.cs](src/recipes/Chapter05/SpanMigration/Program.cs).
 
 ```powershell
-dotnet run --project .\SpanMigration.csproj -c Release -- --inspect
-dotnet run --project .\SpanMigration.csproj -c Release -- --filter "*" `
+dotnet run --project .\SpanMigration.csproj -c Release -p:LangVersion=13.0 -- --inspect
+dotnet run --project .\SpanMigration.csproj -c Release -p:LangVersion=14.0 -- --inspect
+dotnet run --project .\SpanMigration.csproj -c Release -p:LangVersion=15.0 -- --inspect
+dotnet run --project .\SpanMigration.csproj -c Release -p:LangVersion=15.0 -- --filter "*" `
   --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
 ```
 

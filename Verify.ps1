@@ -133,7 +133,7 @@ try {
     Invoke-Recipe '03-inlining' 03 InliningBenchmarks @('--verify') 'same checksum'
     Invoke-Recipe '04-abstraction' 04 AbstractionBenchmarks @('--inspect')
     Invoke-Recipe '05-ownership' 05 DataOwnership @('--inspect')
-    Invoke-Recipe '05-span' 05 SpanMigration @('--inspect')
+    Invoke-Recipe '05-span' 05 SpanMigration @('--inspect') 'Null array: 0\.'
     Invoke-Check '06-worker' {
         $log = Invoke-Checked '06-worker' $dotnetExe @('exec', '--fx-version', $runtime, (Recipe-Dll 06 DeploymentWorker)) @('FIRST', 'WARM', 'EXIT')
         $observed = Get-Content -LiteralPath $log -Raw
@@ -192,8 +192,8 @@ try {
     Invoke-Recipe '09-concurrent-collections' 09 CollectionBenchmarks @('--verify-concurrent')
     Invoke-Recipe '10-linq' 10 LinqBenchmarks @('--verify')
     Invoke-Recipe '11-layout-and-simd' 11 CpuMemoryBenchmarks @('--verify')
-    Invoke-Recipe '12-default-async' 12 AsyncBenchmarks.Net11 @('--verify')
-    Invoke-Recipe '12-runtime-async' 12 RuntimeAsyncBenchmarks @('--verify')
+    Invoke-Recipe '12-default-async' 12 AsyncBenchmarks.Net11 @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
+    Invoke-Recipe '12-runtime-async' 12 RuntimeAsyncBenchmarks @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
     Invoke-Recipe '12-schedulers' 12 AsyncBenchmarks.Net11 @('--verify-schedulers')
     Invoke-Recipe '13-parallel' 13 ParallelBenchmarks @('--verify')
     Invoke-Recipe '14-channels-and-locks' 14 ConcurrencyBenchmarks @('--verify')

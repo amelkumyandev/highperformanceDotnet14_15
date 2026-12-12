@@ -12,8 +12,10 @@ Each listing is a standalone console project. The examples use the same code and
 | 6. [Call a span extension directly on an array](net10.0/SpanExtension/Program.cs) | `net10.0` | `14.0` | [`SpanExtension.csproj`](net10.0/SpanExtension/SpanExtension.csproj) | `16` |
 | 7. [Validate in a property and skip a null assignment](net10.0/FieldNull/Program.cs) | `net10.0` | `14.0` | [`FieldNull.csproj`](net10.0/FieldNull/FieldNull.csproj) | `0` |
 | 8. [Pass a comparer in a collection expression](net11.0/CollectionArguments/Program.cs) | `net11.0` | `15.0` | [`CollectionArguments.csproj`](net11.0/CollectionArguments/CollectionArguments.csproj) | `1` |
-| 9. [Handle both cases of a union](net11.0/Union/Program.cs) | `net11.0` | `15.0` | [`Union.csproj`](net11.0/Union/Union.csproj) | `42` |
+| 9. [Handle union cases and default](net11.0/Union/Program.cs) | `net11.0` | `15.0` | [`Union.csproj`](net11.0/Union/Union.csproj) | `hit 42`, then `uninitialized` |
 | 10. [Use a narrow unsafe expression](net11.0/MemorySafety/Program.cs) | `net11.0` | `preview` | [`MemorySafety.csproj`](net11.0/MemorySafety/MemorySafety.csproj) `Features=updated-memory-safety-rules`, `AllowUnsafeBlocks=true` | `42` |
+
+Listing 10 opts into updated memory-safety rules. Enforcement at an assembly boundary depends on the caller's mode. An updated caller honors an updated member's `unsafe` modifier and still requires an unsafe context for a legacy signature with pointer types. A legacy caller can ignore the modifier on an updated pointer-free signature. [Microsoft’s compiler option and compatibility rules](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language#enable-the-updated-memory-safety-rules)
 
 ## Run a listing
 

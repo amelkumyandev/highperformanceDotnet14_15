@@ -128,11 +128,12 @@ Enter `dumpheap -stat -type Chapter04Reading` and `dumpheap -short -type Chapter
 
 ## Chapter 5. Design APIs for Data, References, and Ownership
 
-`SpanMigration` compares calls that explicitly select the enumerable or span overload with the implicit receiver on .NET 11. The inspection mode prints the IL and resolves the selected methods. The C# 13 build below is an additional binding diagnosis on the same target.
+`SpanMigration` compares calls that explicitly select the enumerable or span overload with the implicit receiver on .NET 11. Inspection resolves the selected methods from IL and passes a null array through the same implicit receiver syntax. Inspect all three language versions on the same target. C# 13 selects the enumerable overload, which throws for a null array in this example. C# 14 and 15 select the span overload and return zero for the resulting empty span. If your API distinguishes null from empty, check for null before converting to a span. [Microsoft’s overload resolution compatibility note](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/10.0/csharp-overload-resolution)
 
 ```powershell
 $span = 'src/recipes/Chapter05/SpanMigration'
 dotnet run --project $span -c Release -p:LangVersion=13.0 -- --inspect
+dotnet run --project $span -c Release -p:LangVersion=14.0 -- --inspect
 dotnet run --project $span -c Release -p:LangVersion=15.0 -- --inspect
 dotnet run --project $span -c Release -p:LangVersion=15.0 -- --filter "*" --launchCount 3 --warmupCount 5 --iterationCount 12 --iterationTime 125
 ```
@@ -326,13 +327,15 @@ On Windows, `wpr -pmcsources` lists possible profiling sources on the host. An a
 
 ## Chapter 12. Quantify Async Costs and ThreadPool Behavior
 
-Use SDK 11.0.100 and runtime 11.0.0 to compare default application lowering with the Runtime Async opt-in. Both timed projects compile the same source. The verifier checks immediate completion, suspension, cancellation and the original exception for both Task and ValueTask. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async)
+Use SDK 11.0.100 and runtime 11.0.0 to compare default application lowering with the Runtime Async opt-in. Both timed projects compile the same source. The verifier checks immediate completion, suspension, cancellation and the original exception for both Task and ValueTask. Its untimed ambient-state check calls an async helper with an incomplete gate, sets a different `AsyncLocal<string?>` value before releasing the gate, and confirms the resumed helper and caller see their respective values. The helper uses `ConfigureAwait(false)`. Run verification and inspection for both projects. Inspection reports the actual lowering of the helper. [Microsoft’s Runtime Async guidance](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async) · [Microsoft’s AsyncLocal documentation](https://learn.microsoft.com/en-us/dotnet/api/system.threading.asynclocal-1?view=net-11.0)
 
 ```powershell
 $chapter = 'src/recipes/Chapter12'
+foreach ($name in 'AsyncBenchmarks.Net11', 'RuntimeAsyncBenchmarks') {
+    dotnet run --project "$chapter/$name" -c Release -- --verify
+    dotnet run --project "$chapter/$name" -c Release -- --inspect
+}
 $project = "$chapter/AsyncBenchmarks.Net11" # Or RuntimeAsyncBenchmarks
-dotnet run --project $project -c Release -- --verify
-dotnet run --project $project -c Release -- --inspect
 dotnet run --project $project -c Release -- --filter "*" `
   --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
 ```
@@ -384,6 +387,8 @@ gcroot -nostacks SLOTS_ARRAY_ADDRESS
 The [concurrency and parallelism comparison](src/recipes/Chapter14/WorkloadComparison/README.md) runs real loopback HTTP and a fetch-and-compress pipeline. It includes the output verifier, BenchmarkDotNet jobs, and an instrumented pass for latency, CPU time, and in-flight counts.
 
 `ConcurrencyBenchmarks` compares matching reservation operations protected by Monitor and `System.Threading.Lock`. The queue benchmark delivers the same 16,384 values in FIFO order using an unbounded channel or a bounded channel in Wait mode. The verifier exercises immediate rejection, all three drop modes, cancellation, and faulted completion. Use SDK 11.0.100 and runtime 11.0.0 for all reservation and queue cases.
+
+Keep the gate's compile-time type as `Lock` when using a specialized lock. An `object` reference to that same instance uses Monitor when passed to a `lock` statement. The two paths can enter independently, so shared state requires one consistent locking mechanism. [Microsoft’s lock semantics diagnostics](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/lock-semantics)
 
 ```powershell
 $bench = 'src/recipes/Chapter14/ConcurrencyBenchmarks'
