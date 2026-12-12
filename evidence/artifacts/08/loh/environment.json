@@ -1,0 +1,13 @@
+{
+  "SDK": "11.0.100",
+  "Runtime": ".NET 11.0.0",
+  "TraceTool": "10.0.750501+ad724c4b85e7ae775e42f393c6e95a7557a57954",
+  "Windows": "Microsoft Windows 11 Pro",
+  "Build": "26300.9974",
+  "CPU": "Intel(R) Core(TM) Ultra 7 255H",
+  "PhysicalCores": 16,
+  "LogicalProcessors": 16,
+  "WorkerLogicalProcessors": 4,
+  "PowerPlan": "Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)",
+  "Source": "355deeca478ba0d0921efd0771b617e3b6b23aca"
+}

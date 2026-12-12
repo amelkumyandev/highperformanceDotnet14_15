@@ -1,0 +1,12 @@
+Trace: loh-compact-once-05.nettrace   LOH policy: CompactOnce
+Event time in ms from LohCollectBegin
+    0.015  GCSuspendEEStart
+    0.024  GCStart #5  Depth=2  Type=NonConcurrentGC  Reason=Induced
+    7.726  GCStop #5
+    7.727  GCHeapStats  LOH size=50342400 bytes  LOH survivors=50336256 bytes
+    7.737  GCRestartEEStop
+    7.806  LohCollectEnd
+Changed payload addresses matched to GC movement ranges: 192/192
+Worker LOH fragmentation after collection: 6144 bytes
+Events lost: 0
+Result: gc=7.702100; pause=7.722100; moved=192

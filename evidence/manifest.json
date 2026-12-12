@@ -3011,6 +3011,104 @@
       "platform": "Windows x64"
     },
     {
+      "id": "benchmark-8-10",
+      "label": "Benchmark Result Table 8-10",
+      "title": "Default LOH sweeping and CompactOnce with the same survivors",
+      "recipeRevision": "355deeca478ba0d0921efd0771b617e3b6b23aca",
+      "record": "evidence/tables/benchmark-8-10.csv",
+      "inputs": [
+        "evidence/artifacts/08/loh/environment.json",
+        "evidence/artifacts/08/loh/loh-compact-once-01.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-01.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-01.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-02.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-02.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-02.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-03.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-03.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-03.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-04.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-04.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-04.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-05.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-05.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-05.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-06.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-06.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-06.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-07.events.txt",
+        "evidence/artifacts/08/loh/loh-compact-once-07.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-07.worker.json",
+        "evidence/artifacts/08/loh/loh-default-01.events.txt",
+        "evidence/artifacts/08/loh/loh-default-01.nettrace",
+        "evidence/artifacts/08/loh/loh-default-01.worker.json",
+        "evidence/artifacts/08/loh/loh-default-02.events.txt",
+        "evidence/artifacts/08/loh/loh-default-02.nettrace",
+        "evidence/artifacts/08/loh/loh-default-02.worker.json",
+        "evidence/artifacts/08/loh/loh-default-03.events.txt",
+        "evidence/artifacts/08/loh/loh-default-03.nettrace",
+        "evidence/artifacts/08/loh/loh-default-03.worker.json",
+        "evidence/artifacts/08/loh/loh-default-04.events.txt",
+        "evidence/artifacts/08/loh/loh-default-04.nettrace",
+        "evidence/artifacts/08/loh/loh-default-04.worker.json",
+        "evidence/artifacts/08/loh/loh-default-05.events.txt",
+        "evidence/artifacts/08/loh/loh-default-05.nettrace",
+        "evidence/artifacts/08/loh/loh-default-05.worker.json",
+        "evidence/artifacts/08/loh/loh-default-06.events.txt",
+        "evidence/artifacts/08/loh/loh-default-06.nettrace",
+        "evidence/artifacts/08/loh/loh-default-06.worker.json",
+        "evidence/artifacts/08/loh/loh-default-07.events.txt",
+        "evidence/artifacts/08/loh/loh-default-07.nettrace",
+        "evidence/artifacts/08/loh/loh-default-07.worker.json",
+        "evidence/artifacts/08/loh/samples.csv"
+      ],
+      "interpretation": "Group seven traced processes per policy. Use medians of measured call and suspension times, post-collection LOH size and fragmentation in MiB, and verified survivor moves. Each pair begins with the same measured LOH size and entry fragmentation.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-8-12",
+      "label": "Figure 8-12",
+      "title": "Default LOH sweep, decoded blocking collection",
+      "recipeRevision": "355deeca478ba0d0921efd0771b617e3b6b23aca",
+      "record": "evidence/artifacts/08/loh/trace-12.png",
+      "inputs": [
+        "evidence/artifacts/08/loh/loh-default-04.nettrace",
+        "evidence/artifacts/08/loh/loh-default-04.worker.json",
+        "evidence/artifacts/08/loh/loh-default-04.events.txt"
+      ],
+      "interpretation": "Screenshot of the verbatim trace-reader output for round 4. Match runtime heap size and each changed payload address to the recorded GC movement ranges.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
+      "id": "figure-8-13",
+      "label": "Figure 8-13",
+      "title": "CompactOnce, decoded blocking collection",
+      "recipeRevision": "355deeca478ba0d0921efd0771b617e3b6b23aca",
+      "record": "evidence/artifacts/08/loh/trace-13.png",
+      "inputs": [
+        "evidence/artifacts/08/loh/loh-compact-once-04.nettrace",
+        "evidence/artifacts/08/loh/loh-compact-once-04.worker.json",
+        "evidence/artifacts/08/loh/loh-compact-once-04.events.txt"
+      ],
+      "interpretation": "Screenshot of the verbatim trace-reader output for round 4. Match runtime heap size and each changed payload address to the recorded GC movement ranges.",
+      "sdk": "11.0.100",
+      "targetFramework": "net11.0",
+      "language": "C# 15",
+      "runtime": ".NET 11.0.0",
+      "runtimeBuild": "11.0.26.53018",
+      "platform": "Windows x64"
+    },
+    {
       "id": "benchmark-11-3",
       "label": "Benchmark Result Table 11-3",
       "title": "Field order and sequential array scan",
@@ -5779,6 +5877,147 @@
     },
     "evidence/artifacts/02a/audit-verification.json": {
       "sha256": "32f4d526f1387cec004f08b73f977df428ee62ef769f7858b8dbb4d7e49f0411"
+    },
+    "evidence/artifacts/08/loh/environment.json": {
+      "sha256": "3f134ea7ba4dd238221730f84a2a1da8243cd3b0bfc79369dcef4b64c8272086"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-01.events.txt": {
+      "sha256": "0a54de26205d04c0ab48ec3910498ed18bfa1a05942491779a6b3515c76549d7"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-01.nettrace": {
+      "sha256": "4c38014d7ce20d39cd2f412552a6f7c03c147a387bd4a897acb061f86a320de1"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-01.worker.json": {
+      "sha256": "68763cb1fe6605491c215fcab2de988e07004b7d60244c54d874db68679a6074"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-02.events.txt": {
+      "sha256": "c8707f574ea9333d2da206f82ebe41c6d26ab506eaeafcea7549a1da1baa1d7d"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-02.nettrace": {
+      "sha256": "31a2bae717bb43185afcb1a301bc6040d7a6e03769c70fdc6c1e904816452928"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-02.worker.json": {
+      "sha256": "813b13f1083764196e788446d9407978c1a46e1c1924d2d9d8d79f133935454b"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-03.events.txt": {
+      "sha256": "4fcc1efca9f72016b6e3e203432a24ccad25627c7922b2d3f7e4539b28a48bed"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-03.nettrace": {
+      "sha256": "764726624bdeb0bb8ec3a65335a0a7d20d1b382ea9a5eabca7d0e03e6a889058"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-03.worker.json": {
+      "sha256": "c8fe0a9b4b37c75e5d10a58aaba7c29b056b0c0846c80e68474a1bb69096c932"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-04.events.txt": {
+      "sha256": "4739206634509eeddecb96149782a53221f1b991104517997ef33fa5adca00a9"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-04.nettrace": {
+      "sha256": "592439ec0d5a26b4f8719f3bdb07dd7f8a96e363f79529613284658276027d73"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-04.worker.json": {
+      "sha256": "cfba48b7580df3e1f455ade25c2b440cd777fc62af47fffa641c90f18db4fd4d"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-05.events.txt": {
+      "sha256": "75f895866c1d90d824e12862da1179a90221cc738fb68f2dea17f4d45e1c1a0f"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-05.nettrace": {
+      "sha256": "2b7c08a0b1d20a7d60a3f71f4192954bd2b75dfb3a142612a7e1b7c5b00aa60b"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-05.worker.json": {
+      "sha256": "225d5d15c9bd828814f6fd7f0bc8872bc6d5f2cee151d07f09d9876792ef0b77"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-06.events.txt": {
+      "sha256": "4bc7012d835ddeba24b1a65990d29a307f30c0d072c742f6dec84d0662f5a5d7"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-06.nettrace": {
+      "sha256": "6219913c5bae3d51db802bc225d982613f7dece75e56852dc7d734c043a15d8d"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-06.worker.json": {
+      "sha256": "c22d5adb198ba42adec1f7c03b12b1193c305167bfaae23177e72436c2f9a5f6"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-07.events.txt": {
+      "sha256": "3dad13de47dfe02f33ca6707d72383a0b2f4168ff8dc9a97caba653fc0167089"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-07.nettrace": {
+      "sha256": "f2a906c8ada020574311e2cc401c6ec3d542d72d3ecd24bdd652bd8488001149"
+    },
+    "evidence/artifacts/08/loh/loh-compact-once-07.worker.json": {
+      "sha256": "aa380d895b2ab75e65acc66fe7cfee358d2a1835b259b12caa053bab148dc215"
+    },
+    "evidence/artifacts/08/loh/loh-default-01.events.txt": {
+      "sha256": "00ddd2600ddf11befb3d0bd2dc08446133aed949c8a8670fa1fedab045860863"
+    },
+    "evidence/artifacts/08/loh/loh-default-01.nettrace": {
+      "sha256": "8eaf4aa03ca59614995be8c6635bd4e02ddf1734c53ba4baa2d7ad2d6a6f66be"
+    },
+    "evidence/artifacts/08/loh/loh-default-01.worker.json": {
+      "sha256": "7ae9f9fec004c9834c314f699f5794daea30239c0607d9d778f660abcd49f6f3"
+    },
+    "evidence/artifacts/08/loh/loh-default-02.events.txt": {
+      "sha256": "f8c61b3bf110004c8d5263fab8d2bcf7f0055d57c97bdbacfc2f081dc155ee28"
+    },
+    "evidence/artifacts/08/loh/loh-default-02.nettrace": {
+      "sha256": "36afe2ec962085e9d86e928b25e89299bdd7539423d03bc9b8aa24b8534db2e3"
+    },
+    "evidence/artifacts/08/loh/loh-default-02.worker.json": {
+      "sha256": "04a5b91bcad771a6fb441062e6f7c31f9fbad88e8c1220bfd84fade53eda2b75"
+    },
+    "evidence/artifacts/08/loh/loh-default-03.events.txt": {
+      "sha256": "e66d1de89f2cae539e501c2382e865e5358d4ffba11e72424366f451f6760d28"
+    },
+    "evidence/artifacts/08/loh/loh-default-03.nettrace": {
+      "sha256": "7a9fb3c32dbf079304adc9d9136e4eb948872e0d14d62d7ba1c092c22a72374d"
+    },
+    "evidence/artifacts/08/loh/loh-default-03.worker.json": {
+      "sha256": "08d64506aa28cb6129ac35620725314ccd0e84ae4477911b9c6af0f889474365"
+    },
+    "evidence/artifacts/08/loh/loh-default-04.events.txt": {
+      "sha256": "5116df7206bf6155b5989ca57d1271ca1ddb9d9e673de8d8c08fe476edb36fbd"
+    },
+    "evidence/artifacts/08/loh/loh-default-04.nettrace": {
+      "sha256": "b7e5ab5f007a9a94f38487ac172cf44cd2c04092b6662e759d3411d589c026d2"
+    },
+    "evidence/artifacts/08/loh/loh-default-04.worker.json": {
+      "sha256": "76553c1cf9aa76884455bb625bdee56a29f8fe9ebafdfb54b697d18f148df0af"
+    },
+    "evidence/artifacts/08/loh/loh-default-05.events.txt": {
+      "sha256": "91766b044b11dc5f513001ade8d036993883a69e64cbc56b9f4c17e965fe958c"
+    },
+    "evidence/artifacts/08/loh/loh-default-05.nettrace": {
+      "sha256": "a5176a7fb471d3f46a2e1edd3e8e437d58278dd26bc95bdc4f59014b2223d63a"
+    },
+    "evidence/artifacts/08/loh/loh-default-05.worker.json": {
+      "sha256": "784eb8db6464da9fd158702b29184515e9361db1a1b39174c34877705ca7ce73"
+    },
+    "evidence/artifacts/08/loh/loh-default-06.events.txt": {
+      "sha256": "b40781db3f467ec78d797454386258cc7b0e9176bad27df65505ea9eca96841f"
+    },
+    "evidence/artifacts/08/loh/loh-default-06.nettrace": {
+      "sha256": "f16d042790512af3eeddfe0865130c9e739d05ac743925d2586b2aa18eb112b8"
+    },
+    "evidence/artifacts/08/loh/loh-default-06.worker.json": {
+      "sha256": "00a2960da97b6be44461eaa405c348fe475088471296a6987ff9b73e1b8c7e08"
+    },
+    "evidence/artifacts/08/loh/loh-default-07.events.txt": {
+      "sha256": "9493711f84d2877489f9147686f84c66562f6dd20ae475e7f2e5ddd55851d5a8"
+    },
+    "evidence/artifacts/08/loh/loh-default-07.nettrace": {
+      "sha256": "9cf5163d72582672c4870522028cd7a3a627603c409374f08de235fffb85f701"
+    },
+    "evidence/artifacts/08/loh/loh-default-07.worker.json": {
+      "sha256": "ae5dcf8e53457195eba4b0d1d901749ebba344074eb520548e9f43aafadef399"
+    },
+    "evidence/artifacts/08/loh/samples.csv": {
+      "sha256": "f5884ac121140872ad13a5bf19300979044b31265a355b93ca6d6a713ae6c877"
+    },
+    "evidence/artifacts/08/loh/trace-12.png": {
+      "sha256": "eb0102b80a196683768585bf7dc79fcfa351b0994450510be55241e9182ffae0"
+    },
+    "evidence/artifacts/08/loh/trace-13.png": {
+      "sha256": "d5921af96a5cbdfc5bff479f7d9213bf3af1a930bf664c19288c0fcef51990c7"
+    },
+    "evidence/tables/benchmark-8-10.csv": {
+      "sha256": "fb0fd99294f0f1e908ded503a91dda979da474a66f5ff027e62e41eac6a57cc8"
     }
   }
 }

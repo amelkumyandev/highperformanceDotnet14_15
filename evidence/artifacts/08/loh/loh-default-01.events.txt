@@ -1,0 +1,12 @@
+Trace: loh-default-01.nettrace   LOH policy: Default
+Event time in ms from LohCollectBegin
+    0.028  GCSuspendEEStart
+    0.046  GCStart #5  Depth=2  Type=NonConcurrentGC  Reason=Induced
+    0.553  GCStop #5
+    0.553  GCHeapStats  LOH size=100160400 bytes  LOH survivors=50336256 bytes
+    0.558  GCRestartEEStop
+    0.610  LohCollectEnd
+Changed payload addresses matched to GC movement ranges: 0/192
+Worker LOH fragmentation after collection: 49824144 bytes
+Events lost: 0
+Result: gc=0.506500; pause=0.530400; moved=0

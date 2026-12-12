@@ -4,6 +4,20 @@
 
 [Reproduction and diagnostic commands](../../README.md#chapter-8-diagnose-gc-and-memory-pressure)
 
+## Benchmark Result Table 8-10
+
+Default LOH sweeping and CompactOnce with the same 192 surviving arrays. Seven alternating pairs used SDK 11.0.100, net11.0, C# 15, runtime 11.0.0 build 11.0.26.53018, and Workstation GC on Windows x64. The shared operation forces one blocking Gen 2 collection. Each worker checks every retained byte. The trace reader verifies the GC kind, pause, and address changes against the runtime's movement ranges. [Measured medians](../tables/benchmark-8-10.csv) · [All samples](../artifacts/08/loh/samples.csv) · [Host and toolchain](../artifacts/08/loh/environment.json) · [Reproduction commands](../../REPRODUCE.md#chapter-8-loh-sweeping-and-compaction) · [Measured recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/355deeca478ba0d0921efd0771b617e3b6b23aca/src/recipes/Chapter08/MemoryPressureLab)
+
+The archive contains 14 raw EventPipe traces, the matching worker results, and decoded events.
+
+### Figure 8-12
+
+Default sweeping in round 4. [Screenshot](../artifacts/08/loh/trace-12.png) · [Raw trace](../artifacts/08/loh/loh-default-04.nettrace) · [Decoded events](../artifacts/08/loh/loh-default-04.events.txt) · [Worker output](../artifacts/08/loh/loh-default-04.worker.json)
+
+### Figure 8-13
+
+CompactOnce in round 4. [Screenshot](../artifacts/08/loh/trace-13.png) · [Raw trace](../artifacts/08/loh/loh-compact-once-04.nettrace) · [Decoded events](../artifacts/08/loh/loh-compact-once-04.events.txt) · [Worker output](../artifacts/08/loh/loh-compact-once-04.worker.json)
+
 ## Benchmark Result Table 8-1
 
 Allocation burst under three GC heap budgets.
