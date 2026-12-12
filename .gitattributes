@@ -4,3 +4,4 @@ src/recipes/Chapter08/OffHeapStudy/** -text whitespace=cr-at-eol
 evidence/artifacts/off-heap/** whitespace=cr-at-eol
 evidence/artifacts/talk/*.html whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 evidence/artifacts/talk/*.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+src/recipes/Chapter18/DataAccessComparison/diagnostics/capture-guest-vsock.sh text eol=lf

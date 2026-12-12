@@ -68,4 +68,3 @@ for key in selector.get_map().values():
     print("STATS",key.data[0],*struct.unpack("II",raw))
 for sample in clocks:
     print("CLOCK",*sample)
-

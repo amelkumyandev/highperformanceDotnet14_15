@@ -34,4 +34,3 @@ echo 0 > "$i/tracing_on"
 { head -12 "$i/trace"; grep 'vm-switch-' "$i/trace"; } > "$out/guest-trace.txt"
 for stats in "$i"/per_cpu/cpu*/stats; do printf '%s\n' "$stats"; cat "$stats"; done > "$out/guest-trace-stats.txt"
 touch "$out/guest-finished"
-
