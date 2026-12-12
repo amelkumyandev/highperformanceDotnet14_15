@@ -1,0 +1,53 @@
+{
+  "recipeRevision": "fa2994eae8a0aedff95df21a6e4c7f5711e7934d",
+  "sdk": "11.0.100",
+  "target": "net11.0",
+  "language": "15.0",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "platform": "Windows x64",
+  "benchmarkDotNet": "0.16.0-preview.1",
+  "launchCount": 12,
+  "timedWorkloadIterations": 120,
+  "allocationsBytesPerBatch": 0,
+  "meansNs": [
+    {
+      "mix": "Mono",
+      "job": "PgoOff",
+      "mean": 1281.5
+    },
+    {
+      "mix": "Mono",
+      "job": "PgoOn",
+      "mean": 499.0
+    },
+    {
+      "mix": "Mixed",
+      "job": "PgoOff",
+      "mean": 1651.8
+    },
+    {
+      "mix": "Mixed",
+      "job": "PgoOn",
+      "mean": 667.8
+    }
+  ],
+  "finalTier1NativeBytes": {
+    "mono-0": 61,
+    "mono-1": 94,
+    "mixed-0": 61,
+    "mixed-1": 96
+  },
+  "fixtureChecksum": 526848,
+  "inspectionChecksum": 21073920000,
+  "heap": {
+    "ownersHeld": 512,
+    "ownersCleared": 0,
+    "matchedMethodTable": true,
+    "positiveControl": "System.String",
+    "captureSha256": {
+      "held": "8fac156a8b3ef58da033b32e426bdd38a1eea8a3aa9e05a2ad5888002b82564c",
+      "cleared": "ad97dfb6769108702ae05161227bebdc6f398c2b78022bbd530d207740056faf"
+    }
+  }
+}

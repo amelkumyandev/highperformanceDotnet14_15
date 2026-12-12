@@ -3304,6 +3304,29 @@
         "evidence/artifacts/02a/dotnet-dump-version.txt"
       ],
       "interpretation": "The stable owner array retains 512 owners. No exact owner entries appeared after clearing the root and collecting Gen 2."
+    },
+    {
+      "id": "verification-2a-1",
+      "label": "Chapter 2A runtime audit",
+      "title": "Pinned benchmark, Tier 1, and heap rerun",
+      "recipeRevision": "fa2994eae8a0aedff95df21a6e4c7f5711e7934d",
+      "record": "evidence/artifacts/02a/audit-verification.json",
+      "inputs": [
+        "evidence/artifacts/02a/dispatch-audit.csv",
+        "evidence/artifacts/02a/dispatch-audit-measurements.csv",
+        "evidence/artifacts/02a/dispatch-audit-console.txt",
+        "evidence/artifacts/02a/audit-fixture.txt",
+        "evidence/artifacts/02a/audit-jit-mono-0.txt",
+        "evidence/artifacts/02a/audit-jit-mono-1.txt",
+        "evidence/artifacts/02a/audit-jit-mixed-0.txt",
+        "evidence/artifacts/02a/audit-jit-mixed-1.txt",
+        "evidence/artifacts/02a/audit-heap-held.txt",
+        "evidence/artifacts/02a/audit-held-fixture.txt",
+        "evidence/artifacts/02a/audit-heap-cleared-control.txt",
+        "evidence/artifacts/02a/audit-heap-runtime-identity.txt",
+        "evidence/artifacts/02a/audit-dotnet-dump-version.txt"
+      ],
+      "interpretation": "Compare Dynamic PGO jobs within each receiver mix. The exact method table and GC build were verified before and after clearing the root."
     }
   ],
   "artifacts": {
@@ -5714,6 +5737,48 @@
     },
     "evidence/artifacts/02a/verification.json": {
       "sha256": "1b4038c654e5f3cae0f78ea4111b90043ec5a11c812322ba85215cd84820c910"
+    },
+    "evidence/artifacts/02a/dispatch-audit.csv": {
+      "sha256": "670a4916e9e67a48815cfcd0da398b825009cbd3768a1820d6797ead6a4138ff"
+    },
+    "evidence/artifacts/02a/dispatch-audit-measurements.csv": {
+      "sha256": "5b8c5db1e5a9bd7fde9859aa98c6caa1b1ae017e49d81aea164a4d1c5b1c3c27"
+    },
+    "evidence/artifacts/02a/dispatch-audit-console.txt": {
+      "sha256": "8bbad3119e6bef96ada16db71e3302d09c866b326a791742867dd9ae0755d8bb"
+    },
+    "evidence/artifacts/02a/audit-fixture.txt": {
+      "sha256": "ece590b1814e1c32bd6ab2a0796d3531174e2fb615e9a858ba09cc6092eee217"
+    },
+    "evidence/artifacts/02a/audit-jit-mono-0.txt": {
+      "sha256": "942c7fe7c7faa765e1578a42af13ec505c1adf0b1dc239c14ee37992d5768640"
+    },
+    "evidence/artifacts/02a/audit-jit-mono-1.txt": {
+      "sha256": "e1ea2bb9726d102a1f7b1f997c757f9b96744f8daf1ff7dd90690939a2961928"
+    },
+    "evidence/artifacts/02a/audit-jit-mixed-0.txt": {
+      "sha256": "c43aca11162e07f6dbef65ea9a4b42b94394020e8dee19401a31e9b5ba80f404"
+    },
+    "evidence/artifacts/02a/audit-jit-mixed-1.txt": {
+      "sha256": "cfe4f5f2f6961ff06f3d3fdafcdc39b4e3a10c331f7468385af351e62599158e"
+    },
+    "evidence/artifacts/02a/audit-heap-held.txt": {
+      "sha256": "922c75ed4aa241c27a64f16b93fc6dff9eb69a6b97b9028e0ce9f1fa7435dd1a"
+    },
+    "evidence/artifacts/02a/audit-held-fixture.txt": {
+      "sha256": "9b24931fafa9f0aa7f7ee10b22d9f3eb9f9bf932167a75030dc36a0094117fc3"
+    },
+    "evidence/artifacts/02a/audit-heap-cleared-control.txt": {
+      "sha256": "09b05fcfbe59b42c14c0b6ab5860a2a64c620348077ea24e48c57520671c00cf"
+    },
+    "evidence/artifacts/02a/audit-heap-runtime-identity.txt": {
+      "sha256": "bb5654fd98e992cc95b27bef00b44b20bed860d85e78d75d3dc8c4181767b599"
+    },
+    "evidence/artifacts/02a/audit-dotnet-dump-version.txt": {
+      "sha256": "b4546cefef32a4e754fe7cd7f01c60986861cb66b53d66fee811d807833d3fae"
+    },
+    "evidence/artifacts/02a/audit-verification.json": {
+      "sha256": "32f4d526f1387cec004f08b73f977df428ee62ef769f7858b8dbb4d7e49f0411"
     }
   }
 }

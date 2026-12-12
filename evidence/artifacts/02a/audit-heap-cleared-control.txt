@@ -1,0 +1,19 @@
+Loading core dump: <capture>/coreclr-cleared.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff901325348     1        24 System.Collections.Generic.GenericArraySortHelper<System.String>
+7ff90132e538     1        24 System.Collections.Generic.GenericComparer<System.String>
+7ff9012a9ea8     1        40 System.Reflection.CerHashtable<System.String, System.RuntimeType[]>+Table
+7ff90130a478     1        40 System.Reflection.CerHashtable<System.String, System.Reflection.RuntimeFieldInfo[]>+Table
+7ff901257e70     1        80 System.Collections.Generic.Dictionary<System.String, System.Diagnostics.Tracing.EventSource+OverrideEventProvider>
+7ff9012a29a8     2        80 System.Reflection.CerHashtable<System.String, System.Reflection.RuntimePropertyInfo[]>+Table
+7ff901305bb8     2        80 System.Reflection.CerHashtable<System.String, System.Reflection.RuntimeMethodInfo[]>+Table
+7ff901335b00     1        80 System.Collections.Generic.Dictionary<System.String, System.Globalization.CultureData>
+7ff90117ddf0     1        80 System.Collections.Generic.Dictionary<System.String, System.Object>
+7ff901338380     1        96 System.Collections.Generic.Dictionary<System.String, System.Globalization.CultureData>+Entry[]
+7ff90133d5d8     1        96 System.Collections.Generic.Dictionary<System.String, System.Diagnostics.Tracing.EventSource+OverrideEventProvider>+Entry[]
+7ff901203fb0     1       288 System.Collections.Generic.Dictionary<System.String, System.Object>+Entry[]
+7ff901275ec0     4       320 System.Collections.Generic.Dictionary<System.String, System.String>
+7ff90120c7d0    13     3,256 System.String[]
+7ff90116fca0 1,254    66,700 System.String
+Total 1,285 objects, 71,284 bytes

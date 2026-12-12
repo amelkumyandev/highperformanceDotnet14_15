@@ -373,7 +373,7 @@ $address = Read-Host 'BufferOwner object address'
 & $tool analyze "$out/held.dmp" -c "gcroot -nostacks $address" -c "dumpobj $address" -c 'exit'
 ```
 
-Press Enter once in the fixture terminal. Wait for the root-clear and collection message. Capture the second dump from the same PID while the worker is still waiting. The exact-type search should return no object addresses. The positive control should still report strings. Press Enter in the fixture terminal when the captures are complete. Keep raw dumps local.
+Press Enter once in the fixture terminal. Wait for the root-clear and collection message. Capture the second dump from the same PID while the worker is still waiting. The exact-type search should return no object addresses. The positive control should still report strings. In the runtime audit, `eeversion` and `name2ee RuntimeLab.dll CoreClrLab.BufferOwner` verified the runtime build and the same owner MethodTable in both dumps. Press Enter in the fixture terminal when the captures are complete. Keep raw dumps local.
 
 ```powershell
 & $tool collect -p $workerId --type Heap -o "$out/cleared.dmp"
