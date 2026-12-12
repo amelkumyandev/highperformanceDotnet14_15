@@ -6,7 +6,7 @@ Most evidence comes from the recorded .NET 11 runs. Chapter 8.6 preserves the au
 
 Text copies remove local path details where present. Unmodified exports and figures preserve the archived bytes. The machine-readable index hashes every published artifact. [Machine-readable manifest](evidence/manifest.json)
 
-Run `./scripts/Verify-Publication.ps1 -Report ./publication-check.csv` to validate the archive and export the guide for each result. Add `-ReplayRoot ./replay` to check the generated Chapter 8, 14, and 18 measurement windows. [Publication verification commands](REPRODUCE.md#verify-publication-evidence)
+Run `./scripts/Verify-Publication.ps1 -Report ./publication-check.csv` to validate the archive and export the guide for each result. Add `-ReplayRoot ./replay` to validate the new pipeline and SQL measurement windows and decode each Chapter 8 trace for comparison with its recorded row. [Publication verification commands](REPRODUCE.md#verify-publication-evidence)
 
 - [Chapter 01](evidence/index/chapter-01.md)
 - [Chapter 02](evidence/index/chapter-02.md)

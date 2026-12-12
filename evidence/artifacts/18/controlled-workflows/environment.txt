@@ -1,0 +1,4 @@
+SQL Server 17.0.5075.4; TCP; compatibility 170; SIMPLE; delayed durability off; RCSI off
+Runtime 11.0.0; build 11.0.26.53018; OS Microsoft Windows NT 10.0.26300.0; logical processors 16
+SqlClient assembly 7.0.0.0; informational 7.1.1+29ce2d856cb5a9450f79ea62c0afc744fd337fde
+Warmups 24; measured operations 160; rounds 3; one or four open workload sessions; separate SELECT 1 control

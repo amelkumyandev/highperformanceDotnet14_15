@@ -183,10 +183,20 @@ Insert and commit 16 or 128 rows in one transaction.
 
 ## Benchmark Result Table 18-8
 
-The Windows client uses .NET 11 and a single open TCP connection to the pinned SQL Server 2025 Developer image. Reads verify all 32 projections. Writes verify all 128 values in each committed batch and a separate rollback per case and window. Reported CPU is the SQL session total for a window of 120 operations.
+One open workload connection. The client runs on .NET 11 and connects to SQL Server 2025 Developer over TCP. Three qualifying preflight blocks establish a control baseline. Every timed window has recorded pre- and post-control probes. The workload verifies all projected values and committed rows and checks rollback separately.
 
-[Replay commands](../../REPRODUCE.md#chapter-18-tcp-workflows) · [Displayed results](../tables/benchmark-18-8.csv) · [Window summaries](../artifacts/18/tcp-workflows/workflows.csv) · [Raw operation samples](../artifacts/18/tcp-workflows/operations.csv) · [Environment](../artifacts/18/tcp-workflows/environment.txt)
+[Replay commands](../../REPRODUCE.md#chapter-18-tcp-workflows) · [Displayed results](../tables/benchmark-18-8.csv) · [Preflight calibration](../artifacts/18/controlled-workflows/calibration.csv) · [Window summaries](../artifacts/18/controlled-workflows/workflows.csv) · [Operation samples](../artifacts/18/controlled-workflows/operations.csv) · [Session waits](../artifacts/18/controlled-workflows/waits.csv)
+
+## Benchmark Result Table 18-9
+
+Four open workload connections. Warm up each connection, then complete 160 measured operations across them. The control runs on a separate connection. The archive retains the earlier controlled campaign to make the variation between campaigns visible.
+
+[Displayed results](../tables/benchmark-18-9.csv) · [Window summaries](../artifacts/18/controlled-workflows/workflows.csv) · [Earlier controlled campaign](../artifacts/18/controlled-workflows/recheck/workflows.csv)
 
 ## Figure 18-10
 
-[Measured report capture](../artifacts/figures/figure-18-10.png) · [HTML used for capture](../artifacts/18/tcp-workflows/report.html)
+[Measured one-connection report](../artifacts/figures/figure-18-10.png) · [HTML used for capture](../artifacts/18/controlled-workflows/report-1.html)
+
+## Figure 18-11
+
+[Measured four-connection report](../artifacts/figures/figure-18-11.png) · [HTML used for capture](../artifacts/18/controlled-workflows/report-4.html)

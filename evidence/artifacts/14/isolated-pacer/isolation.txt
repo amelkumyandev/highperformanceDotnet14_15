@@ -1,0 +1,1 @@
+Payload PID 39956; worker PID 28648; pacer PID 25040. Pacer affinity 0x8000; workload and payload affinity 0x7FFF.

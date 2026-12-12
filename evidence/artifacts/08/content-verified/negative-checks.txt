@@ -1,0 +1,2 @@
+PASS: Wrong GC mode was rejected (exit 1).
+PASS: Wrong trial with the right GC mode was rejected (exit 1).

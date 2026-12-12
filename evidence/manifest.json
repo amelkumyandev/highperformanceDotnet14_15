@@ -3107,84 +3107,148 @@
     {
       "id": "benchmark-14-10",
       "label": "Benchmark Result Table 14-10",
-      "title": "Fixed arrivals for fused and staged workloads",
-      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "title": "Fused and staged batches with an isolated load generator",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
       "record": "evidence/tables/benchmark-14-10.csv",
       "inputs": [
-        "evidence/artifacts/14/fixed-arrival/sweep.csv",
-        "evidence/artifacts/14/fixed-arrival/arrivals.csv",
-        "evidence/artifacts/14/fixed-arrival/load.txt",
-        "evidence/artifacts/14/fixed-arrival/runtime.txt",
-        "evidence/artifacts/14/fixed-arrival/dotnet-info.txt",
-        "evidence/artifacts/14/fixed-arrival/report.html"
+        "evidence/artifacts/14/isolated-pacer/sweep.csv",
+        "evidence/artifacts/14/isolated-pacer/arrivals.csv",
+        "evidence/artifacts/14/isolated-pacer/runtime.txt",
+        "evidence/artifacts/14/isolated-pacer/isolation.txt",
+        "evidence/artifacts/14/isolated-pacer/load.txt",
+        "evidence/artifacts/14/isolated-pacer/dotnet-info.txt",
+        "evidence/artifacts/14/isolated-pacer/report.html"
       ],
-      "interpretation": "Combine the two measured windows per rate and case. Use completed item counts over summed wall time, the pooled nearest-rank p95, process CPU per completed item, and the maximum sampled per-batch queue depth. Retain rejected arrivals in the denominator."
+      "interpretation": "Combine three windows per rate and policy. Derive completed items per second and worker CPU per completed item, pool successful item latency for nearest-rank p95, and keep the largest sampled queue depth. The offered count includes rejected batches."
     },
     {
       "id": "figure-14-10",
       "label": "Figure 14-10",
-      "title": "Measured fixed-arrival pipeline sweep",
-      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "title": "Actual report from the isolated-pacer run",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
       "record": "evidence/artifacts/figures/figure-14-10.png",
       "inputs": [
         "evidence/tables/benchmark-14-10.csv",
-        "evidence/artifacts/14/fixed-arrival/report.html"
+        "evidence/artifacts/14/isolated-pacer/report.html"
       ],
-      "interpretation": "Browser capture of the report generated from recorded sweep windows and arrival samples."
+      "interpretation": "Browser capture of the measured table report built from the archived sweep."
     },
     {
       "id": "benchmark-18-8",
       "label": "Benchmark Result Table 18-8",
-      "title": "Projected reads and committed writes over TCP",
-      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "title": "TCP workflows with 1 open workload connections",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
       "record": "evidence/tables/benchmark-18-8.csv",
       "inputs": [
-        "evidence/artifacts/18/tcp-workflows/workflows.csv",
-        "evidence/artifacts/18/tcp-workflows/operations.csv",
-        "evidence/artifacts/18/tcp-workflows/workflows.log",
-        "evidence/artifacts/18/tcp-workflows/environment.txt",
-        "evidence/artifacts/18/tcp-workflows/dotnet-info.txt",
-        "evidence/artifacts/18/tcp-workflows/sql-server.txt",
-        "evidence/artifacts/18/tcp-workflows/report.html"
+        "evidence/artifacts/18/controlled-workflows/workflows.csv",
+        "evidence/artifacts/18/controlled-workflows/operations.csv",
+        "evidence/artifacts/18/controlled-workflows/calibration.csv",
+        "evidence/artifacts/18/controlled-workflows/waits.csv",
+        "evidence/artifacts/18/controlled-workflows/environment.txt",
+        "evidence/artifacts/18/controlled-workflows/workflows.log",
+        "evidence/artifacts/18/controlled-workflows/dotnet-info.txt",
+        "evidence/artifacts/18/controlled-workflows/report-1.html",
+        "evidence/artifacts/18/controlled-workflows/report-4.html",
+        "evidence/artifacts/18/controlled-workflows/recheck/workflows.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/calibration.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/environment.txt",
+        "evidence/artifacts/18/controlled-workflows/recheck/operations.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/waits.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/workflows.log"
       ],
-      "interpretation": "For each workload and case take the median of three window-level means, p95s, allocated bytes per operation, commands per operation and server-session CPU totals. Divide allocated bytes by 1,024 for KiB."
+      "interpretation": "Aggregate by connection count, workload and case. Use the median of three per-window statistics. Normalize allocation by 1024 for KiB. Derive throughput from 160 measured operations per window and its wall time. Preserve all windows and their pre and post controls. The separate recheck files hold the earlier controlled campaign."
     },
     {
       "id": "figure-18-10",
       "label": "Figure 18-10",
-      "title": "Measured data-access workflows over TCP",
-      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "title": "Actual report from the 1-connection TCP SQL Server comparison",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
       "record": "evidence/artifacts/figures/figure-18-10.png",
       "inputs": [
         "evidence/tables/benchmark-18-8.csv",
-        "evidence/artifacts/18/tcp-workflows/report.html"
+        "evidence/artifacts/18/controlled-workflows/report-1.html"
       ],
-      "interpretation": "Browser capture of the report generated from the actual SQL workflow measurements."
+      "interpretation": "Browser capture of the report derived from the observed SQL workflow data."
     },
     {
       "id": "verification-8-6",
       "label": "Server Gen 2 trace acceptance replay",
-      "title": "Accepted trace replays with positive background overlap",
-      "recipeRevision": "34f55369d201279293586bfe82faa78251e3f379",
-      "record": "evidence/artifacts/08/acceptance-replay/samples.csv",
+      "title": "Independent decode of paired Server Gen 2 captures",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
+      "record": "evidence/artifacts/08/content-verified/samples.csv",
       "inputs": [
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-01.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-02.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-03.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-04.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-05.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-06.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-off-07.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-01.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-02.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-03.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-04.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-05.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-06.events.txt",
-        "evidence/artifacts/08/acceptance-replay/server-gen2-on-07.events.txt",
-        "evidence/artifacts/08/acceptance-replay/trace-sha256.txt"
+        "evidence/artifacts/08/content-verified/server-gen2-off-01.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-02.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-03.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-04.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-05.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-06.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-off-07.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-01.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-02.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-03.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-04.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-05.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-06.events.txt",
+        "evidence/artifacts/08/content-verified/server-gen2-on-07.events.txt",
+        "evidence/artifacts/08/content-verified/trace-sha256.txt",
+        "evidence/artifacts/08/content-verified/negative-checks.txt"
       ],
-      "interpretation": "Seven paired rounds on the pinned runtime. Background runs require positive traversal overlap, blocking runs finish before traversal, and the collected EventPipe files are identified by SHA-256."
+      "interpretation": "Run the independent publication check on fourteen fresh captures and match the measured values to the CSV. The separate scratch test substituted genuine traces with the wrong mode or wrong trial and recorded the two rejections."
+    },
+    {
+      "id": "benchmark-14-11",
+      "label": "Benchmark Result Table 14-11",
+      "title": "Pacer release and workload receive lag",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
+      "record": "evidence/tables/benchmark-14-11.csv",
+      "inputs": [
+        "evidence/artifacts/14/isolated-pacer/sweep.csv",
+        "evidence/artifacts/14/isolated-pacer/arrivals.csv",
+        "evidence/artifacts/14/isolated-pacer/runtime.txt",
+        "evidence/artifacts/14/isolated-pacer/isolation.txt",
+        "evidence/artifacts/14/isolated-pacer/load.txt",
+        "evidence/artifacts/14/isolated-pacer/dotnet-info.txt",
+        "evidence/artifacts/14/isolated-pacer/report.html"
+      ],
+      "interpretation": "Calculate nearest-rank p95 separately from the pacer and receiver measurements within each window. For each rate report the maximum window p95 for each clock span, across the three policies and three rounds."
+    },
+    {
+      "id": "benchmark-18-9",
+      "label": "Benchmark Result Table 18-9",
+      "title": "TCP workflows with 4 open workload connections",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
+      "record": "evidence/tables/benchmark-18-9.csv",
+      "inputs": [
+        "evidence/artifacts/18/controlled-workflows/workflows.csv",
+        "evidence/artifacts/18/controlled-workflows/operations.csv",
+        "evidence/artifacts/18/controlled-workflows/calibration.csv",
+        "evidence/artifacts/18/controlled-workflows/waits.csv",
+        "evidence/artifacts/18/controlled-workflows/environment.txt",
+        "evidence/artifacts/18/controlled-workflows/workflows.log",
+        "evidence/artifacts/18/controlled-workflows/dotnet-info.txt",
+        "evidence/artifacts/18/controlled-workflows/report-1.html",
+        "evidence/artifacts/18/controlled-workflows/report-4.html",
+        "evidence/artifacts/18/controlled-workflows/recheck/workflows.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/calibration.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/environment.txt",
+        "evidence/artifacts/18/controlled-workflows/recheck/operations.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/waits.csv",
+        "evidence/artifacts/18/controlled-workflows/recheck/workflows.log"
+      ],
+      "interpretation": "Aggregate by connection count, workload and case. Use the median of three per-window statistics. Normalize allocation by 1024 for KiB. Derive throughput from 160 measured operations per window and its wall time. Preserve all windows and their pre and post controls. The separate recheck files hold the earlier controlled campaign."
+    },
+    {
+      "id": "figure-18-11",
+      "label": "Figure 18-11",
+      "title": "Actual report from the 4-connection TCP SQL Server comparison",
+      "recipeRevision": "0f2d5808c48a9d59beef4549bc01161db47941f8",
+      "record": "evidence/artifacts/figures/figure-18-11.png",
+      "inputs": [
+        "evidence/tables/benchmark-18-9.csv",
+        "evidence/artifacts/18/controlled-workflows/report-4.html"
+      ],
+      "interpretation": "Browser capture of the report derived from the observed SQL workflow data."
     }
   ],
   "artifacts": {
@@ -5150,19 +5214,145 @@
       "sha256": "731b74d38c4e1d7cd66f932c1b5d528efbd5c2893ed871ad65ba7649bb7ac8fc"
     },
     "evidence/artifacts/figures/figure-14-10.png": {
-      "sha256": "07bd31328f204571741c2fb52e83dd37cc114625e494b2c97d090ab1fb9bba42"
+      "sha256": "4f992d96ca2eef68906dc454ff1a460a540adf42751bb7349293481a82965311"
     },
     "evidence/artifacts/figures/figure-18-10.png": {
-      "sha256": "b89ad49541cd625010dc9d68aa53a2e5591f6227265b19f0739a5ffe0bf0735a"
+      "sha256": "2f94dcb4b43b064836e9569e94603ece1d4405f93272a761d8e7a81f2f8d69fc"
     },
     "evidence/artifacts/figures/figure-4-3.png": {
       "sha256": "32a270c78a683eecdbfca8cc62e63fe2b3ec78a519d17ac9c12475ca80c6a623"
     },
     "evidence/tables/benchmark-14-10.csv": {
-      "sha256": "ea0e500a6429c37c62821ab1b3d4306e307acb037eabb75770d385f3de719f99"
+      "sha256": "4e2684e8c7d1070af0fa195033169940867b946e97b59ee6b20c2100a4f77780"
     },
     "evidence/tables/benchmark-18-8.csv": {
-      "sha256": "49d600459ff615d5d44a2a6adcc428023743d7dc0d31b95f5c9fa7811217ed65"
+      "sha256": "d5b6b61fa856a61fa890793303d3859c1b4427406d4e0f3c9b9837563491ba1a"
+    },
+    "evidence/artifacts/08/content-verified/samples.csv": {
+      "sha256": "58e1e99a29fe8484fd6c644bb491761ed4428b938bae938403e9e86eb11930dd"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-01.events.txt": {
+      "sha256": "8c032773d27504d64130ef9f131a621801582d4d3803cacc7d02bd69cb9c264c"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-02.events.txt": {
+      "sha256": "66597232ad6c13641f4f796c6a0a5a730a4d8c6670c4ac76d4957ceeaeb7df47"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-03.events.txt": {
+      "sha256": "290b4db36929d2b01ac6a8f03a4a0c10013199348ce32704c80cddb495d8deb3"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-04.events.txt": {
+      "sha256": "504608b4de4c20fe081271145e62d639d77deab09509a247843dee5f34963d22"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-05.events.txt": {
+      "sha256": "6b1fb1e2cd79eb29eb76d22b2a1037110eaa72e614740632b7bfa6bdd89dd1bc"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-06.events.txt": {
+      "sha256": "4d55107b88e8d95c94d5bbbc51f9dec4050f4b46924a700d079b16afd8376373"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-off-07.events.txt": {
+      "sha256": "5461bf4b53d69908ee49d9ae4f9f0399ed69f310c77882fc214d183f19fdf36f"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-01.events.txt": {
+      "sha256": "c552237edad3c43675bf538e3fbbf34d153d63e57d9f3a88a568ab287b79bfc7"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-02.events.txt": {
+      "sha256": "b3cc4c2ffeecae67b23100388ac4e2bb5c82ae91b8d3c8cf029d5c0e3d307f13"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-03.events.txt": {
+      "sha256": "8fe6cda260566c762ce0ec73e12f4ddfa9ef5cfe3727102d63c514f06e34918a"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-04.events.txt": {
+      "sha256": "8865f6f0afee945948a95e39a5916d4a4116071cf20cdcc1ee2bdc866d0e4845"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-05.events.txt": {
+      "sha256": "cb05b94dcd183949460ffad18b55eb79717fe108f5ccb65b7bb24e5923e4d32f"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-06.events.txt": {
+      "sha256": "c4dbcf826269f8172b08b3cc6e7396baf77baa56b8a1c23f3e7fc0fe82603701"
+    },
+    "evidence/artifacts/08/content-verified/server-gen2-on-07.events.txt": {
+      "sha256": "9fb24cc955dff05e42260d5953400584f438775115066d2ae91212d65d88c6c0"
+    },
+    "evidence/artifacts/08/content-verified/trace-sha256.txt": {
+      "sha256": "63876cfc89fcb6a6c057de870d29ac95f36034bbfc5cf0e3b27662c4390d2f40"
+    },
+    "evidence/artifacts/08/content-verified/negative-checks.txt": {
+      "sha256": "c84aacbd241d59def05a7cebea97db1689c53c2ba91c707036a3e5f40588d272"
+    },
+    "evidence/artifacts/14/isolated-pacer/sweep.csv": {
+      "sha256": "812c288a69949e77d4a567ccd28a786f0304586f9c13af18778b18ba5a7dc246"
+    },
+    "evidence/artifacts/14/isolated-pacer/arrivals.csv": {
+      "sha256": "7ad61402f4658ff90b1917249081ad2938ad4891f8cd8b6c237a75a151aeb9ce"
+    },
+    "evidence/artifacts/14/isolated-pacer/runtime.txt": {
+      "sha256": "6ec2cb882a69a3fbbe4982e1bc3cf6edda0e4f67d02923cf377275a2a8947a46"
+    },
+    "evidence/artifacts/14/isolated-pacer/isolation.txt": {
+      "sha256": "392ae33bc134f5529b9b199474caa800da36f9addf74744b6350d2f9de3e3c25"
+    },
+    "evidence/artifacts/14/isolated-pacer/load.txt": {
+      "sha256": "5d7932257926818058685a3bc7b1c78ddcda48d66258859ee3073cfb598ae41b"
+    },
+    "evidence/artifacts/14/isolated-pacer/dotnet-info.txt": {
+      "sha256": "ded96c76831e91f08409e26b17314327e48a20c17344f9f33d08ecabb02a28ca"
+    },
+    "evidence/artifacts/14/isolated-pacer/report.html": {
+      "sha256": "02f71e02bdb2e42182dfe8b0231499c0452089884ffed4658144da7dbf9e338b"
+    },
+    "evidence/tables/benchmark-14-11.csv": {
+      "sha256": "002ba852e281b14036017ab62ddae35795dc17de986bca6f2f72fe2b684a10bf"
+    },
+    "evidence/artifacts/18/controlled-workflows/workflows.csv": {
+      "sha256": "de81a7334a054fcf256cdfd0da734691d82937b63a84a535d54b8971adf68a8a"
+    },
+    "evidence/artifacts/18/controlled-workflows/operations.csv": {
+      "sha256": "15d058f66160fa0effce91f7acdc727961dac4e8272f3c7e4ffcba1dfae84ec5"
+    },
+    "evidence/artifacts/18/controlled-workflows/calibration.csv": {
+      "sha256": "871046791219c7da5bf16fb05201e2ed4c823b774ee7b5b0774773a713a61724"
+    },
+    "evidence/artifacts/18/controlled-workflows/waits.csv": {
+      "sha256": "3927943ad750ae6b8aa465a79ab509542d57df61f2012c361782193197dc42d0"
+    },
+    "evidence/artifacts/18/controlled-workflows/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/workflows.log": {
+      "sha256": "95b417265ba71471d11636118c96d97f49d08bb2713b902d55e70a8ba4dcc53e"
+    },
+    "evidence/artifacts/18/controlled-workflows/dotnet-info.txt": {
+      "sha256": "ded96c76831e91f08409e26b17314327e48a20c17344f9f33d08ecabb02a28ca"
+    },
+    "evidence/artifacts/18/controlled-workflows/report-1.html": {
+      "sha256": "90466422414341f2952edd0155cde09e1a3ad191b2d4759977451b464c2449d3"
+    },
+    "evidence/artifacts/18/controlled-workflows/report-4.html": {
+      "sha256": "f529875a2879cf8f5f42e8414b7f2d3a849cb6650c31354a673eae70dba7bd4b"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/workflows.csv": {
+      "sha256": "1f338bc15e6d473198f1fbe58bcd19dccdf61802dba1a48eaf27fbb724b3331a"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/calibration.csv": {
+      "sha256": "b339357569743256be58cc1674d1c75428999f6091fac27dff5614c0a6f39c4e"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/operations.csv": {
+      "sha256": "1d5a2106329a729f7a4966ea08dbe35a6f9261a6f0f8d2cda5145a58ebbf21ba"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/waits.csv": {
+      "sha256": "5c4e9dcad5720514d23e435b8505314498a58b918381e256e26992f130481ce8"
+    },
+    "evidence/artifacts/18/controlled-workflows/recheck/workflows.log": {
+      "sha256": "95b417265ba71471d11636118c96d97f49d08bb2713b902d55e70a8ba4dcc53e"
+    },
+    "evidence/tables/benchmark-18-9.csv": {
+      "sha256": "79e55eb0a7482e5901253d82cc44b939c3a7d48362b4f377fb800aa32a80a403"
+    },
+    "evidence/artifacts/figures/figure-18-11.png": {
+      "sha256": "110df4df5a5ea5dc81789da92b3850bd6e21cd4108dfbf601b0ab7b0526e5468"
     }
   }
 }

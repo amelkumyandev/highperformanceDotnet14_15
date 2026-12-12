@@ -276,6 +276,6 @@ Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displ
 
 ## Server Gen 2 trace acceptance replay
 
-Fourteen fresh .NET 11 captures passed the stricter reader. Each background collection overlapped traversal. Every blocking collection finished before traversal. The archive preserves the decoded events and the SHA-256 of each raw capture.
+The publication verifier opens all fourteen paired traces. It checks the collection type, suspension windows and traversal overlap, then compares the decoded measurements with the recorded rows. Two separate checks used a scratch copy to show that substituting a genuine trace from the wrong mode or wrong trial is rejected. The archive contains the decoded events and SHA-256 fingerprints of the matching raw captures.
 
-[Replay commands](../../REPRODUCE.md#chapter-8-server-gen-2) · [Trial data](../artifacts/08/acceptance-replay/samples.csv) · [Trace hashes](../artifacts/08/acceptance-replay/trace-sha256.txt)
+[Replay commands](../../REPRODUCE.md#chapter-8-server-gen-2) · [Trial data](../artifacts/08/content-verified/samples.csv) · [Trace hashes](../artifacts/08/content-verified/trace-sha256.txt) · [Rejection checks](../artifacts/08/content-verified/negative-checks.txt)

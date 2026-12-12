@@ -208,10 +208,16 @@ Observe mixed batch throughput, latency, CPU and in-flight work.
 
 ## Benchmark Result Table 14-10
 
-A separate Kestrel process supplies the same bodies for all three policies. The client schedules arrivals independently of completion. The report includes every offered batch and measures percentiles on completed item latencies.
+The generator writes scheduled releases from a separate process with its own logical-processor affinity. The workload and Kestrel fixture run in separate processes whose affinity masks exclude that processor. All three policies receive the same 96-body workload and the same per-rate schedule. The throughput and item-completion p95 use actual successes. The offered denominator includes rejected batches.
 
-[Replay commands](../../REPRODUCE.md#chapter-14-fixed-arrival-sweep) · [Displayed results](../tables/benchmark-14-10.csv) · [Window summaries](../artifacts/14/fixed-arrival/sweep.csv) · [Raw arrivals](../artifacts/14/fixed-arrival/arrivals.csv) · [Runtime](../artifacts/14/fixed-arrival/runtime.txt)
+[Replay commands](../../REPRODUCE.md#chapter-14-fixed-arrival-sweep) · [Displayed results](../tables/benchmark-14-10.csv) · [Window summaries](../artifacts/14/isolated-pacer/sweep.csv) · [Raw arrivals](../artifacts/14/isolated-pacer/arrivals.csv) · [Process isolation](../artifacts/14/isolated-pacer/isolation.txt)
+
+## Benchmark Result Table 14-11
+
+For each offered rate, take the maximum of the nine window-level p95s for pacer lag and the maximum for receive lag. The pipeline's end-to-end completion figures are in Table 14-10.
+
+[Displayed results](../tables/benchmark-14-11.csv) · [Window summaries](../artifacts/14/isolated-pacer/sweep.csv)
 
 ## Figure 14-10
 
-[Measured report capture](../artifacts/figures/figure-14-10.png) · [HTML used for capture](../artifacts/14/fixed-arrival/report.html)
+[Measured report capture](../artifacts/figures/figure-14-10.png) · [HTML used for capture](../artifacts/14/isolated-pacer/report.html)

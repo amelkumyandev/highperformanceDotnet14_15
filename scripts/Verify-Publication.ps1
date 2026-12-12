@@ -25,9 +25,12 @@ try {
         'figure-8-8' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'verification-8-6' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'benchmark-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
+        'benchmark-14-11' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'figure-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'benchmark-18-8' = 'REPRODUCE.md#chapter-18-tcp-workflows'
+        'benchmark-18-9' = 'REPRODUCE.md#chapter-18-tcp-workflows'
         'figure-18-10' = 'REPRODUCE.md#chapter-18-tcp-workflows'
+        'figure-18-11' = 'REPRODUCE.md#chapter-18-tcp-workflows'
         'verification-a-14-18' = 'REPRODUCE.md#reproduce-the-chapter-14-and-chapter-18-comparisons'
     }
     foreach ($id in 'benchmark-14-6','benchmark-14-7','benchmark-14-8','benchmark-14-9','figure-14-8','figure-14-9') {
