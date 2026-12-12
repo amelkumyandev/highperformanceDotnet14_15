@@ -10,9 +10,16 @@ $ErrorActionPreference = 'Stop'
 $Dll = (Resolve-Path -LiteralPath $Dll).ProviderPath
 $hostPath = (Get-Command $DotNet -CommandType Application | Select-Object -First 1).Source
 $tracePath = (Get-Command $TraceTool -CommandType Application | Select-Object -First 1).Source
-$toolVersion = & $tracePath --version
-if ($LASTEXITCODE -ne 0 -or $toolVersion -notmatch '^10\.0\.750501(\+|$)') {
-    throw 'This experiment uses dotnet-trace 10.0.750501.'
+$oldRollForward = $env:DOTNET_ROLL_FORWARD
+try {
+    $env:DOTNET_ROLL_FORWARD = 'LatestMajor'
+    $toolVersion = & $tracePath --version
+    if ($LASTEXITCODE -ne 0 -or $toolVersion -notmatch '^10\.0\.750501(\+|$)') {
+        throw 'This experiment uses dotnet-trace 10.0.750501.'
+    }
+}
+finally {
+    $env:DOTNET_ROLL_FORWARD = $oldRollForward
 }
 $outputPath = (New-Item -Path $Output -ItemType Directory).FullName
 $providers = 'Microsoft-Windows-DotNETRuntime:0x1:5,Chapter08-Memory:0xFFFFFFFFFFFFFFFF:4'
