@@ -34,6 +34,22 @@ dotnet --info | Set-Content (Join-Path $evidence 'dotnet-info.txt')
 dotnet --list-runtimes | Tee-Object (Join-Path $evidence 'runtimes.txt')
 ```
 
+## Verify your first recipe
+
+From the companion checkout root on SDK 11.0.100, run the Chapter 2 parsing fixture check. The project targets `net11.0` and uses C# 15. The check needs the SDK and restored packages.
+
+```powershell
+$recipe = 'src/recipes/Chapter02/FieldParsingBenchmarks'
+dotnet run --project $recipe -c Release -- --verify
+```
+
+```text
+Verified all 16 fields with both parsers.
+Verified all 256 fields with both parsers.
+```
+
+The two lines confirm that the substring and span parsers returned the expected values for both batch sizes. The `--verify` path runs the fixture checks. Use the [Chapter 2 benchmark commands](README.md#chapter-2-build-experiments-that-survive-repetition) when you are ready to time the comparison.
+
 ## Run the Chapter 21 benchmarks
 
 Clone the measured revision, build in Release and run the fixture verifier. The verifier checks exact round-trip outputs, HTTP streaming, SignalR sequence accounting and delimiter results. The two timed streaming paths listen locally. RabbitMQ is needed for the separate `--flow` probe in Chapter 21.
@@ -222,16 +238,20 @@ Use the PowerShell 7 session and pinned SDK directory `$sdk` from the toolchain 
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$comparisonRoot = Join-Path $env:USERPROFILE ('hpa' + (New-Guid).ToString('N').Substring(0,6))
+$folder = 'hpa' + [IO.Path]::GetRandomFileName().Split('.')[0]
+$comparisonRoot = Join-Path $env:USERPROFILE $folder
 $comparisonRepo = Join-Path $comparisonRoot 'book'
 $comparisonRevision = 'd227f4fff078b756976daf2a8110a2948b994ce0'
 $comparisonEvidence = Join-Path $comparisonRoot 'results'
 New-Item -ItemType Directory -Path $comparisonRoot, $comparisonEvidence | Out-Null
-git clone 'https://github.com/amelkumyandev/highperformanceDotnet14_15.git' $comparisonRepo
+$url = 'https://github.com/amelkumyandev/highperformanceDotnet14_15.git'
+git clone $url $comparisonRepo
 if ($LASTEXITCODE) { throw 'Clone failed.' }
 Set-Location $comparisonRepo
 git switch --detach $comparisonRevision
-if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $comparisonRevision) { throw 'Wrong revision.' }
+if ($LASTEXITCODE -or (git rev-parse HEAD) -ne $comparisonRevision) {
+    throw 'Wrong revision.'
+}
 if (git status --porcelain) { throw 'Expected a clean checkout.' }
 
 $env:DOTNET_ROOT = $sdk
