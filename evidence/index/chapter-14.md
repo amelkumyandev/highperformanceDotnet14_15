@@ -205,3 +205,13 @@ Observe mixed batch throughput, latency, CPU and in-flight work.
 - [observations.csv](../artifacts/14/workload-comparison/observations.csv)
 - [verify.txt](../artifacts/14/workload-comparison/verify.txt)
 - [verification.json](../artifacts/14/workload-comparison/verification.json)
+
+## Benchmark Result Table 14-10
+
+A separate Kestrel process supplies the same bodies for all three policies. The client schedules arrivals independently of completion. The report includes every offered batch and measures percentiles on completed item latencies.
+
+[Replay commands](../../REPRODUCE.md#chapter-14-fixed-arrival-sweep) · [Displayed results](../tables/benchmark-14-10.csv) · [Window summaries](../artifacts/14/fixed-arrival/sweep.csv) · [Raw arrivals](../artifacts/14/fixed-arrival/arrivals.csv) · [Runtime](../artifacts/14/fixed-arrival/runtime.txt)
+
+## Figure 14-10
+
+[Measured report capture](../artifacts/figures/figure-14-10.png) · [HTML used for capture](../artifacts/14/fixed-arrival/report.html)

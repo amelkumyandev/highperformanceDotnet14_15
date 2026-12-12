@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>High Performance .NET — measured output</title>
+<style>
+html { background: white; color: #182337; }
+body { margin: 0; font: 17px Segoe UI, Arial, sans-serif; }
+main { width: 1070px; box-sizing: border-box; padding: 29px 30px; }
+h1 { margin: 0 0 10px; font-size: 29px; font-weight: 650; }
+p { margin: 0 0 18px; }
+pre { margin: 0; font: 14px/1.3 Consolas, monospace; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 9px 10px; border-bottom: 1px solid #aeb8c3; }
+th { background: #e6edf4; font-size: 16px; vertical-align: bottom; }
+tbody tr:nth-child(even) { background: #f4f7fa; }
+</style><main><h1>Data access over a TCP SQL Server connection</h1><p>.NET 11.0.0 · SQL Server 17.0.5075.4 · medians of three measured windows</p><table><thead><tr><th>Workload</th><th>Case</th><th>Mean µs</th><th>p95 µs</th><th>Alloc KiB/op</th><th>Cmd/op</th><th>SQL CPU ms</th></tr></thead><tbody><tr><td>Read32</td><td>AdoNet</td><td>929.1</td><td>1124.1</td><td>5.67</td><td>1</td><td>17</td></tr><tr><td>Read32</td><td>Dapper</td><td>848.8</td><td>992.3</td><td>9.19</td><td>1</td><td>15</td></tr><tr><td>Read32</td><td>EfCore</td><td>1303.5</td><td>1467.8</td><td>58.05</td><td>1</td><td>17</td></tr><tr><td>Commit128</td><td>AdoNet</td><td>3381.4</td><td>4671.6</td><td>4.05</td><td>1</td><td>55</td></tr><tr><td>Commit128</td><td>Dapper</td><td>4327.8</td><td>5387.7</td><td>5.01</td><td>1</td><td>59</td></tr><tr><td>Commit128</td><td>EfCore</td><td>8346.8</td><td>10573.2</td><td>979.27</td><td>4</td><td>146</td></tr></tbody></table></main>

@@ -21,6 +21,7 @@ try {
         'benchmark-8-6' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'figure-8-7' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'figure-8-8' = 'REPRODUCE.md#chapter-8-server-gen-2'
+        'verification-8-6' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'benchmark-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'figure-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'benchmark-18-8' = 'REPRODUCE.md#chapter-18-tcp-workflows'
@@ -94,8 +95,8 @@ try {
         if ($load.Count -ne 18 -or $sql.Count -ne 18 -or $gc.Count -ne 14) {
             throw 'The live replay is missing an expected measurement window.'
         }
-        if ((Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch14/runtime.txt') -Raw) -notmatch '11\.0\.26\.53018'
-            -or (Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch18/environment.txt') -Raw) -notmatch '11\.0\.26\.53018') {
+        if ((Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch14/runtime.txt') -Raw) -notmatch '11\.0\.26\.53018' -or
+            (Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch18/environment.txt') -Raw) -notmatch '11\.0\.26\.53018') {
             throw 'The replay runtime build differs from the publication pin.'
         }
         $loadGroups = $arrivals | Group-Object RateBatchesPerSec, Case, Round -AsHashTable -AsString
@@ -104,11 +105,11 @@ try {
                 foreach ($round in 1,2) {
                     $window = @($load.Where({ $_.RateBatchesPerSec -eq $rate -and $_.Case -eq $case -and $_.Round -eq $round }))
                     $batch = @($loadGroups["$rate, $case, $round"])
-                    if ($window.Count -ne 1 -or [int]$window[0].OfferedBatches -ne 3 * $rate -or $batch.Count -ne 3 * $rate
-                        -or @($batch.Arrival | Select-Object -Unique).Count -ne $batch.Count
-                        -or @($batch.Where({ $_.Status -eq 'completed' -and ($_.ItemCompletionMs -split ' ').Count -eq 96 })).Count -ne [int]$window[0].SuccessfulBatches
-                        -or @($batch.Where({ $_.Status -eq 'rejected' })).Count -ne [int]$window[0].RejectedBatches
-                        -or @($batch.Where({ $_.Status -eq 'failed' })).Count -ne [int]$window[0].FailedBatches) {
+                    if ($window.Count -ne 1 -or [int]$window[0].OfferedBatches -ne 3 * $rate -or $batch.Count -ne 3 * $rate -or
+                        @($batch.Arrival | Select-Object -Unique).Count -ne $batch.Count -or
+                        @($batch.Where({ $_.Status -eq 'completed' -and ($_.ItemCompletionMs -split ' ').Count -eq 96 })).Count -ne [int]$window[0].SuccessfulBatches -or
+                        @($batch.Where({ $_.Status -eq 'rejected' })).Count -ne [int]$window[0].RejectedBatches -or
+                        @($batch.Where({ $_.Status -eq 'failed' })).Count -ne [int]$window[0].FailedBatches) {
                         throw "Invalid load replay: $rate $case round $round."
                     }
                 }
@@ -120,9 +121,9 @@ try {
                 foreach ($round in 1..3) {
                     $window = @($sql.Where({ $_.Workload -eq $workload -and $_.Case -eq $case -and $_.Round -eq $round }))
                     $ops = @($sqlGroups["$workload, $case, $round"])
-                    if ($window.Count -ne 1 -or [int]$window[0].Operations -ne 120 -or $ops.Count -ne 120
-                        -or @($ops.Operation | Select-Object -Unique).Count -ne $ops.Count
-                        -or $ops.Where({ [double]$_.ElapsedUs -le 0 -or [int]$_.Commands -lt 1 }).Count) {
+                    if ($window.Count -ne 1 -or [int]$window[0].Operations -ne 120 -or $ops.Count -ne 120 -or
+                        @($ops.Operation | Select-Object -Unique).Count -ne $ops.Count -or
+                        $ops.Where({ [double]$_.ElapsedUs -le 0 -or [int]$_.Commands -lt 1 }).Count) {
                         throw "Invalid SQL replay: $workload $case round $round."
                     }
                 }
@@ -131,10 +132,10 @@ try {
         foreach ($round in 1..7) {
             foreach ($mode in 'off','on') {
                 $trial = @($gc.Where({ $_.Round -eq $round -and $_.Background -eq $mode }))
-                if ($trial.Count -ne 1 -or $trial[0].RuntimeBuild -ne $manifest.runtimeBuild
-                    -or ($mode -eq 'on' -and [double]$trial[0].OverlapMs -le 0)
-                    -or ($mode -eq 'off' -and [double]$trial[0].OverlapMs -ne 0)
-                    -or !(Test-Path -LiteralPath (Join-Path $ReplayRoot "gen2/$($trial[0].Trace)") -PathType Leaf)) {
+                if ($trial.Count -ne 1 -or $trial[0].RuntimeBuild -ne $manifest.runtimeBuild -or
+                    ($mode -eq 'on' -and [double]$trial[0].OverlapMs -le 0) -or
+                    ($mode -eq 'off' -and [double]$trial[0].OverlapMs -ne 0) -or
+                    !(Test-Path -LiteralPath (Join-Path $ReplayRoot "gen2/$($trial[0].Trace)") -PathType Leaf)) {
                     throw "Invalid Gen 2 replay: $mode round $round."
                 }
             }

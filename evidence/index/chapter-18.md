@@ -180,3 +180,13 @@ Insert and commit 16 or 128 rows in one transaction.
 - [CommitBenchmarks-report.html](../artifacts/18/comparison/CommitBenchmarks-report.html)
 - [CommitBenchmarks-console.log](../artifacts/18/comparison/CommitBenchmarks-console.log)
 - [CommitBenchmarks-report.png](../artifacts/18/comparison/CommitBenchmarks-report.png)
+
+## Benchmark Result Table 18-8
+
+The Windows client uses .NET 11 and a single open TCP connection to the pinned SQL Server 2025 Developer image. Reads verify all 32 projections. Writes verify all 128 values in each committed batch and a separate rollback per case and window. Reported CPU is the SQL session total for a window of 120 operations.
+
+[Replay commands](../../REPRODUCE.md#chapter-18-tcp-workflows) · [Displayed results](../tables/benchmark-18-8.csv) · [Window summaries](../artifacts/18/tcp-workflows/workflows.csv) · [Raw operation samples](../artifacts/18/tcp-workflows/operations.csv) · [Environment](../artifacts/18/tcp-workflows/environment.txt)
+
+## Figure 18-10
+
+[Measured report capture](../artifacts/figures/figure-18-10.png) · [HTML used for capture](../artifacts/18/tcp-workflows/report.html)

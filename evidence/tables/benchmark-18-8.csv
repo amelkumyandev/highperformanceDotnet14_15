@@ -1,0 +1,7 @@
+Workload,Case,Mean µs,p95 µs,Alloc KiB/op,Cmd/op,SQL CPU ms
+Read32,AdoNet,929.1,1124.1,5.67,1,17
+Read32,Dapper,848.8,992.3,9.19,1,15
+Read32,EfCore,1303.5,1467.8,58.05,1,17
+Commit128,AdoNet,3381.4,4671.6,4.05,1,55
+Commit128,Dapper,4327.8,5387.7,5.01,1,59
+Commit128,EfCore,8346.8,10573.2,979.27,4,146

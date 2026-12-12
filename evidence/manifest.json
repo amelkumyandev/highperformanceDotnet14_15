@@ -1082,14 +1082,15 @@
       "title": "Heap statistics, root path, and static field from the collected dump",
       "recipeRevision": "4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe",
       "inputs": [
+        "evidence/artifacts/figures/figure-4-3.txt",
         "evidence/artifacts/04/dumpheap-stat.txt",
         "evidence/artifacts/04/gcroot.txt",
         "evidence/artifacts/04/dump-retention-class.txt",
         "evidence/artifacts/04/retention-dump.sha256"
       ],
-      "interpretation": "The public text preserves the SOS lines with local paths removed.",
-      "record": "evidence/artifacts/figures/figure-4-3.txt",
-      "manuscriptFigureSha256": "be4a5f3ad49d5086814d86d24a34c511bc86d5bc6bb58657debda71aeb18ef08",
+      "interpretation": "The actual SOS transcript is displayed with local paths redacted. The count, sizes, root addresses, and field names come from the archived capture.",
+      "record": "evidence/artifacts/figures/figure-4-3.png",
+      "manuscriptFigureSha256": "32a270c78a683eecdbfca8cc62e63fe2b3ec78a519d17ac9c12475ca80c6a623",
       "captures": [
         {
           "name": "retention-sample.dmp",
@@ -3102,6 +3103,88 @@
         "evidence/artifacts/a/ch14-ch18-replay/chapter18/verify.txt"
       ],
       "interpretation": "Check each chapter, suite, method and row-count tuple. Each case completed three successful .NET 11 launches. Replay timings are recorded separately from the chapter tables."
+    },
+    {
+      "id": "benchmark-14-10",
+      "label": "Benchmark Result Table 14-10",
+      "title": "Fixed arrivals for fused and staged workloads",
+      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "record": "evidence/tables/benchmark-14-10.csv",
+      "inputs": [
+        "evidence/artifacts/14/fixed-arrival/sweep.csv",
+        "evidence/artifacts/14/fixed-arrival/arrivals.csv",
+        "evidence/artifacts/14/fixed-arrival/load.txt",
+        "evidence/artifacts/14/fixed-arrival/runtime.txt",
+        "evidence/artifacts/14/fixed-arrival/dotnet-info.txt",
+        "evidence/artifacts/14/fixed-arrival/report.html"
+      ],
+      "interpretation": "Combine the two measured windows per rate and case. Use completed item counts over summed wall time, the pooled nearest-rank p95, process CPU per completed item, and the maximum sampled per-batch queue depth. Retain rejected arrivals in the denominator."
+    },
+    {
+      "id": "figure-14-10",
+      "label": "Figure 14-10",
+      "title": "Measured fixed-arrival pipeline sweep",
+      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "record": "evidence/artifacts/figures/figure-14-10.png",
+      "inputs": [
+        "evidence/tables/benchmark-14-10.csv",
+        "evidence/artifacts/14/fixed-arrival/report.html"
+      ],
+      "interpretation": "Browser capture of the report generated from recorded sweep windows and arrival samples."
+    },
+    {
+      "id": "benchmark-18-8",
+      "label": "Benchmark Result Table 18-8",
+      "title": "Projected reads and committed writes over TCP",
+      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "record": "evidence/tables/benchmark-18-8.csv",
+      "inputs": [
+        "evidence/artifacts/18/tcp-workflows/workflows.csv",
+        "evidence/artifacts/18/tcp-workflows/operations.csv",
+        "evidence/artifacts/18/tcp-workflows/workflows.log",
+        "evidence/artifacts/18/tcp-workflows/environment.txt",
+        "evidence/artifacts/18/tcp-workflows/dotnet-info.txt",
+        "evidence/artifacts/18/tcp-workflows/sql-server.txt",
+        "evidence/artifacts/18/tcp-workflows/report.html"
+      ],
+      "interpretation": "For each workload and case take the median of three window-level means, p95s, allocated bytes per operation, commands per operation and server-session CPU totals. Divide allocated bytes by 1,024 for KiB."
+    },
+    {
+      "id": "figure-18-10",
+      "label": "Figure 18-10",
+      "title": "Measured data-access workflows over TCP",
+      "recipeRevision": "5d5e3450649dd7883e206e0b5ec0005c44d7c572",
+      "record": "evidence/artifacts/figures/figure-18-10.png",
+      "inputs": [
+        "evidence/tables/benchmark-18-8.csv",
+        "evidence/artifacts/18/tcp-workflows/report.html"
+      ],
+      "interpretation": "Browser capture of the report generated from the actual SQL workflow measurements."
+    },
+    {
+      "id": "verification-8-6",
+      "label": "Server Gen 2 trace acceptance replay",
+      "title": "Accepted trace replays with positive background overlap",
+      "recipeRevision": "34f55369d201279293586bfe82faa78251e3f379",
+      "record": "evidence/artifacts/08/acceptance-replay/samples.csv",
+      "inputs": [
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-01.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-02.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-03.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-04.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-05.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-06.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-off-07.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-01.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-02.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-03.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-04.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-05.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-06.events.txt",
+        "evidence/artifacts/08/acceptance-replay/server-gen2-on-07.events.txt",
+        "evidence/artifacts/08/acceptance-replay/trace-sha256.txt"
+      ],
+      "interpretation": "Seven paired rounds on the pinned runtime. Background runs require positive traversal overlap, blocking runs finish before traversal, and the collected EventPipe files are identified by SHA-256."
     }
   ],
   "artifacts": {
@@ -4978,6 +5061,108 @@
     },
     "evidence/artifacts/a/ch14-ch18-replay/chapter18/verify.txt": {
       "sha256": "237471efa829d486f6042475098a358f486e8124b154b08ff42b4686e913f06f"
+    },
+    "evidence/artifacts/08/acceptance-replay/samples.csv": {
+      "sha256": "d7fc265470e38a65671f359695d40a21b9bc225375c2e1ab6e1309e5c44852d4"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-01.events.txt": {
+      "sha256": "f3a22c5468f839e41dbab4598df2e17bdadb7e3b05f9e1b6497faec752197136"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-02.events.txt": {
+      "sha256": "9f29ffeda307b8bbe63b7c95e0008d46ff9f9f0ad27b42ef92ea402c49eea763"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-03.events.txt": {
+      "sha256": "6474ebeaba40faa4f575370f48758b4143d0dda4db96167384c824d2dbb281a9"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-04.events.txt": {
+      "sha256": "b1a81a806ee401678da5c53efd7cd2b2f30e1d6955f3256016b3179f7769967e"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-05.events.txt": {
+      "sha256": "65f72f0a68619a3dde1258d00b6424dc994de33d5b5ce84987f0bc6fe8d19360"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-06.events.txt": {
+      "sha256": "e024c3418886d49e3b01f6426d54c1d4f109621fcd5c2c468770cd4716a8730a"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-off-07.events.txt": {
+      "sha256": "486b21716bfe85d0ab41b57f41325fc161ef7e0f17dbf9cef8c25a5ab02663db"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-01.events.txt": {
+      "sha256": "e8e23bf277e5f23dfce1090728b35e9885d7c41e9a224472836fa0de813b2993"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-02.events.txt": {
+      "sha256": "ee3f8ea93206c49f4a7533d2a6cdad0055a372c2651ec22164dd259c59343b58"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-03.events.txt": {
+      "sha256": "3358b94756a6b22fb05402ada7b4b9daba7055b42e837a6f4632a9b3fdf78991"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-04.events.txt": {
+      "sha256": "70db078f30b3509c8c0b2d7d3ad329215123ebcbf717589b607d98d4915ad717"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-05.events.txt": {
+      "sha256": "df90878b48abc2c0de63d066f9e365e632e63cc5ea21e6a2392df2ce32a67638"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-06.events.txt": {
+      "sha256": "f38d09e154073bdc59f16bece42061f9a007d5ae0e63e16347c5a5bed805d0e2"
+    },
+    "evidence/artifacts/08/acceptance-replay/server-gen2-on-07.events.txt": {
+      "sha256": "eed2a82dcd922576f876991e0f5b740b141b35861c2c2a41c3787d6a2bdcd791"
+    },
+    "evidence/artifacts/08/acceptance-replay/trace-sha256.txt": {
+      "sha256": "a3b4cd5a5b84ac404361c3d5bb65af2e152835c1e0248490c940a4cde794dd32"
+    },
+    "evidence/artifacts/14/fixed-arrival/arrivals.csv": {
+      "sha256": "92dcf7f1883b643ff17b2bf23ab1b65089f88dfce837962f18d36632271adfdb"
+    },
+    "evidence/artifacts/14/fixed-arrival/dotnet-info.txt": {
+      "sha256": "ded96c76831e91f08409e26b17314327e48a20c17344f9f33d08ecabb02a28ca"
+    },
+    "evidence/artifacts/14/fixed-arrival/load.txt": {
+      "sha256": "bb9e52f402752e0bd90590e4595e6d9a69f9c0dedcd6d0d9baac9e4a834e956e"
+    },
+    "evidence/artifacts/14/fixed-arrival/report.html": {
+      "sha256": "d6443c9c45f651ddcd46c09c8adb702dce71bb4d29c6220e938d3fbbb248f741"
+    },
+    "evidence/artifacts/14/fixed-arrival/runtime.txt": {
+      "sha256": "6ec2cb882a69a3fbbe4982e1bc3cf6edda0e4f67d02923cf377275a2a8947a46"
+    },
+    "evidence/artifacts/14/fixed-arrival/sweep.csv": {
+      "sha256": "096800e90d159b9c44e7175ae242b348b435b73ace4e6b1dff17d4c127837901"
+    },
+    "evidence/artifacts/18/tcp-workflows/dotnet-info.txt": {
+      "sha256": "ded96c76831e91f08409e26b17314327e48a20c17344f9f33d08ecabb02a28ca"
+    },
+    "evidence/artifacts/18/tcp-workflows/environment.txt": {
+      "sha256": "780d856559dfce3317c2bba64533da8811cd50b9ef72b1c74ba9705343dea0d1"
+    },
+    "evidence/artifacts/18/tcp-workflows/operations.csv": {
+      "sha256": "4f506c826fe89b043a200d49c31bbf430cc196ef7a06857aec5b79fd9d87a30b"
+    },
+    "evidence/artifacts/18/tcp-workflows/report.html": {
+      "sha256": "db3e11b6a35efe142796768cf12767618dd192608eb97f25271be5c343a2166c"
+    },
+    "evidence/artifacts/18/tcp-workflows/sql-server.txt": {
+      "sha256": "82d1dd64005bf1956dda7366e3c0c50930488f2d0e5a48784e70678ad9889ea8"
+    },
+    "evidence/artifacts/18/tcp-workflows/workflows.csv": {
+      "sha256": "7538e3b5b70fd50fbe3b5a99e24fdcf01433aadb98b144d94a816292de4d3033"
+    },
+    "evidence/artifacts/18/tcp-workflows/workflows.log": {
+      "sha256": "731b74d38c4e1d7cd66f932c1b5d528efbd5c2893ed871ad65ba7649bb7ac8fc"
+    },
+    "evidence/artifacts/figures/figure-14-10.png": {
+      "sha256": "07bd31328f204571741c2fb52e83dd37cc114625e494b2c97d090ab1fb9bba42"
+    },
+    "evidence/artifacts/figures/figure-18-10.png": {
+      "sha256": "b89ad49541cd625010dc9d68aa53a2e5591f6227265b19f0739a5ffe0bf0735a"
+    },
+    "evidence/artifacts/figures/figure-4-3.png": {
+      "sha256": "32a270c78a683eecdbfca8cc62e63fe2b3ec78a519d17ac9c12475ca80c6a623"
+    },
+    "evidence/tables/benchmark-14-10.csv": {
+      "sha256": "ea0e500a6429c37c62821ab1b3d4306e307acb037eabb75770d385f3de719f99"
+    },
+    "evidence/tables/benchmark-18-8.csv": {
+      "sha256": "49d600459ff615d5d44a2a6adcc428023743d7dc0d31b95f5c9fa7811217ed65"
     }
   }
 }

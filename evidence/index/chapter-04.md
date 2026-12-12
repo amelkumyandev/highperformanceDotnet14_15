@@ -58,7 +58,7 @@ Archived inputs
 
 Heap statistics, root path, and static field from the collected dump.
 
-The public text preserves the SOS lines with local paths removed. [Exhibit or displayed values](../artifacts/figures/figure-4-3.txt) · [Published recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/src/recipes/Chapter04)
+The displayed capture preserves the SOS lines and redacts local paths. [Figure](../artifacts/figures/figure-4-3.png) · [SOS transcript](../artifacts/figures/figure-4-3.txt) · [Replay](../../REPRODUCE.md#chapter-4-heap-root) · [Published recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/src/recipes/Chapter04)
 
 Archived inputs
 

@@ -1,0 +1,65 @@
+.NET SDK:
+ Version:           11.0.100
+ Commit:            297acf930f
+ Workload version:  11.0.100-manifests.08e30c08
+ MSBuild version:   18.12.2-1.26529.118+297acf930
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  10.0.26300
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   <local SDK path>
+
+.NET workloads installed:
+ [wasm-tools-net8]
+   Installation Source: VS 18.10.12224.181
+   Manifest Version:    11.0.100/11.0.100
+   Manifest Path:       <local SDK path>
+   Install Type:        FileBased
+
+ [wasm-tools-net9]
+   Installation Source: VS 18.10.12224.181
+   Manifest Version:    11.0.100/11.0.100
+   Manifest Path:       <local SDK path>
+   Install Type:        FileBased
+
+ [wasm-tools]
+   Installation Source: VS 18.10.12224.181
+   Manifest Version:    11.0.100/11.0.100
+   Manifest Path:       <local SDK path>
+   Install Type:        FileBased
+
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      11.0.0
+  Architecture: x64
+  Commit:       297acf930f
+
+.NET SDKs installed:
+  11.0.100 [<local SDK path>]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 11.0.0 [<local SDK path>]
+  Microsoft.NETCore.App 11.0.0 [<local SDK path>]
+  Microsoft.WindowsDesktop.App 11.0.0 [<local SDK path>]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  DOTNET_ROLL_FORWARD                      [Disable]
+  DOTNET_ROOT                              [<local SDK path>]
+  DOTNET_ROOT_X64                          [<local SDK path>]
+
+global.json file:
+  <local SDK path>
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

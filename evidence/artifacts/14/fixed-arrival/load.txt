@@ -1,0 +1,19 @@
+Verified 96 complete bodies and encoder outputs for every case.
+Fused8 rate=8 round=1 completed=24 rejected=0 failed=0
+Staged8Io4Cpu rate=8 round=1 completed=24 rejected=0 failed=0
+Staged8Io8Cpu rate=8 round=1 completed=24 rejected=0 failed=0
+Staged8Io4Cpu rate=8 round=2 completed=24 rejected=0 failed=0
+Staged8Io8Cpu rate=8 round=2 completed=24 rejected=0 failed=0
+Fused8 rate=8 round=2 completed=24 rejected=0 failed=0
+Fused8 rate=20 round=1 completed=52 rejected=8 failed=0
+Staged8Io4Cpu rate=20 round=1 completed=49 rejected=11 failed=0
+Staged8Io8Cpu rate=20 round=1 completed=46 rejected=14 failed=0
+Staged8Io4Cpu rate=20 round=2 completed=45 rejected=15 failed=0
+Staged8Io8Cpu rate=20 round=2 completed=42 rejected=18 failed=0
+Fused8 rate=20 round=2 completed=40 rejected=20 failed=0
+Fused8 rate=40 round=1 completed=32 rejected=88 failed=0
+Staged8Io4Cpu rate=40 round=1 completed=35 rejected=85 failed=0
+Staged8Io8Cpu rate=40 round=1 completed=36 rejected=84 failed=0
+Staged8Io4Cpu rate=40 round=2 completed=38 rejected=82 failed=0
+Staged8Io8Cpu rate=40 round=2 completed=43 rejected=77 failed=0
+Fused8 rate=40 round=2 completed=53 rejected=67 failed=0

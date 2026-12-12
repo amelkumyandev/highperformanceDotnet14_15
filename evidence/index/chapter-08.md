@@ -273,3 +273,9 @@ Actual BenchmarkDotNet report capture.
 Screenshot of the recorded HTML export, cropped to the report. [Exhibit or displayed values](../artifacts/talk/pool-report.png) · [Recipe revision](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/b044b58372a63b688883d10c795102a8b11a3215/src/recipes/Chapter08/PoolingBenchmarks)
 
 [pool-report.html](../artifacts/talk/pool-report.html)
+
+## Server Gen 2 trace acceptance replay
+
+Fourteen fresh .NET 11 captures passed the stricter reader. Each background collection overlapped traversal. Every blocking collection finished before traversal. The archive preserves the decoded events and the SHA-256 of each raw capture.
+
+[Replay commands](../../REPRODUCE.md#chapter-8-server-gen-2) · [Trial data](../artifacts/08/acceptance-replay/samples.csv) · [Trace hashes](../artifacts/08/acceptance-replay/trace-sha256.txt)

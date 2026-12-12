@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>High Performance .NET — measured output</title>
+<style>
+html { background: white; color: #182337; }
+body { margin: 0; font: 17px Segoe UI, Arial, sans-serif; }
+main { width: 1070px; box-sizing: border-box; padding: 29px 30px; }
+h1 { margin: 0 0 10px; font-size: 29px; font-weight: 650; }
+p { margin: 0 0 18px; }
+pre { margin: 0; font: 14px/1.3 Consolas, monospace; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 9px 10px; border-bottom: 1px solid #aeb8c3; }
+th { background: #e6edf4; font-size: 16px; vertical-align: bottom; }
+tbody tr:nth-child(even) { background: #f4f7fa; }
+</style><main><h1>Fixed-arrival pipeline sweep</h1><p>.NET 11.0.0 · 96 items per batch · two windows per case and offered rate</p><table><thead><tr><th>Rate batches/s</th><th>Case</th><th>Done / offered</th><th>Items/s</th><th>p95 ms</th><th>CPU µs/item</th><th>Queue peak</th></tr></thead><tbody><tr><td>8</td><td>Fused8</td><td>48 / 48</td><td>766</td><td>52.29</td><td>3913.03</td><td>0</td></tr><tr><td>8</td><td>Staged8Io4Cpu</td><td>48 / 48</td><td>765</td><td>61.92</td><td>2482.10</td><td>8</td></tr><tr><td>8</td><td>Staged8Io8Cpu</td><td>48 / 48</td><td>766</td><td>50.84</td><td>3838.43</td><td>8</td></tr><tr><td>20</td><td>Fused8</td><td>92 / 120</td><td>1390</td><td>273.93</td><td>6455.57</td><td>0</td></tr><tr><td>20</td><td>Staged8Io4Cpu</td><td>94 / 120</td><td>1424</td><td>252.03</td><td>5732.98</td><td>8</td></tr><tr><td>20</td><td>Staged8Io8Cpu</td><td>88 / 120</td><td>1344</td><td>265.79</td><td>7216.95</td><td>8</td></tr><tr><td>40</td><td>Fused8</td><td>85 / 240</td><td>1296</td><td>342.10</td><td>7188.27</td><td>0</td></tr><tr><td>40</td><td>Staged8Io4Cpu</td><td>73 / 240</td><td>1097</td><td>341.19</td><td>6849.32</td><td>8</td></tr><tr><td>40</td><td>Staged8Io8Cpu</td><td>79 / 240</td><td>1202</td><td>320.24</td><td>6667.00</td><td>8</td></tr></tbody></table></main>
