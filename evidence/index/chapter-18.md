@@ -299,3 +299,51 @@ dotnet-trace collect --providers $events --buffersize 192 --show-child-io `
 Stop `hpnet_correlated_control` and copy its XEL before removing the container. Decode it using [read-correlated-control.sql](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/read-correlated-control.sql) with the `TracePath` argument as in the previous section. Use the header `Sequence,Utc,SessionId,ConnectionId,Event,Duration,CpuUs,WaitType` for `server.csv`. Build the [EventPipe reader](../../src/recipes/Chapter18/ControlTraceReader/ClientTraceReader.csproj) with locked restore and pass it `client.nettrace` and `client.jsonl`. Run [correlate-control.py](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/correlate-control.py) on the common capture directory. The reproduction uses the normal flag rule with tracing enabled before any measured window begins.
 
 [Flagged request pairs](../artifacts/18/controlled-workflows/correlated-control/flagged-requests.csv) · [Client control event export](../artifacts/18/controlled-workflows/correlated-control/client.jsonl) · [Raw XEL](../artifacts/18/controlled-workflows/correlated-control/hpnet_correlated_control_0_134415645326460000.xel) · [Decoded SQL events](../artifacts/18/controlled-workflows/correlated-control/server.csv) · [Control TCP metadata](../artifacts/18/controlled-workflows/correlated-control/network.csv) · [All workload windows](../artifacts/18/controlled-workflows/correlated-control/workflows.csv)
+
+
+### Elevated Windows traces
+
+Two new diagnostic passes used the [same TCP fixture and pinned runtime](../../REPRODUCE.md#chapter-18-tcp-workflows). Each pass completed 5,760 checked operations in 36 windows and matched all 1,800 serial calibration and control requests against SqlClient, Linux TCP and SQL Server records. Three windows crossed the existing control band. The 144 requests below are their before and after `SELECT 1` controls, 24 per block. The library labels identify the adjacent workload windows. The control query always uses the same separate SqlClient session. These passes occurred with tracing active.
+
+Event Tracing for Windows (ETW) supplied the timestamps on both sides of the Windows loopback connection. TCP send and delivery events identify the two ends of one persistent flow by address, direction, and TCP control block, the kernel state for the connection. The isolated control connection carried one outstanding query at a time. Each matched Windows request and reply had 101 and 68 encrypted transport bytes, respectively. The receiving Windows process was Rancher Desktop's `host-switch.exe`, which forwards the connection to the Linux environment. At the Linux interface, TCP sequence and acknowledgment data match the incoming request to the outgoing reply. The analysis uses elapsed durations within each clock and pairs by control request. [Windows network tracing filters](https://learn.microsoft.com/en-us/windows/win32/ndf/using-netsh-to-manage-traces) · [Windows CPU analysis](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/cpu-analysis)
+
+| Flagged round 3 window | Client round trip, ms | Windows proxy receive to reply send, ms | Linux TCP turnaround, ms | SQL batch, ms | Proxy interval less Linux turnaround, ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial, Dapper Read32, four connections | 3.139 → 1.524 | 2.354 → 1.143 | 0.982 → 0.545 | 0.288 → 0.157 | 1.324 → 0.615 |
+| Focused, ADO.NET Read32, one connection | 1.179 → 4.824 | 0.889 → 4.418 | 0.441 → 1.207 | 0.127 → 0.261 | 0.419 → 2.179 |
+| Focused, EF Core Commit128, four connections | 1.165 → 2.935 | 0.958 → 2.488 | 0.473 → 1.109 | 0.154 → 0.271 | 0.482 → 1.321 |
+
+Values are before and after block medians, using nearest rank. The last column is the median of each request's proxy interval minus its own Linux TCP turnaround. Compute the difference before taking the median. The Linux exchange is contained in the proxy interval, and SQL batch execution is part of the Linux exchange. Each Windows loopback leg stayed below 0.10 ms at p95 in all six blocks. The largest median movement was in the measured forwarding interval. The paired difference places part of that movement outside the observed Linux exchange. The traces do not resolve how that time splits between the Windows proxy and the guest forwarding path.
+
+In the focused capture, request 452 from the slower ADO.NET block took 20.668 ms. The proxy interval was 20.302 ms, including 5.704 ms of Linux turnaround and a 0.265 ms SQL batch. After Windows TCP delivered the reply to the client, the client finished in 0.229 ms. The recorded time spent ready to run was 0.008 ms on the client completion thread and 0.156 ms on the proxy reply thread during their respective intervals. A ready thread can run once the scheduler gives it a processor. These observations account for the named threads and leave the upstream handoff unmeasured.
+
+The initial Dapper pass shows a separate contribution. In request 1326, the end-to-end control took 16.246 ms. Windows delivered the reply with 7.417 ms of client time left. The client completion thread spent 7.145 ms between its ready event and its next dispatch. The broad scheduler capture reported 3,712 lost events across the system trace, so this is a positive observation for that thread and request. The focused capture reported zero lost scheduler events. Both Windows network traces and both client EventPipe traces also reported zero lost events. The SQL and client streams recorded no positive SQL waits or overlapping managed GC pauses on these 144 controls. The historical untraced windows remain unattributed.
+
+[Runtime and verification summary](../artifacts/18/controlled-workflows/elevated-windows/verification.json) · [Initial request pairs](../artifacts/18/controlled-workflows/elevated-windows/initial/matched-requests.csv) · [Focused request pairs](../artifacts/18/controlled-workflows/elevated-windows/focused/matched-requests.csv) · [Initial windows](../artifacts/18/controlled-workflows/elevated-windows/initial/workflows.csv) · [Focused windows](../artifacts/18/controlled-workflows/elevated-windows/focused/workflows.csv)
+
+The paired exports contain Windows performance-counter ticks, Linux TCP timestamps, SQL durations, and ready-to-dispatch pairs for the two relevant processes. One microsecond corresponds to ten Windows ticks on this host. The summary records SHA-256 digests for the raw captures retained locally. [Focused Windows network decoder counts](../artifacts/18/controlled-workflows/elevated-windows/focused/windows-network-decode.json) · [Focused scheduler decoder counts](../artifacts/18/controlled-workflows/elevated-windows/focused/windows-cpu-decode.json) · [Initial scheduler decoder counts](../artifacts/18/controlled-workflows/elevated-windows/initial/windows-cpu-decode.json)
+
+#### Capture the Windows intervals
+
+Use the same clients, SQL, and Linux trace setup as the [matched control procedure](#matched-client-and-sql-traces-from-flagged-windows). Before starting the fixture, open an elevated PowerShell in the checkout and confirm with `netsh trace show status` that a network trace session is available. Use the checked-in [WPR schedule profile](../../src/recipes/Chapter18/DataAccessComparison/diagnostics/ch18-scheduler.wprp). It collects process and thread events, context switches, and ready-thread events using 256 buffers of 256 KiB, without stack walking. [WPR command-line options](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options) · [WPR system provider settings](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/systemprovider)
+
+```powershell
+$out = New-Item -ItemType Directory -Path ./replay/ch18-windows
+$profile = (Resolve-Path './src/recipes/Chapter18/DataAccessComparison/diagnostics/ch18-scheduler.wprp').Path
+netsh trace start capture=yes capturetype=both report=disabled persistent=no `
+    correlation=no maxsize=256 filemode=circular "tracefile=$($out.FullName)/windows-network.etl" `
+    Protocol=6 IPv4.Address=127.0.0.1 PacketTruncateBytes=64 `
+    provider=Microsoft-Windows-TCPIP level=5 keywords=0x0000000700000000 `
+    provider=Microsoft-Windows-Winsock-AFD level=5
+wpr -start "$profile!HPNetScheduler" -filemode -recordtempto $out.FullName -instancename HPNetCh18ScheduleNarrow
+```
+
+While both sessions are active, run the matched-control commands in the ordinary PowerShell. After the run, stop your sessions from the elevated PowerShell.
+
+```powershell
+netsh trace stop
+wpr -stop "$($out.FullName)/windows-scheduling.etl" -skipPdbGen -instancename HPNetCh18ScheduleNarrow
+```
+
+In the trace viewer, the TCP provider's `TcpDataTransferSend` and `TcpDeliverySatisfied` events mark the four Windows boundaries. Correlate the client and proxy process IDs with the reverse socket directions and capture the Windows performance-counter timestamps. For a ready-to-dispatch pair, use the matching thread ID from the ready event and the next context switch onto a CPU. Confirm request nesting and inspect loss counters before interpreting any absence of activity. A control breach can occur in different cases or rounds on another run. [Microsoft netsh trace reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-trace) · [Thread scheduling in WPA](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-xperf-wpa-wpr)
+

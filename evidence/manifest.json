@@ -5509,6 +5509,57 @@
     },
     "evidence/artifacts/18/controlled-workflows/correlated-control/untraced-replay/environment.txt": {
       "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/calibration.csv": {
+      "sha256": "4995c099366a044f1536d59500d912b7466f748b5f939ce209d19f26af0dcf55"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/matched-requests.csv": {
+      "sha256": "621d31672e97e575119989c964e1d548b8c6d5a2453073e27e4b4da3bda717b0"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/operations.csv": {
+      "sha256": "f65782ceb1ed5ae43377eb17811c345a47b530f5f3fa04d7331772b13206e5b0"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/waits.csv": {
+      "sha256": "36a7c1160a5927983bf92be93e8cd56832da99ddae9a1c1affb9b7b9c8f3d855"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/windows-cpu-decode.json": {
+      "sha256": "545dc6b3cc23ddc4e59ab034e7cc582c0db2b03fd8f991b08e19533b9055b415"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/windows-network-decode.json": {
+      "sha256": "b6ce39fe019efc35133351a2e780b3000482791b43d9cb064f64a839ce5a2872"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/focused/workflows.csv": {
+      "sha256": "c0df501c8ef265d1cc610df4ab3c6a61babe258cdbbbfc9f659d407ed6897edc"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/calibration.csv": {
+      "sha256": "066ced43825bee84ce4a932535cce108915bddf4b4300264de92bd1b8b3e03cc"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/environment.txt": {
+      "sha256": "6e25c063fadb15e16b066f9e2fd4ab8a7a26682b1e286b65739b5fc3558db361"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/matched-requests.csv": {
+      "sha256": "0c940313a658c6e02f5aa7bc443a354d04638756ad14af34c61153f73fc3b9b5"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/operations.csv": {
+      "sha256": "20036b879b8a1ff28457c655cbb3afcddf3b33b03cb2e41d9c64cfb61782092b"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/waits.csv": {
+      "sha256": "62a38438a970897ff26f97123215e582d4e802460d48275a7455e82a00e37e3a"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/windows-cpu-decode.json": {
+      "sha256": "dc3694d6a5dff5c1ed2206f9a48d994f4540feeb4246b1ff61d2d861b0d2d4b3"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/windows-network-decode.json": {
+      "sha256": "fabcddfe8cb9f6c42c8347089f705bc120b6fb9826e5cffbaee452d4ac4c0a05"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/initial/workflows.csv": {
+      "sha256": "ded058c1e1d932e2a66b9259a400d7eb81a3407e28eb3ffcfea7efe43f9f0969"
+    },
+    "evidence/artifacts/18/controlled-workflows/elevated-windows/verification.json": {
+      "sha256": "927d9bb64f5e5d73901cfae226eae7e0fae8ecb7436239d325b58757910a8711"
     }
   }
 }
