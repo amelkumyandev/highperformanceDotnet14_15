@@ -380,11 +380,12 @@ Keep the per-operation file, per-round summary, calibration, and session waits. 
 
 ## Verify publication evidence
 
-The first command checks the archive and exports the replay-guide mapping for every evidence record. Add `-ReplayRoot` after running the three procedures above into a common directory. It verifies the new measurement windows, case identities, and runtime builds. It builds the trace reader with locked dependencies, opens each raw Gen 2 trace, checks the collection type and ordering, and compares the decoded values to `samples.csv`. Pass `-DotNet PATH` when using an isolated SDK. The chapter guides cover the other experiments and specify their prerequisites.
+The first command checks the archive and writes the evidence-to-recipe mapping to `publication-archive.csv`. Run the second command after the three procedures above have written to `./replay`. It verifies the new measurement windows, case identities, and runtime builds. It builds the trace reader with locked dependencies, opens each raw Gen 2 trace, checks the collection type and ordering, and compares the decoded values to `samples.csv`. Keep `publication-replay.log` with the captures. The redirection sends the checker's information messages to `Tee-Object`, which saves them to the log and displays them. Pass `-DotNet PATH` if the pinned SDK is outside `PATH`. [PowerShell output streams](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection?view=powershell-7.5) · [Tee-Object](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/tee-object?view=powershell-7.5)
 
 ```powershell
-./scripts/Verify-Publication.ps1 -Report ./publication-check.csv
-./scripts/Verify-Publication.ps1 -ReplayRoot ./replay -Report ./publication-check.csv
+./scripts/Verify-Publication.ps1 -Report ./publication-archive.csv
+./scripts/Verify-Publication.ps1 -ReplayRoot ./replay 6>&1 |
+    Tee-Object -FilePath ./publication-replay.log
 ```
 
 ## Chapter commands
