@@ -21,6 +21,9 @@
     <Project Path="src/recipes/Chapter02/FieldParsingBenchmarks/FieldParsingBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter02/StartupProbe/StartupProbe.csproj" />
   </Folder>
+  <Folder Name="/src/recipes/CoreClr/">
+    <Project Path="src/recipes/CoreClr/RuntimeLab/RuntimeLab.csproj" />
+  </Folder>
   <Folder Name="/src/recipes/Chapter03/">
     <Project Path="src/recipes/Chapter03/InliningBenchmarks/InliningBenchmarks.csproj" />
     <Project Path="src/recipes/Chapter03/IlAndMetadata/IlAndMetadata.csproj" />
