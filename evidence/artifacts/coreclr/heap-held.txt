@@ -1,0 +1,23 @@
+Loading core dump: <capture>/coreclr-held.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ff9013e5280     1     4,120 CoreClrLab.BufferOwner[]
+7ff9013e5200   512    12,288 CoreClrLab.BufferOwner
+Total 513 objects, 16,408 bytes
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+HandleTable:
+    0000016e687313e8 (strong handle)
+          -> 016e6a000028     System.Object[] 
+          -> 016e6c898df8     CoreClrLab.BufferOwner[] (static variable: System.Char[].s_otherCoreNewLine)
+          -> 016e6c899e10     CoreClrLab.BufferOwner 
+
+Found 1 unique roots.
+Name:        CoreClrLab.BufferOwner
+MethodTable: 00007ff9013e5200
+Size:        24(0x18) bytes
+File:        <capture>\run-src\RuntimeLab\bin\Release\net11.0\RuntimeLab.dll
+Fields:
+              MT    Field   Offset                 Type   VT     Attr            Value Name
+00007ff901240088 04000008        8        System.Byte[]   No instance 0000016e6c899e28 <Buffer>k__BackingField

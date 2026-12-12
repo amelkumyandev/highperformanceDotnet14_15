@@ -1,0 +1,117 @@
+{
+  "sdk": "11.0.100",
+  "runtime": "11.0.0",
+  "runtimeBuild": "11.0.26.53018",
+  "architecture": "X64",
+  "tfm": "net11.0",
+  "language": "15.0",
+  "benchmarkDotNet": "0.16.0-preview.1",
+  "fixtureChecksum": 526848,
+  "inspectionChecksum": 21073920000,
+  "cases": [
+    {
+      "run": "first",
+      "mix": "Mono",
+      "job": "PgoOff",
+      "meanNs": 1246.4,
+      "errorNs": 127.79,
+      "medianNs": 1228.4,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "first",
+      "mix": "Mono",
+      "job": "PgoOn",
+      "meanNs": 411.5,
+      "errorNs": 6.75,
+      "medianNs": 410.1,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "first",
+      "mix": "Mixed",
+      "job": "PgoOff",
+      "meanNs": 1322.8,
+      "errorNs": 21.13,
+      "medianNs": 1309.4,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "first",
+      "mix": "Mixed",
+      "job": "PgoOn",
+      "meanNs": 791.1,
+      "errorNs": 115.34,
+      "medianNs": 693.4,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "repeat",
+      "mix": "Mono",
+      "job": "PgoOff",
+      "meanNs": 2293.9,
+      "errorNs": 559.29,
+      "medianNs": 2161.4,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "repeat",
+      "mix": "Mono",
+      "job": "PgoOn",
+      "meanNs": 738.1,
+      "errorNs": 70.87,
+      "medianNs": 746.7,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "repeat",
+      "mix": "Mixed",
+      "job": "PgoOff",
+      "meanNs": 1676.5,
+      "errorNs": 47.63,
+      "medianNs": 1692.7,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    },
+    {
+      "run": "repeat",
+      "mix": "Mixed",
+      "job": "PgoOn",
+      "meanNs": 687.8,
+      "errorNs": 40.44,
+      "medianNs": 648.8,
+      "allocatedBytes": 0,
+      "launches": 3,
+      "timedIterations": 30
+    }
+  ],
+  "finalTier1NativeBytes": {
+    "mono-0": 61,
+    "mono-1": 94,
+    "mixed-0": 61,
+    "mixed-1": 87
+  },
+  "heap": {
+    "ownersHeld": 512,
+    "ownersCleared": 0,
+    "ownerShallowBytes": 12288,
+    "payloadBytes": 2097152,
+    "captureSha256": {
+      "held": "a342482e59fc37912aee5507606063c882b0b6d9283f9130733d31c3e5bd67c2",
+      "cleared": "1c21febde1a8ff9d4ac2f7efecae64707067c84eeec56d080e21a143f41cbd7f"
+    }
+  }
+}

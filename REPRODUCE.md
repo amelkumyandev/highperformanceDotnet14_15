@@ -301,6 +301,77 @@ foreach ($suite in 'PointRead', 'AggregateRead', 'LineRead', 'Commit') {
     Import-Csv $csv | Select-Object Method, Rows, Mean, Error, StdDev, Allocated
 }
 ```
+## Inside CoreCLR
+
+Use SDK 11.0.100, runtime 11.0.0, and a checkout path without commas, which the generated BenchmarkDotNet MSBuild command otherwise treats as property separators. The lab targets `net11.0`, uses C# 15, and restores the locked BenchmarkDotNet 0.16.0-preview.1 package. Run from the repository root in a fresh PowerShell session. The archived Windows x64 runs used CoreCLR build 11.0.26.53018. [CoreCLR evidence](evidence/index/coreclr.md)
+
+```powershell
+$project = './src/recipes/CoreClr/RuntimeLab'
+dotnet restore $project --locked-mode
+dotnet build $project -c Release --no-restore
+$dll = "$project/bin/Release/net11.0/RuntimeLab.dll"
+dotnet exec --fx-version 11.0.0 $dll --verify
+
+$env:DOTNET_ROLL_FORWARD = 'Disable'
+dotnet run --project $project -c Release --no-build -- `
+    --filter '*DispatchBatch*' --artifacts ./replay/coreclr/bench
+Remove-Item Env:DOTNET_ROLL_FORWARD
+```
+
+Expect the checksum 526848 for each receiver mix. Check the run log for four executed cases and the pinned runtime under both jobs. Each pair compares `PgoOff` with `PgoOn` on the same 1,024-element input. The recorded repeat used the identical command with a different artifacts path.
+
+### Inspect the generated method bodies
+
+Run the inspection separately from benchmarking. Keep the full output so you can distinguish the non-OSR Tier 1 body from earlier bodies. The checksum for each inspection is 21073920000. [Microsoft compilation settings](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation)
+
+```powershell
+$out = New-Item -ItemType Directory -Force ./replay/coreclr/jit
+$env:DOTNET_TieredCompilation = '1'
+$env:DOTNET_TC_QuickJit = '1'
+$env:DOTNET_TC_QuickJitForLoops = '1'
+$env:DOTNET_ReadyToRun = '0'
+$env:DOTNET_JitDisasm = 'CoreClrLab.DispatchKernel:Sum'
+foreach ($mix in 'Mono', 'Mixed') {
+    foreach ($pgo in '0', '1') {
+        $env:DOTNET_TieredPGO = $pgo
+        dotnet exec --fx-version 11.0.0 $dll --inspect $mix > "$out/jit-$mix-$pgo.txt"
+    }
+}
+Remove-Item Env:DOTNET_TieredCompilation, Env:DOTNET_TC_QuickJit, Env:DOTNET_TC_QuickJitForLoops, `
+    Env:DOTNET_ReadyToRun, Env:DOTNET_JitDisasm, Env:DOTNET_TieredPGO
+```
+
+### Verify the retaining root and its release
+
+Run the fixture in one terminal. In a second terminal install the pinned tool, then set `$workerId` to the PID the fixture printed. Capture the first dump while the root is held. Use the MethodTable for the individual `CoreClrLab.BufferOwner` row in the statistics. Do not choose the array's MethodTable. Set `$methodTable` from that row, then set `$address` to one instance address from the exact-type search. A root path should include the owner array and the selected owner. [Microsoft dotnet-dump documentation](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
+
+```powershell
+# Fixture terminal
+dotnet exec --fx-version 11.0.0 $dll --hold
+```
+
+```powershell
+# Diagnostic terminal
+dotnet tool install dotnet-dump --version 10.0.750501 --tool-path ./replay/tools
+$out = New-Item -ItemType Directory -Force ./replay/coreclr/heap
+$tool = './replay/tools/dotnet-dump'
+$workerId = Read-Host 'Fixture PID'
+& $tool collect -p $workerId --type Heap -o "$out/held.dmp"
+& $tool analyze "$out/held.dmp" -c 'dumpheap -stat -type CoreClrLab.BufferOwner' -c 'exit'
+$methodTable = Read-Host 'MethodTable for CoreClrLab.BufferOwner'
+& $tool analyze "$out/held.dmp" -c "dumpheap -mt $methodTable -short" -c 'exit'
+$address = Read-Host 'BufferOwner object address'
+& $tool analyze "$out/held.dmp" -c "gcroot -nostacks $address" -c "dumpobj $address" -c 'exit'
+```
+
+Press Enter once in the fixture terminal. Wait for the root-clear and collection message. Capture the second dump from the same PID while the worker is still waiting. The exact-type search should return no object addresses. The positive control should still report strings. Press Enter in the fixture terminal when the captures are complete. Keep raw dumps local.
+
+```powershell
+& $tool collect -p $workerId --type Heap -o "$out/cleared.dmp"
+& $tool analyze "$out/cleared.dmp" -c "dumpheap -mt $methodTable -short" `
+    -c 'dumpheap -stat -type System.String' -c 'exit'
+```
+
 ## Chapter 4 heap root
 
 Use the pinned toolchain above and PowerShell 7. The worker keeps its boxed readings alive while you capture it. Run these two blocks in separate terminals in the same checkout. Substitute the actual printed PID and the addresses SOS returns.
