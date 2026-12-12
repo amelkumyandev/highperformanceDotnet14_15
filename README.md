@@ -75,9 +75,9 @@ foreach ($group in 1..5) {
 
 Both projects target net11.0. The book used SDK 11.0.100, C# 15 and runtime 11.0.0 for substring versus span and for the startup probe.
 
-## Inside CoreCLR
+## Chapter 2A. Inside CoreCLR
 
-The [RuntimeLab](src/recipes/CoreClr/RuntimeLab) accompanies the chapter before Chapter 3. It targets `net11.0` and C# 15. Use SDK 11.0.100 and runtime 11.0.0. The captured run used Windows x64 CoreCLR build 11.0.26.53018. The fixture verifies the same checksum for its single-type and alternating-type receiver mixes. [Replay the benchmarks and heap diagnostics](REPRODUCE.md#inside-coreclr) · [Measured evidence](evidence/index/coreclr.md)
+The [RuntimeLab](src/recipes/Chapter02A/RuntimeLab) accompanies Chapter 2A. It targets `net11.0` and C# 15. Use SDK 11.0.100 and runtime 11.0.0. The captured run used Windows x64 CoreCLR build 11.0.26.53018. The fixture verifies the same checksum for its single-type and alternating-type receiver mixes. [Replay the benchmarks and heap diagnostics](REPRODUCE.md#chapter-2a-inside-coreclr) · [Measured evidence](evidence/index/chapter-02a.md)
 
 ## Chapter 3. Follow C# From Source to Machine Code
 

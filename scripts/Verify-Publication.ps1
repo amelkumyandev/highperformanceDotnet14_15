@@ -14,7 +14,7 @@ try {
     $manifest = Get-Content -LiteralPath 'evidence/manifest.json' -Raw | ConvertFrom-Json -AsHashtable
     $headings = @{}
     foreach ($line in Get-Content -LiteralPath 'README.md') {
-        if ($line -match '^## Chapter (\d+)\. (.+)$') {
+        if ($line -match '^## Chapter (\d+[A-Z]?)\. (.+)$') {
             $headings[$Matches[1]] = 'README.md#' + (($line.Substring(3).ToLowerInvariant() -replace '[^a-z0-9 -]', '') -replace ' ', '-')
         }
     }
@@ -68,7 +68,7 @@ try {
                 else { 'REPRODUCE.md#run-the-chapter-21-benchmarks' }
             }
             elseif ($section -eq 'b') { 'evidence/index/appendix-b.md' }
-            elseif ($section -eq 'coreclr') { 'REPRODUCE.md#inside-coreclr' }
+            elseif ($section -eq '2a') { 'REPRODUCE.md#chapter-2a-inside-coreclr' }
             else { $headings[$section] }
         if (!$guide) { throw "Missing command guide for $($entry.id)." }
         $file, $anchor = $guide -split '#', 2
@@ -78,7 +78,7 @@ try {
         }
         if ($anchor -and $anchor -notin $guideCache[$file]) { throw "Missing heading in $guide." }
         $index = if ($section -match '^\d+$') { 'evidence/index/chapter-{0:D2}.md' -f [int]$section }
-            elseif ($section -eq 'coreclr') { 'evidence/index/coreclr.md' }
+            elseif ($section -eq '2a') { 'evidence/index/chapter-02a.md' }
             else { "evidence/index/appendix-$section.md" }
         if (!(Test-Path -LiteralPath $index -PathType Leaf)) { throw "Missing evidence index: $index." }
         $source = if ($entry.sourceRepository) { $entry.sourceRepository }

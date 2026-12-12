@@ -301,21 +301,30 @@ foreach ($suite in 'PointRead', 'AggregateRead', 'LineRead', 'Commit') {
     Import-Csv $csv | Select-Object Method, Rows, Mean, Error, StdDev, Allocated
 }
 ```
-## Inside CoreCLR
+## Chapter 2A. Inside CoreCLR
 
-Use SDK 11.0.100, runtime 11.0.0, and a checkout path without commas, which the generated BenchmarkDotNet MSBuild command otherwise treats as property separators. The lab targets `net11.0`, uses C# 15, and restores the locked BenchmarkDotNet 0.16.0-preview.1 package. Run from the repository root in a fresh PowerShell session. The archived Windows x64 runs used CoreCLR build 11.0.26.53018. [CoreCLR evidence](evidence/index/coreclr.md)
+Use SDK 11.0.100, runtime 11.0.0, and a checkout path without commas, which the generated BenchmarkDotNet MSBuild command otherwise treats as property separators. The lab targets `net11.0`, uses C# 15, and restores the locked BenchmarkDotNet 0.16.0-preview.1 package. Run from the repository root in a fresh PowerShell session. The archived Windows x64 runs used CoreCLR build 11.0.26.53018. [CoreCLR evidence](evidence/index/chapter-02a.md)
 
 ```powershell
-$project = './src/recipes/CoreClr/RuntimeLab'
+$project = './src/recipes/Chapter02A/RuntimeLab'
 dotnet restore $project --locked-mode
 dotnet build $project -c Release --no-restore
 $dll = "$project/bin/Release/net11.0/RuntimeLab.dll"
 dotnet exec --fx-version 11.0.0 $dll --verify
 
+$out = New-Item -ItemType Directory -Force ./replay/chapter-02a/bench
 $env:DOTNET_ROLL_FORWARD = 'Disable'
-dotnet run --project $project -c Release --no-build -- `
-    --filter '*DispatchBatch*' --artifacts ./replay/coreclr/bench
-Remove-Item Env:DOTNET_ROLL_FORWARD
+try {
+    dotnet run --project $project -c Release --no-build -- `
+        --filter '*DispatchBatch*' --artifacts $out.FullName |
+        Tee-Object -FilePath "$out/console.txt"
+    if ($LASTEXITCODE -ne 0 -or
+        !(Select-String -LiteralPath "$out/console.txt" -SimpleMatch 'executed benchmarks: 4' -Quiet)) {
+        throw 'Expected four executed Chapter 2A benchmark cases.'
+    }
+} finally {
+    Remove-Item Env:DOTNET_ROLL_FORWARD
+}
 ```
 
 Expect the checksum 526848 for each receiver mix. Check the run log for four executed cases and the pinned runtime under both jobs. Each pair compares `PgoOff` with `PgoOn` on the same 1,024-element input. The recorded repeat used the identical command with a different artifacts path.
@@ -325,7 +334,7 @@ Expect the checksum 526848 for each receiver mix. Check the run log for four exe
 Run the inspection separately from benchmarking. Keep the full output so you can distinguish the non-OSR Tier 1 body from earlier bodies. The checksum for each inspection is 21073920000. [Microsoft compilation settings](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation)
 
 ```powershell
-$out = New-Item -ItemType Directory -Force ./replay/coreclr/jit
+$out = New-Item -ItemType Directory -Force ./replay/chapter-02a/jit
 $env:DOTNET_TieredCompilation = '1'
 $env:DOTNET_TC_QuickJit = '1'
 $env:DOTNET_TC_QuickJitForLoops = '1'
@@ -353,7 +362,7 @@ dotnet exec --fx-version 11.0.0 $dll --hold
 ```powershell
 # Diagnostic terminal
 dotnet tool install dotnet-dump --version 10.0.750501 --tool-path ./replay/tools
-$out = New-Item -ItemType Directory -Force ./replay/coreclr/heap
+$out = New-Item -ItemType Directory -Force ./replay/chapter-02a/heap
 $tool = './replay/tools/dotnet-dump'
 $workerId = Read-Host 'Fixture PID'
 & $tool collect -p $workerId --type Heap -o "$out/held.dmp"
@@ -467,6 +476,7 @@ The first command checks the archive and writes the evidence-to-recipe mapping t
 | --- | --- |
 | [Chapter 1. Decide What Performance Means for the System](README.md#chapter-1-decide-what-performance-means-for-the-system) | Both deterministic operating-budget cases and the arrival model |
 | [Chapter 2. Build Experiments That Survive Repetition](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-2-build-experiments-that-survive-repetition) | Parsing benchmark and startup processes |
+| [Chapter 2A. Inside CoreCLR](README.md#chapter-2a-inside-coreclr) | [Dispatch benchmark, JIT disassembly, and two heap captures](#chapter-2a-inside-coreclr) |
 | [Chapter 3. Follow C# From Source to Machine Code](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-3-follow-c-from-source-to-machine-code) | IL and JIT diagnostic commands |
 | [Chapter 4. Revisit the Cost of Abstraction](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-4-revisit-the-cost-of-abstraction) | Array, boxing and escape benchmarks, plus the retained boxes |
 | [Chapter 5. Design APIs for Data, References, and Ownership](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-5-design-apis-for-data-references-and-ownership) | Span overload lanes and data ownership benchmarks, plus heaps |

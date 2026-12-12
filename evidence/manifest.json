@@ -3251,57 +3251,57 @@
       "interpretation": "Browser capture of the report derived from the observed SQL workflow data."
     },
     {
-      "id": "benchmark-coreclr-1",
-      "label": "Benchmark Result Table CoreCLR-1",
+      "id": "benchmark-2a-1",
+      "label": "Benchmark Result Table 2A-1",
       "title": "Dynamic PGO and a 1,024-element dispatch batch",
       "recipeRevision": "4e05212a490d69b5bbfcbf5398202803303f9b86",
-      "record": "evidence/artifacts/coreclr/dispatch-first.csv",
+      "record": "evidence/artifacts/02a/dispatch-first.csv",
       "inputs": [
-        "evidence/artifacts/coreclr/dispatch-repeat.csv",
-        "evidence/artifacts/coreclr/dispatch-first-measurements.csv",
-        "evidence/artifacts/coreclr/dispatch-repeat-measurements.csv",
-        "evidence/artifacts/coreclr/verification.json"
+        "evidence/artifacts/02a/dispatch-repeat.csv",
+        "evidence/artifacts/02a/dispatch-first-measurements.csv",
+        "evidence/artifacts/02a/dispatch-repeat-measurements.csv",
+        "evidence/artifacts/02a/verification.json"
       ],
       "interpretation": "Compare Dynamic PGO jobs within each receiver mix. The repeat reports a separate campaign."
     },
     {
-      "id": "figure-coreclr-6",
-      "label": "Figure CoreCLR-6",
+      "id": "figure-2a-6",
+      "label": "Figure 2A-6",
       "title": "Captured BenchmarkDotNet run summary",
       "recipeRevision": "4e05212a490d69b5bbfcbf5398202803303f9b86",
-      "record": "evidence/artifacts/coreclr/benchmark-report.png",
+      "record": "evidence/artifacts/02a/benchmark-report.png",
       "inputs": [
-        "evidence/artifacts/coreclr/dispatch-first-console.txt",
-        "evidence/artifacts/coreclr/dispatch-first.csv"
+        "evidence/artifacts/02a/dispatch-first-console.txt",
+        "evidence/artifacts/02a/dispatch-first.csv"
       ],
       "interpretation": "Excerpt from the first complete campaign."
     },
     {
-      "id": "figure-coreclr-7",
-      "label": "Figure CoreCLR-7",
+      "id": "figure-2a-7",
+      "label": "Figure 2A-7",
       "title": "Guard and fallback in captured Tier 1 code",
       "recipeRevision": "4e05212a490d69b5bbfcbf5398202803303f9b86",
-      "record": "evidence/artifacts/coreclr/jit-evidence.png",
+      "record": "evidence/artifacts/02a/jit-evidence.png",
       "inputs": [
-        "evidence/artifacts/coreclr/jit-mono-0.txt",
-        "evidence/artifacts/coreclr/jit-mono-1.txt",
-        "evidence/artifacts/coreclr/jit-mixed-0.txt",
-        "evidence/artifacts/coreclr/jit-mixed-1.txt"
+        "evidence/artifacts/02a/jit-mono-0.txt",
+        "evidence/artifacts/02a/jit-mono-1.txt",
+        "evidence/artifacts/02a/jit-mixed-0.txt",
+        "evidence/artifacts/02a/jit-mixed-1.txt"
       ],
       "interpretation": "Compare the final non-OSR Tier 1 bodies in the independent inspection processes."
     },
     {
-      "id": "figure-coreclr-8",
-      "label": "Figure CoreCLR-8",
+      "id": "figure-2a-8",
+      "label": "Figure 2A-8",
       "title": "SOS output from two dumps of the same worker",
       "recipeRevision": "4e05212a490d69b5bbfcbf5398202803303f9b86",
-      "record": "evidence/artifacts/coreclr/heap-evidence.png",
+      "record": "evidence/artifacts/02a/heap-evidence.png",
       "inputs": [
-        "evidence/artifacts/coreclr/held-fixture.txt",
-        "evidence/artifacts/coreclr/heap-held.txt",
-        "evidence/artifacts/coreclr/heap-cleared.txt",
-        "evidence/artifacts/coreclr/heap-cleared-control.txt",
-        "evidence/artifacts/coreclr/dotnet-dump-version.txt"
+        "evidence/artifacts/02a/held-fixture.txt",
+        "evidence/artifacts/02a/heap-held.txt",
+        "evidence/artifacts/02a/heap-cleared.txt",
+        "evidence/artifacts/02a/heap-cleared-control.txt",
+        "evidence/artifacts/02a/dotnet-dump-version.txt"
       ],
       "interpretation": "The stable owner array retains 512 owners. No exact owner entries appeared after clearing the root and collecting Gen 2."
     }
@@ -5649,70 +5649,70 @@
     "evidence/artifacts/18/controlled-workflows/guest-handoff/workflows.csv": {
       "sha256": "3508b37f5e3af83d3c40b98de6119abe91c3585685e9de545005fad0cf10cd51"
     },
-    "evidence/artifacts/coreclr/benchmark-report.png": {
+    "evidence/artifacts/02a/benchmark-report.png": {
       "sha256": "d598b19b791c2327280ce844aa741d070a2d5a102711865f3a09c4c8a1caac56"
     },
-    "evidence/artifacts/coreclr/dispatch-first-console.txt": {
+    "evidence/artifacts/02a/dispatch-first-console.txt": {
       "sha256": "44e8a7fd9485986c695a07650c71ec044d79b1dc9954c501cb164086140c2e59"
     },
-    "evidence/artifacts/coreclr/dispatch-first-measurements.csv": {
+    "evidence/artifacts/02a/dispatch-first-measurements.csv": {
       "sha256": "f6631789b954caca755505e44b1ec6af3e8fb161921a0864d8cd6dcff3923638"
     },
-    "evidence/artifacts/coreclr/dispatch-first.csv": {
+    "evidence/artifacts/02a/dispatch-first.csv": {
       "sha256": "4501731d8c3b341bb3dfea2e81465055b17450d08536165b2bb79b25cec2fd67"
     },
-    "evidence/artifacts/coreclr/dispatch-first.md": {
+    "evidence/artifacts/02a/dispatch-first.md": {
       "sha256": "622298bd7b0c4023b3a0715f84af0788957522c457b8d8a0bc87daf70af062ed"
     },
-    "evidence/artifacts/coreclr/dispatch-repeat-console.txt": {
+    "evidence/artifacts/02a/dispatch-repeat-console.txt": {
       "sha256": "c5ac3f764dafa735000d0a08f7642e090bf678b33623f690d2a777dcec606759"
     },
-    "evidence/artifacts/coreclr/dispatch-repeat-measurements.csv": {
+    "evidence/artifacts/02a/dispatch-repeat-measurements.csv": {
       "sha256": "986e2f5cea6e29a8b6e447b61d68bd87f3c9cc1919568cd5e31322bd8e5dc63f"
     },
-    "evidence/artifacts/coreclr/dispatch-repeat.csv": {
+    "evidence/artifacts/02a/dispatch-repeat.csv": {
       "sha256": "a5aa20186febea2a242c84ecf01b754779eb962bd7c4b2504ab153bc09a4420a"
     },
-    "evidence/artifacts/coreclr/dispatch-repeat.md": {
+    "evidence/artifacts/02a/dispatch-repeat.md": {
       "sha256": "d543bcbe536ed43f16ca31881668791a5d69abe53c1d2e1eb9d10f76550aca21"
     },
-    "evidence/artifacts/coreclr/dotnet-dump-version.txt": {
+    "evidence/artifacts/02a/dotnet-dump-version.txt": {
       "sha256": "b4546cefef32a4e754fe7cd7f01c60986861cb66b53d66fee811d807833d3fae"
     },
-    "evidence/artifacts/coreclr/fixture.txt": {
+    "evidence/artifacts/02a/fixture.txt": {
       "sha256": "ece590b1814e1c32bd6ab2a0796d3531174e2fb615e9a858ba09cc6092eee217"
     },
-    "evidence/artifacts/coreclr/heap-cleared-control.txt": {
+    "evidence/artifacts/02a/heap-cleared-control.txt": {
       "sha256": "b7ed89e49c5d02339b0b500b9023e59637370fbf667fdd88d3d95f2ff4daeea4"
     },
-    "evidence/artifacts/coreclr/heap-cleared.txt": {
+    "evidence/artifacts/02a/heap-cleared.txt": {
       "sha256": "9e063d17e150571470887d26b172282fb65b35c55d8d372d1fb0dc642b652e54"
     },
-    "evidence/artifacts/coreclr/heap-evidence.png": {
+    "evidence/artifacts/02a/heap-evidence.png": {
       "sha256": "4ae372f700c067e57cc0a2e972a3b7996d81caff90bbde9ac1568803dcd23730"
     },
-    "evidence/artifacts/coreclr/heap-held.txt": {
+    "evidence/artifacts/02a/heap-held.txt": {
       "sha256": "8f6e98995c93847c15e2dbb00e5e9edb41dd376a6e6ab593a1b3bdcb1f4973b4"
     },
-    "evidence/artifacts/coreclr/held-fixture.txt": {
+    "evidence/artifacts/02a/held-fixture.txt": {
       "sha256": "0f0366abcfc50f9e782d1ff0995110653e071e6bb9718be249b1632aef06c8cb"
     },
-    "evidence/artifacts/coreclr/jit-evidence.png": {
+    "evidence/artifacts/02a/jit-evidence.png": {
       "sha256": "33b5b29df960aa87fe74787076aa206a336159506c133b681c8299c59d6975da"
     },
-    "evidence/artifacts/coreclr/jit-mixed-0.txt": {
+    "evidence/artifacts/02a/jit-mixed-0.txt": {
       "sha256": "c43aca11162e07f6dbef65ea9a4b42b94394020e8dee19401a31e9b5ba80f404"
     },
-    "evidence/artifacts/coreclr/jit-mixed-1.txt": {
+    "evidence/artifacts/02a/jit-mixed-1.txt": {
       "sha256": "d37447e12540bca4197eaa6e245fd16ce734c2f9dfed954669e7fc1711f9e6ab"
     },
-    "evidence/artifacts/coreclr/jit-mono-0.txt": {
+    "evidence/artifacts/02a/jit-mono-0.txt": {
       "sha256": "2a5050b92ba01b2f02ad03a18c6e7f47c094134cf848c01477f5c0b0d66f8049"
     },
-    "evidence/artifacts/coreclr/jit-mono-1.txt": {
+    "evidence/artifacts/02a/jit-mono-1.txt": {
       "sha256": "ed9125e8afd37bc15b32e73f8ebf7b3a66d0b3c00fa867811bb0515bc7f24749"
     },
-    "evidence/artifacts/coreclr/verification.json": {
+    "evidence/artifacts/02a/verification.json": {
       "sha256": "1b4038c654e5f3cae0f78ea4111b90043ec5a11c812322ba85215cd84820c910"
     }
   }
