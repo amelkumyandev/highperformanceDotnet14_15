@@ -21,8 +21,11 @@ switch (args)
             await server.StopAsync();
         }
         return 0;
-    case ["--load-sweep", string address, string output]:
-        await LoadSweep.RunAsync(new Uri(address), output);
+    case ["--load-sweep", string address, string output, string pacerMask, string workloadMask, string serverPid]:
+        await LoadSweep.RunAsync(new Uri(address), output, long.Parse(pacerMask), long.Parse(workloadMask), int.Parse(serverPid));
+        return 0;
+    case ["--pace", string pipe, string affinity]:
+        ArrivalPacer.Run(pipe, long.Parse(affinity));
         return 0;
 }
 

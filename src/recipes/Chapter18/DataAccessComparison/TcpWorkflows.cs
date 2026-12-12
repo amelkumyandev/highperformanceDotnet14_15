@@ -12,12 +12,13 @@ internal static class TcpWorkflows
     private const int ReadRows = 32;
     private const int WriteRows = 128;
     private const int Rounds = 3;
-    private const int Warmups = 12;
-    private const int Operations = 120;
+    private const int Warmups = 24;
+    private const int Operations = 160;
     private static readonly string[] Cases = ["AdoNet", "Dapper", "EfCore"];
     private static readonly OrderRow[] ExpectedRead = Enumerable.Range(1, ReadRows).Select(id =>
         new OrderRow(id, 1 + id % 71,
             Enumerable.Range(1, ChapterDb.LinesPerOrder).Sum(line => 1 + (id * 17 + line * 5) % 23))).ToArray();
+
 
     internal static async Task RunAsync(string output)
     {
@@ -27,86 +28,216 @@ internal static class TcpWorkflows
             || !settings.InitialCatalog.Equals("HpNetChapter18", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Use a TCP connection to the dedicated HpNetChapter18 database.");
 
-        await using var connection = new SqlConnection(settings.ConnectionString);
-        await connection.OpenAsync();
-        await RecordEnvironmentAsync(connection, output);
-        var commands = new CommandCounter();
-        DbContextOptions<WorkflowDb> options = new DbContextOptionsBuilder<WorkflowDb>()
-            .UseSqlServer(connection, sql => sql.UseCompatibilityLevel(170))
-            .AddInterceptors(commands).Options;
-        using var summary = new StreamWriter(Path.Combine(output, "workflows.csv"));
+        await using var control = new SqlConnection(settings.ConnectionString);
+        await control.OpenAsync();
+        await RecordEnvironmentAsync(control, output);
+        using var calibration = new StreamWriter(Path.Combine(output, "calibration.csv")) { AutoFlush = true };
+        calibration.WriteLine("Attempt,MedianUs,P95Us,Ready");
+        await CalibrateAsync(control, calibration);
+
+        using var process = Process.GetCurrentProcess();
+        using var summary = new StreamWriter(Path.Combine(output, "workflows.csv")) { AutoFlush = true };
         using var samples = new StreamWriter(Path.Combine(output, "operations.csv"));
-        summary.WriteLine("Workload,Case,Round,Operations,MeanUs,P95Us,ClientAllocatedBytesPerOp,CommandsPerOp,ServerSessionCpuMs");
-        samples.WriteLine("Workload,Case,Round,Operation,ElapsedUs,Commands");
+        using var waits = new StreamWriter(Path.Combine(output, "waits.csv"));
+        summary.WriteLine("Connections,Workload,Case,Round,Operations,MeanUs,P95Us,ClientAllocatedBytesPerOp,CommandsPerOp,ServerSessionCpuMs,ClientCpuMs,WallMs,ControlBeforeMedianUs,ControlAfterMedianUs,ControlBeforeP95Us,ControlAfterP95Us,ControlStable");
+        samples.WriteLine("Connections,Workload,Case,Round,Session,Operation,ElapsedUs,Commands");
+        waits.WriteLine("Connections,Workload,Case,Round,Session,WaitType,WaitMs,SignalWaitMs");
 
-        foreach (string workload in new[] { "Read32", "Commit128" })
+        foreach (int connections in new[] { 1, 4 })
         {
-            for (int round = 0; round < Rounds; round++)
+            Lane[] lanes = Enumerable.Range(0, connections).Select(_ => new Lane(settings.ConnectionString)).ToArray();
+            try
             {
-                for (int offset = 0; offset < Cases.Length; offset++)
+                foreach (Lane lane in lanes)
+                    await lane.Connection.OpenAsync();
+
+                foreach (string workload in new[] { "Read32", "Commit128" })
                 {
-                    string kind = Cases[(round + offset) % Cases.Length];
-                    Guid run = Guid.NewGuid();
-                    try
+                    bool write = workload == "Commit128";
+                    for (int round = 0; round < Rounds; round++)
                     {
-                        if (workload == "Commit128")
+                        for (int offset = 0; offset < Cases.Length; offset++)
                         {
-                            await PostAsync(connection, options, commands, kind, run, -1, false);
-                            await VerifyRowsAsync(connection, run, firstBatch: 0, batchCount: 0);
+                            string kind = Cases[(round + offset) % Cases.Length];
+                            Guid run = Guid.NewGuid();
+                            int perLane = Operations / connections;
+                            int totalPerLane = perLane + Warmups;
+                            try
+                            {
+                                if (write)
+                                {
+                                    await PostAsync(lanes[0].Connection, lanes[0].Options, lanes[0].Commands, kind, run, -1, false);
+                                    await VerifyRowsAsync(control, run, firstBatch: 0, batchCount: 0);
+                                }
+
+                                await Task.WhenAll(lanes.Select((lane, index) => WarmAsync(lane, index)));
+                                var before = await ReadControlAsync(control);
+                                var serverBefore = await Task.WhenAll(lanes.Select(lane => SnapshotAsync(lane.Connection)));
+                                TimeSpan cpuBefore = ProcessCpu(process);
+                                long start = Stopwatch.GetTimestamp();
+                                long allocBefore = GC.GetTotalAllocatedBytes(precise: true);
+                                Sample[][] runs = await Task.WhenAll(lanes.Select((lane, index) => MeasureAsync(lane, index)));
+                                long allocated = GC.GetTotalAllocatedBytes(precise: true) - allocBefore;
+                                double wall = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                                double clientCpu = (ProcessCpu(process) - cpuBefore).TotalMilliseconds;
+                                var serverAfter = await Task.WhenAll(lanes.Select(lane => SnapshotAsync(lane.Connection)));
+                                var after = await ReadControlAsync(control);
+
+                                if (write)
+                                    await VerifyRowsAsync(control, run, firstBatch: 0, batchCount: totalPerLane * connections);
+                                Sample[] all = runs.SelectMany(items => items).ToArray();
+                                double p95 = Percentile(all.Select(item => item.ElapsedUs), .95);
+                                int serverCpu = serverAfter.Sum(stats => stats.CpuMs) - serverBefore.Sum(stats => stats.CpuMs);
+                                bool stable = WithinControlBand([before, after]);
+                                summary.WriteLine(FormattableString.Invariant(
+                                    $"{connections},{workload},{kind},{round + 1},{all.Length},{all.Average(x => x.ElapsedUs):F6},{p95:F6},{allocated / (double)all.Length:F6},{all.Average(x => x.Commands):F6},{serverCpu},{clientCpu:F6},{wall:F6},{before.MedianUs:F6},{after.MedianUs:F6},{before.P95Us:F6},{after.P95Us:F6},{stable}"));
+                                for (int lane = 0; lane < connections; lane++)
+                                {
+                                    for (int i = 0; i < runs[lane].Length; i++)
+                                        samples.WriteLine(FormattableString.Invariant(
+                                            $"{connections},{workload},{kind},{round + 1},{lane + 1},{i + 1},{runs[lane][i].ElapsedUs:F6},{runs[lane][i].Commands}"));
+                                    foreach (WaitStat wait in serverAfter[lane].Waits.Values)
+                                    {
+                                        serverBefore[lane].Waits.TryGetValue(wait.WaitType, out WaitStat? initial);
+                                        long waitDelta = wait.WaitMs - (initial?.WaitMs ?? 0);
+                                        if (waitDelta > 0)
+                                            waits.WriteLine(FormattableString.Invariant(
+                                                $"{connections},{workload},{kind},{round + 1},{lane + 1},{wait.WaitType},{waitDelta},{wait.SignalWaitMs - (initial?.SignalWaitMs ?? 0)}"));
+                                    }
+                                }
+                                Console.WriteLine($"VERIFIED {connections} connection(s) {workload} {kind} round={round + 1} operations={all.Length} controls={stable}");
+                            }
+                            finally
+                            {
+                                if (write)
+                                    await control.ExecuteAsync("DELETE dbo.PostedReadings WHERE RunId = @run", new { run });
+                            }
+
+                            async Task WarmAsync(Lane lane, int index)
+                            {
+                                for (int i = 0; i < Warmups; i++)
+                                    await OperateAsync(lane, kind, write, run, index * totalPerLane + i);
+                            }
+
+                            async Task<Sample[]> MeasureAsync(Lane lane, int index)
+                            {
+                                var result = new Sample[perLane];
+                                for (int i = 0; i < perLane; i++)
+                                    result[i] = await OperateAsync(lane, kind, write, run, index * totalPerLane + Warmups + i);
+                                return result;
+                            }
                         }
-
-                        for (int i = 0; i < Warmups; i++)
-                            await RunOperationAsync(i);
-
-                        var elapsed = new double[Operations];
-                        var commandCounts = new int[Operations];
-                        int cpuBefore = await ServerCpuAsync(connection);
-                        long allocBefore = GC.GetTotalAllocatedBytes(precise: true);
-                        for (int i = 0; i < Operations; i++)
-                        {
-                            (elapsed[i], commandCounts[i]) = await RunOperationAsync(Warmups + i);
-                        }
-                        long allocated = GC.GetTotalAllocatedBytes(precise: true) - allocBefore;
-                        int serverCpu = await ServerCpuAsync(connection) - cpuBefore;
-                        if (workload == "Commit128")
-                            await VerifyRowsAsync(connection, run, firstBatch: 0, batchCount: Warmups + Operations);
-                        double p95 = elapsed.Order().ElementAt((int)Math.Ceiling(Operations * 0.95) - 1);
-                        summary.WriteLine(FormattableString.Invariant(
-                            $"{workload},{kind},{round + 1},{Operations},{elapsed.Average():F6},{p95:F6},{allocated / (double)Operations:F6},{commandCounts.Average():F6},{serverCpu}"));
-                        for (int i = 0; i < Operations; i++)
-                            samples.WriteLine(FormattableString.Invariant(
-                                $"{workload},{kind},{round + 1},{i + 1},{elapsed[i]:F6},{commandCounts[i]}"));
-                        Console.WriteLine($"VERIFIED {workload} {kind} round={round + 1} operations={Operations}");
-                    }
-                    finally
-                    {
-                        if (workload == "Commit128")
-                            await connection.ExecuteAsync("DELETE dbo.PostedReadings WHERE RunId = @run", new { run });
-                    }
-
-                    async Task<(double Microseconds, int Commands)> RunOperationAsync(int batch)
-                    {
-                        commands.Reset();
-                        long start = Stopwatch.GetTimestamp();
-                        if (workload == "Read32")
-                        {
-                            List<OrderRow> rows = await ReadAsync(connection, options, commands, kind);
-                            double time = Stopwatch.GetElapsedTime(start).TotalMicroseconds;
-                            if (!rows.SequenceEqual(ExpectedRead))
-                                throw new InvalidOperationException("The complete ordered result differed.");
-                            return (time, commands.Count);
-                        }
-
-                        int written = await PostAsync(connection, options, commands, kind, run, batch, true);
-                        double duration = Stopwatch.GetElapsedTime(start).TotalMicroseconds;
-                        if (written != WriteRows)
-                            throw new InvalidOperationException("The affected row count differed.");
-                        return (duration, commands.Count);
                     }
                 }
             }
+            finally
+            {
+                foreach (Lane lane in lanes)
+                    await lane.Connection.DisposeAsync();
+            }
         }
     }
+
+    private static async Task<Sample> OperateAsync(Lane lane, string kind, bool write, Guid run, int batch)
+    {
+        lane.Commands.Reset();
+        long start = Stopwatch.GetTimestamp();
+        if (!write)
+        {
+            List<OrderRow> rows = await ReadAsync(lane.Connection, lane.Options, lane.Commands, kind);
+            double duration = Stopwatch.GetElapsedTime(start).TotalMicroseconds;
+            if (!rows.SequenceEqual(ExpectedRead))
+                throw new InvalidOperationException("The complete ordered result differed.");
+            return new Sample(duration, lane.Commands.Count);
+        }
+
+        int written = await PostAsync(lane.Connection, lane.Options, lane.Commands, kind, run, batch, true);
+        double elapsed = Stopwatch.GetElapsedTime(start).TotalMicroseconds;
+        if (written != WriteRows)
+            throw new InvalidOperationException("The affected row count differed.");
+        return new Sample(elapsed, lane.Commands.Count);
+    }
+
+    private static async Task CalibrateAsync(SqlConnection connection, StreamWriter log)
+    {
+        const int attempts = 30;
+        var recent = new Queue<Control>(3);
+        for (int i = 1; i <= attempts; i++)
+        {
+            if (recent.Count == 3)
+                recent.Dequeue();
+            Control observed = await ReadControlAsync(connection);
+            recent.Enqueue(observed);
+            bool ready = recent.Count == 3 && WithinControlBand(recent);
+            log.WriteLine(FormattableString.Invariant($"{i},{observed.MedianUs:F6},{observed.P95Us:F6},{ready}"));
+            if (ready)
+                return;
+            await Task.Delay(TimeSpan.FromMilliseconds(500));
+        }
+        throw new InvalidOperationException("SQL control did not stabilize. Inspect calibration.csv before retrying.");
+    }
+
+    private static async Task<Control> ReadControlAsync(SqlConnection connection)
+    {
+        var elapsed = new double[24];
+        await using var command = new SqlCommand("SELECT 1", connection);
+        for (int i = 0; i < elapsed.Length; i++)
+        {
+            long started = Stopwatch.GetTimestamp();
+            object? result = await command.ExecuteScalarAsync();
+            elapsed[i] = Stopwatch.GetElapsedTime(started).TotalMicroseconds;
+            if (result is not 1)
+                throw new InvalidOperationException("The SQL control query did not return its sentinel.");
+        }
+        return new Control(Percentile(elapsed, .5), Percentile(elapsed, .95));
+    }
+
+    private static bool WithinControlBand(IReadOnlyCollection<Control> controls) =>
+        controls.Max(x => x.P95Us) <= 20_000 &&
+        controls.Max(x => x.MedianUs) <= 2 * controls.Min(x => x.MedianUs);
+
+    private static double Percentile(IEnumerable<double> values, double quantile)
+    {
+        double[] ordered = values.Order().ToArray();
+        return ordered[(int)Math.Ceiling(ordered.Length * quantile) - 1];
+    }
+
+    private static TimeSpan ProcessCpu(Process process)
+    {
+        process.Refresh();
+        return process.TotalProcessorTime;
+    }
+
+    private static async Task<SessionSnapshot> SnapshotAsync(SqlConnection connection)
+    {
+        int cpu = await connection.ExecuteScalarAsync<int>("SELECT cpu_time FROM sys.dm_exec_sessions WHERE session_id = @@SPID");
+        IEnumerable<WaitStat> waits = await connection.QueryAsync<WaitStat>("""
+            SELECT wait_type AS WaitType, wait_time_ms AS WaitMs, signal_wait_time_ms AS SignalWaitMs
+            FROM sys.dm_exec_session_wait_stats WHERE session_id = @@SPID
+            """);
+        return new SessionSnapshot(cpu, waits.ToDictionary(wait => wait.WaitType, StringComparer.Ordinal));
+    }
+
+    private readonly record struct Sample(double ElapsedUs, int Commands);
+    private readonly record struct Control(double MedianUs, double P95Us);
+    private sealed record WaitStat(string WaitType, long WaitMs, long SignalWaitMs);
+    private sealed record SessionSnapshot(int CpuMs, Dictionary<string, WaitStat> Waits);
+
+    private sealed class Lane
+    {
+        internal Lane(string connectionString)
+        {
+            Connection = new SqlConnection(connectionString);
+            Options = new DbContextOptionsBuilder<WorkflowDb>()
+                .UseSqlServer(Connection, sql => sql.UseCompatibilityLevel(170))
+                .AddInterceptors(Commands).Options;
+        }
+
+        internal SqlConnection Connection { get; }
+        internal CommandCounter Commands { get; } = new();
+        internal DbContextOptions<WorkflowDb> Options { get; }
+    }
+
 
     private static async Task<List<OrderRow>> ReadAsync(SqlConnection connection,
         DbContextOptions<WorkflowDb> options, CommandCounter commands, string kind)
@@ -185,9 +316,6 @@ internal static class TcpWorkflows
             throw new InvalidOperationException("Unexpected durable rows remain.");
     }
 
-    private static Task<int> ServerCpuAsync(SqlConnection connection) =>
-        connection.ExecuteScalarAsync<int>("SELECT cpu_time FROM sys.dm_exec_sessions WHERE session_id = @@SPID");
-
     private static async Task RecordEnvironmentAsync(SqlConnection connection, string output)
     {
         await using var command = new SqlCommand("""
@@ -212,7 +340,7 @@ internal static class TcpWorkflows
             $"SQL Server {reader.GetString(0)}; TCP; compatibility 170; SIMPLE; delayed durability off; RCSI off",
             $"Runtime {Environment.Version}; build {runtime}; OS {Environment.OSVersion}; logical processors {Environment.ProcessorCount}",
             $"SqlClient assembly {sqlClient.GetName().Version}; informational {sqlClient.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion}",
-            $"Warmups {Warmups}; measured operations {Operations}; rounds {Rounds}; one open client connection"
+            $"Warmups {Warmups}; measured operations {Operations}; rounds {Rounds}; one or four open workload sessions; separate SELECT 1 control"
         ]);
     }
 

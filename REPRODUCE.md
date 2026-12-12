@@ -313,14 +313,16 @@ dotnet tool install dotnet-trace --version 10.0.750501 --tool-path ./gen2-tools 
 
 ## Chapter 14 fixed arrival sweep
 
-The runner starts a separate Kestrel process and points the generator at that process. It records 96-item batches at 8, 20 and 40 scheduled arrivals per second. Every window lasts three seconds plus drain, with four warm-up batches and a maximum of four admitted batches outstanding. Each policy runs two windows at each rate. The staged paths have eight fetchers and an eight-slot queue. Their encoder limits are four and eight. The fused path has eight shared workers per batch.
+The Windows runner starts three processes. An arrival generator uses a separate logical processor and sends timestamped releases through a named pipe. The workload process applies admission, fetches the payloads, and runs compression. A Kestrel process serves the fixture bodies. The latter two processes exclude the generator's logical processor from their affinity masks. Use a host with at least two available logical processors. The shared high-resolution Windows clock lets the reader separate generator lateness from pipe delivery and receiving delay. [Windows high-resolution time stamps](https://learn.microsoft.com/windows/win32/sysinfo/acquiring-high-resolution-time-stamps)
+
+The runner records 96-item batches at 8, 20 and 40 scheduled arrivals per second. Every window lasts four seconds plus drain, with four warm-up batches and a maximum of four admitted batches outstanding. Each policy runs three windows at each rate, rotating case order. The staged paths have eight fetchers and an eight-slot queue. Their encoder limits are four and eight. The fused path has eight shared workers per batch.
 
 ```powershell
 New-Item -ItemType Directory -Path ./replay -Force | Out-Null
 & ./src/recipes/Chapter14/WorkloadComparison/Run-LoadSweep.ps1 -Output ./replay/ch14
 ```
 
-Keep `sweep.csv`, `arrivals.csv`, `runtime.txt`, and `load.txt`. Item p95 is from scheduled arrival to item completion among successful batches. Arrivals rejected by the admission cap stay visible in the offered count. Queue depth is the largest sampled per-batch channel occupancy after a write. CPU per item includes the generator and client work in the same process.
+Keep `sweep.csv`, `arrivals.csv`, `isolation.txt`, `runtime.txt`, and `load.txt`. Item p95 is from scheduled arrival to item completion among successful batches. Arrivals rejected by the admission cap stay visible in the offered count. Queue depth is the largest sampled per-batch channel occupancy after a write. Pacer lag is the time from the scheduled release to the timestamp immediately before the pipe write. Receive lag starts at that timestamp and ends when the workload loop reads the release. The CPU column includes the workload process and excludes the separate generator and payload server.
 
 ## Chapter 18 TCP workflows
 
@@ -331,7 +333,7 @@ $image = 'mcr.microsoft.com/mssql/server@sha256:8b39805405ae65bd6342cc9e848ee8fe
 $secret = Read-Host 'SQL Server fixture password' -AsSecureString
 $env:MSSQL_SA_PASSWORD = [Net.NetworkCredential]::new('', $secret).Password
 docker run --rm -d --name hpnet-ch18-tcp-audit -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD `
-    -e MSSQL_PID=Developer -p 127.0.0.1:15433:1433 $image
+    -e MSSQL_PID=Developer --cpus 4 -p 127.0.0.1:15433:1433 $image
 $env:SQLCMDPASSWORD = $env:MSSQL_SA_PASSWORD
 ```
 
@@ -352,11 +354,13 @@ $env:HPNET_CH18_TCP = $connection.ConnectionString
 & ./src/recipes/Chapter18/DataAccessComparison/Run-TcpWorkflows.ps1 -Output ./replay/ch18
 ```
 
-Keep the per-operation file and the per-round summary. The procedure samples SQL Server CPU for the session and counts application data commands. Transaction control and validation queries have separate boundaries. When finished, stop the dedicated container with `docker stop hpnet-ch18-tcp-audit` and clear the three fixture environment variables.
+Before timing, run sample blocks of 24 `SELECT 1` operations on a separate control connection. The harness proceeds after three consecutive blocks with p95 at or below 20 ms and the largest median within twice the smallest. It then measures one or four open workload connections with 24 warm-ups per connection, 160 measured operations in total per window, and three rotated windows per case. It brackets every timed window with control queries and marks drift in the export while retaining every window.
+
+Keep the per-operation file, per-round summary, calibration, and session waits. The procedure captures workload-session SQL CPU and wait deltas and client process CPU. It counts application data commands separately from transaction control and validation. When finished, stop the dedicated container with `docker stop hpnet-ch18-tcp-audit` and clear the three fixture environment variables. [SQL Server session wait statistics](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-exec-session-wait-stats-transact-sql?view=sql-server-ver17)
 
 ## Verify publication evidence
 
-The first command checks the archive and exports the replay-guide mapping for every evidence record. Add `-ReplayRoot` after running the three procedures above into a common directory. It verifies the new measurement windows, case identities, runtime builds, and raw trace presence. The chapter guides cover the other experiments and specify their prerequisites.
+The first command checks the archive and exports the replay-guide mapping for every evidence record. Add `-ReplayRoot` after running the three procedures above into a common directory. It verifies the new measurement windows, case identities, and runtime builds. It builds the trace reader with locked dependencies, opens each raw Gen 2 trace, checks the collection type and ordering, and compares the decoded values to `samples.csv`. Pass `-DotNet PATH` when using an isolated SDK. The chapter guides cover the other experiments and specify their prerequisites.
 
 ```powershell
 ./scripts/Verify-Publication.ps1 -Report ./publication-check.csv

@@ -1,10 +1,12 @@
 param(
     [string]$ReplayRoot,
-    [string]$Report
+    [string]$Report,
+    [string]$DotNet = 'dotnet'
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
+$oldRoot, $oldX64, $oldRoll = $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:DOTNET_ROLL_FORWARD
 if ($ReplayRoot) { $ReplayRoot = (Resolve-Path -LiteralPath $ReplayRoot).Path }
 if ($Report) { $Report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Report) }
 Push-Location $repo
@@ -92,59 +94,120 @@ try {
         $sql = @(Import-Csv -LiteralPath (Join-Path $ReplayRoot 'ch18/workflows.csv'))
         $operations = @(Import-Csv -LiteralPath (Join-Path $ReplayRoot 'ch18/operations.csv'))
         $gc = @(Import-Csv -LiteralPath (Join-Path $ReplayRoot 'gen2/samples.csv'))
-        if ($load.Count -ne 18 -or $sql.Count -ne 18 -or $gc.Count -ne 14) {
+        if ($load.Count -ne 27 -or $sql.Count -ne 36 -or $gc.Count -ne 14) {
             throw 'The live replay is missing an expected measurement window.'
         }
         if ((Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch14/runtime.txt') -Raw) -notmatch '11\.0\.26\.53018' -or
             (Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch18/environment.txt') -Raw) -notmatch '11\.0\.26\.53018') {
             throw 'The replay runtime build differs from the publication pin.'
         }
+        $isolation = Get-Content -LiteralPath (Join-Path $ReplayRoot 'ch14/isolation.txt') -Raw
+        if ($isolation -notmatch '^Payload PID (\d+); worker PID (\d+); pacer PID (\d+)\. Pacer affinity 0x([0-9A-F]+); workload and payload affinity 0x([0-9A-F]+)\.$' -or
+            @($Matches[1..3] | Select-Object -Unique).Count -ne 3 -or
+            ([Convert]::ToUInt64($Matches[4],16) -band [Convert]::ToUInt64($Matches[5],16)) -ne 0) {
+            throw 'The load generator isolation record differs from the fixture.'
+        }
         $loadGroups = $arrivals | Group-Object RateBatchesPerSec, Case, Round -AsHashTable -AsString
         foreach ($rate in 8,20,40) {
             foreach ($case in 'Fused8','Staged8Io4Cpu','Staged8Io8Cpu') {
-                foreach ($round in 1,2) {
+                foreach ($round in 1..3) {
                     $window = @($load.Where({ $_.RateBatchesPerSec -eq $rate -and $_.Case -eq $case -and $_.Round -eq $round }))
                     $batch = @($loadGroups["$rate, $case, $round"])
-                    if ($window.Count -ne 1 -or [int]$window[0].OfferedBatches -ne 3 * $rate -or $batch.Count -ne 3 * $rate -or
+                    if ($window.Count -ne 1 -or [int]$window[0].OfferedBatches -ne 4 * $rate -or $batch.Count -ne 4 * $rate -or
                         @($batch.Arrival | Select-Object -Unique).Count -ne $batch.Count -or
                         @($batch.Where({ $_.Status -eq 'completed' -and ($_.ItemCompletionMs -split ' ').Count -eq 96 })).Count -ne [int]$window[0].SuccessfulBatches -or
                         @($batch.Where({ $_.Status -eq 'rejected' })).Count -ne [int]$window[0].RejectedBatches -or
+                        @($batch.Where({ [double]$_.PacerLagMs -lt 0 -or [double]$_.ReceiveLagMs -lt 0 })).Count -ne 0 -or
                         @($batch.Where({ $_.Status -eq 'failed' })).Count -ne [int]$window[0].FailedBatches) {
                         throw "Invalid load replay: $rate $case round $round."
                     }
                 }
             }
         }
-        $sqlGroups = $operations | Group-Object Workload, Case, Round -AsHashTable -AsString
-        foreach ($workload in 'Read32','Commit128') {
-            foreach ($case in 'AdoNet','Dapper','EfCore') {
-                foreach ($round in 1..3) {
-                    $window = @($sql.Where({ $_.Workload -eq $workload -and $_.Case -eq $case -and $_.Round -eq $round }))
-                    $ops = @($sqlGroups["$workload, $case, $round"])
-                    if ($window.Count -ne 1 -or [int]$window[0].Operations -ne 120 -or $ops.Count -ne 120 -or
-                        @($ops.Operation | Select-Object -Unique).Count -ne $ops.Count -or
-                        $ops.Where({ [double]$_.ElapsedUs -le 0 -or [int]$_.Commands -lt 1 }).Count) {
-                        throw "Invalid SQL replay: $workload $case round $round."
+        $control = @(Import-Csv -LiteralPath (Join-Path $ReplayRoot 'ch18/calibration.csv'))
+        if ($control.Count -lt 3 -or $control[-1].Ready -ne 'True') { throw 'The SQL preflight did not qualify.' }
+        $recent = $control | Select-Object -Last 3
+        $medians = $recent.MedianUs | ForEach-Object { [double]$_ } | Measure-Object -Minimum -Maximum
+        if ($medians.Maximum -gt 2 * $medians.Minimum -or $recent.Where({ [double]$_.P95Us -gt 20000 }).Count) {
+            throw 'The SQL preflight metrics are outside the prescribed band.'
+        }
+        $sqlGroups = $operations | Group-Object Connections, Workload, Case, Round -AsHashTable -AsString
+        foreach ($connections in 1,4) {
+            foreach ($workload in 'Read32','Commit128') {
+                foreach ($case in 'AdoNet','Dapper','EfCore') {
+                    foreach ($round in 1..3) {
+                        $window = @($sql.Where({ $_.Connections -eq $connections -and $_.Workload -eq $workload -and $_.Case -eq $case -and $_.Round -eq $round }))
+                        $ops = @($sqlGroups["$connections, $workload, $case, $round"])
+                        $expectedCommands = if ($workload -eq 'Commit128' -and $case -eq 'EfCore') { 4 } else { 1 }
+                        if ($window.Count -ne 1 -or [int]$window[0].Operations -ne 160 -or $ops.Count -ne 160 -or
+                            @($ops | Group-Object Session, Operation).Count -ne $ops.Count -or
+                            @($ops.Session | Select-Object -Unique).Count -ne $connections -or
+                            $ops.Where({ [double]$_.ElapsedUs -le 0 -or [int]$_.Commands -ne $expectedCommands }).Count) {
+                            throw "Invalid SQL replay: $connections connection(s), $workload $case round $round."
+                        }
+                        $before = [double]$window[0].ControlBeforeMedianUs
+                        $after = [double]$window[0].ControlAfterMedianUs
+                        $steady = [Math]::Max($before,$after) -le 2 * [Math]::Min($before,$after) -and
+                            [double]$window[0].ControlBeforeP95Us -le 20000 -and [double]$window[0].ControlAfterP95Us -le 20000
+                        if ($window[0].ControlStable -ne $steady.ToString()) {
+                            throw "SQL control flag disagrees with the recorded values: $connections $workload $case round $round."
+                        }
                     }
                 }
             }
         }
+
+        $hostPath = (Get-Command $DotNet -CommandType Application | Select-Object -First 1).Source
+        $env:DOTNET_ROOT = Split-Path $hostPath
+        $env:DOTNET_ROOT_X64 = $env:DOTNET_ROOT
+        $env:DOTNET_ROLL_FORWARD = 'Disable'
+        $corelib = Join-Path $env:DOTNET_ROOT 'shared/Microsoft.NETCore.App/11.0.0/System.Private.CoreLib.dll'
+        if ((& $hostPath --version) -ne $manifest.sdk -or
+            [Diagnostics.FileVersionInfo]::GetVersionInfo($corelib).FileVersion -ne $manifest.runtimeBuild) {
+            throw 'Use the pinned SDK and runtime build to decode the replay traces.'
+        }
+        $project = 'src/recipes/Chapter08/MemoryPressureLab'
+        & $hostPath restore $project --locked-mode | Out-Host
+        if ($LASTEXITCODE) { throw 'Trace reader locked restore failed.' }
+        & $hostPath build $project -c Release --no-restore | Out-Host
+        if ($LASTEXITCODE) { throw 'Trace reader build failed.' }
+        $reader = Join-Path $project 'bin/Release/net11.0/MemoryPressureLab.dll'
+        $traceHashes = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        $number = '\d+(?:\.\d+)?'
+        $metrics = "(?m)^Result: wall=($number); gc=($number); overlap=($number); pause=($number); windows=(\d+)\s*$"
+        $values = [Globalization.CultureInfo]::InvariantCulture
         foreach ($round in 1..7) {
             foreach ($mode in 'off','on') {
                 $trial = @($gc.Where({ $_.Round -eq $round -and $_.Background -eq $mode }))
+                $name = 'server-gen2-{0}-{1:D2}.nettrace' -f $mode,$round
+                $capture = Join-Path $ReplayRoot "gen2/$name"
                 if ($trial.Count -ne 1 -or $trial[0].RuntimeBuild -ne $manifest.runtimeBuild -or
-                    ($mode -eq 'on' -and [double]$trial[0].OverlapMs -le 0) -or
-                    ($mode -eq 'off' -and [double]$trial[0].OverlapMs -ne 0) -or
-                    !(Test-Path -LiteralPath (Join-Path $ReplayRoot "gen2/$($trial[0].Trace)") -PathType Leaf)) {
+                    $trial[0].Trace -cne $name -or !(Test-Path -LiteralPath $capture -PathType Leaf)) {
                     throw "Invalid Gen 2 replay: $mode round $round."
+                }
+                $decoded = & $hostPath exec --fx-version 11.0.0 $reader --read-server-gen2 $capture $mode
+                if ($LASTEXITCODE -or ($decoded -join "`n") -notmatch $metrics) {
+                    throw "The trace contents do not prove the expected Gen 2 result for $name."
+                }
+                if (!$traceHashes.Add((Get-FileHash -LiteralPath $capture).Hash)) {
+                    throw "Duplicate Gen 2 capture: $name."
+                }
+                $columns = 'WallMs','GcMs','OverlapMs','PauseMs','PauseWindows'
+                for ($i = 0; $i -lt $columns.Length; $i++) {
+                    $recorded = [double]::Parse($trial[0].PSObject.Properties[$columns[$i]].Value, $values)
+                    $actual = [double]::Parse($Matches[$i + 1], $values)
+                    if ([math]::Abs($recorded - $actual) -gt 0.0000005) {
+                        throw "Decoded $($columns[$i]) differs from samples.csv for $name."
+                    }
                 }
             }
         }
-        Write-Host 'Live replay validated for the fixed-arrival, SQL workflow, and Server Gen 2 runs.'
+        Write-Host 'Live replay validated for the isolated-pacer and SQL workflow windows. Decoded 14 Gen 2 captures and matched their events and values to samples.csv.'
     }
     if ($Report) { $rows | Export-Csv -LiteralPath $Report }
     Write-Host "$($seen.Count) evidence records mapped to command guides and checked against $($manifest.artifacts.Count) artifact hashes."
 }
 finally {
+    $env:DOTNET_ROOT, $env:DOTNET_ROOT_X64, $env:DOTNET_ROLL_FORWARD = $oldRoot, $oldX64, $oldRoll
     Pop-Location
 }

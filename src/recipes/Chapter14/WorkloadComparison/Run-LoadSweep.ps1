@@ -44,7 +44,12 @@ try {
     if ($ready -notmatch '^READY (http://127\.0\.0\.1:\d+)$') { throw 'The HTTP fixture did not become ready.' }
     $address = $Matches[1]
     $ready | Set-Content (Join-Path $dir 'server.txt')
-    & $hostPath exec --fx-version 11.0.0 $dll --load-sweep $address $dir |
+    $available = [uint64]$server.ProcessorAffinity.ToInt64()
+    $pacerMask = [long](1L -shl [Numerics.BitOperations]::Log2($available))
+    $workloadMask = [long]($available -bxor [uint64]$pacerMask)
+    if (!$workloadMask) { throw 'The pacing fixture requires at least two available logical processors.' }
+    $server.ProcessorAffinity = [IntPtr]$workloadMask
+    & $hostPath exec --fx-version 11.0.0 $dll --load-sweep $address $dir $pacerMask $workloadMask $server.Id |
         Tee-Object (Join-Path $dir 'load.txt')
     if ($LASTEXITCODE) { throw 'Load sweep failed.' }
 }
