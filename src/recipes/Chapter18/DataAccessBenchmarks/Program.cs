@@ -16,6 +16,9 @@ switch (args)
     case ["--plans", string directory]:
         await SqlPlanProbe.RunAsync(directory);
         return 0;
+    case ["--loading"]:
+        await RelatedLoadingBenchmarks.ObserveAsync();
+        return 0;
     case ["--hold", "buffered"]:
         await ReadLifetimeProbe.HoldAsync(buffered: true);
         return 0;

@@ -6,6 +6,9 @@ switch (args)
     case ["--verify"]:
         VerifyExamples();
         return 0;
+    case ["--enumeration"]:
+        EnumerationBenchmarks.Observe();
+        return 0;
     case ["--hold", "deferred"]:
         PipelineProbe.Hold(materialize: false);
         return 0;

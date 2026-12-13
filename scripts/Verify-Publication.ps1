@@ -27,6 +27,8 @@ try {
         'benchmark-8-10' = 'REPRODUCE.md#chapter-8-loh-sweeping-and-compaction'
         'figure-8-12' = 'REPRODUCE.md#chapter-8-loh-sweeping-and-compaction'
         'figure-8-13' = 'REPRODUCE.md#chapter-8-loh-sweeping-and-compaction'
+        'benchmark-10-4' = 'REPRODUCE.md#chapter-10-replay-or-materialize-a-projection'
+        'figure-10-6' = 'REPRODUCE.md#chapter-10-replay-or-materialize-a-projection'
         'benchmark-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'benchmark-14-11' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
         'figure-14-10' = 'REPRODUCE.md#chapter-14-fixed-arrival-sweep'
@@ -34,6 +36,9 @@ try {
         'benchmark-18-9' = 'REPRODUCE.md#chapter-18-tcp-workflows'
         'figure-18-10' = 'REPRODUCE.md#chapter-18-tcp-workflows'
         'figure-18-11' = 'REPRODUCE.md#chapter-18-tcp-workflows'
+        'benchmark-18-10' = 'REPRODUCE.md#chapter-18-load-related-rows-with-ef-core'
+        'diagnostic-18-2' = 'REPRODUCE.md#chapter-18-load-related-rows-with-ef-core'
+        'figure-18-12' = 'REPRODUCE.md#chapter-18-load-related-rows-with-ef-core'
         'verification-a-14-18' = 'REPRODUCE.md#reproduce-the-chapter-14-and-chapter-18-comparisons'
     }
     foreach ($id in 'benchmark-14-6','benchmark-14-7','benchmark-14-8','benchmark-14-9','figure-14-8','figure-14-9') {

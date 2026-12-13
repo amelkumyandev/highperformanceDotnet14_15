@@ -508,7 +508,7 @@ The first command checks the archive and writes the evidence-to-recipe mapping t
 | [Chapter 7. Explain Where Memory Goes](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-7-explain-where-memory-goes) | Native comparison, pinning trace and heap |
 | [Chapter 8. Diagnose GC and Memory Pressure](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-8-diagnose-gc-and-memory-pressure) | Pooling, retention, GC limits and store probes |
 | [Chapter 9. Choose Data Structures by Access Pattern](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-9-choose-data-structures-by-access-pattern) | Collection workloads and snapshot heaps |
-| [Chapter 10. Understand the Cost of a LINQ Query](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-10-understand-the-cost-of-a-linq-query) | LINQ workloads and iterator heaps |
+| [Chapter 10. Understand the Cost of a LINQ Query](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-10-understand-the-cost-of-a-linq-query) | LINQ workloads and iterator heaps. [Replay or materialize a projection](#chapter-10-replay-or-materialize-a-projection) |
 | [Chapter 11. Account for CPU and Memory Limits](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-11-account-for-cpu-and-memory-limits) | Memory layout, SIMD and retained layouts |
 | [Chapter 12. Quantify Async Costs and ThreadPool Behavior](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-12-quantify-async-costs-and-threadpool-behavior) | Default and opt-in compiler settings on the same runtime, traces and heaps |
 | [Chapter 13. Make CPU Parallelism Pay for Itself](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4bf7c27e08cc954d55b7d5d11df1c17cb03d3efe/README.md#chapter-13-make-cpu-parallelism-pay-for-itself) | CPU partitioning and false-sharing benchmarks, plus live heaps |
@@ -516,7 +516,39 @@ The first command checks the archive and writes the evidence-to-recipe mapping t
 | [Chapter 15. Cross the Native Boundary Deliberately](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/774585b1744f26e3540761d9cab05e00052d9b06/README.md#chapter-15-cross-the-native-boundary-deliberately) | Native DLL build, interop benchmarks and heaps |
 | [Chapter 16. Move Data Through Files, Sockets, and Pipelines](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/2db28f3674e886eecf9e90cda5db4c7bdab3568a/README.md#chapter-16-move-data-through-files-sockets-and-pipelines) | Pipeline, compression and connection settings with heap captures |
 | [Chapter 17. Build a Measurable ASP.NET Core Request Path](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/8e46a6ed184eb8a7ca70a5006822dcb27a4f6581/README.md#chapter-17-build-a-measurable-aspnet-core-request-path) | Real request bursts, protocol setup and buffer heaps |
-| [Chapter 18. Measure Data Access Where It Executes](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196/README.md#chapter-18-measure-data-access-where-it-executes) | SQL Server LocalDB setup, plan replay, benchmarks and heaps. [Replay the data-access comparison](#chapter-18-ef-core-dapper-and-adonet) |
+| [Chapter 18. Measure Data Access Where It Executes](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/e7ab2f1aa90f1d0aecf4b8711bff7880fe67a196/README.md#chapter-18-measure-data-access-where-it-executes) | SQL Server LocalDB setup, plan replay, benchmarks and heaps. [Replay the data-access comparison](#chapter-18-ef-core-dapper-and-adonet). [Compare ways to load related data](#chapter-18-load-related-rows-with-ef-core) |
 | [Chapter 19. Control Latency Across Service Boundaries](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/4afc00f1d4fecacd9ddbd47181ed6610fa77341f/README.md#chapter-19-control-latency-across-service-boundaries) | Local RabbitMQ setup, cache/retry/broker benchmarks and heaps |
 | [Chapter 20. Investigate a Production Regression](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/b1dc1689d554948b9486d4f43716c39d8e2fdc19/README.md#chapter-20-investigate-a-production-regression) | Regression and sampling benchmarks, EventPipe and heap captures |
 | [Chapter 21. Case Studies and Decisions Under Load](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/fa22fcdccf73cae581a76f65c0b59812b2c9f7cd/README.md#chapter-21-case-studies-and-decisions-under-load) | SignalR, codecs, transports, search and heap captures |
+
+## Chapter 10. Replay or materialize a projection
+
+Use SDK 11.0.100, runtime 11.0.0, and a checkout path without commas. The project targets `net11.0` with C# 15. Run from the checkout root. [Recorded results](evidence/index/chapter-10.md#benchmark-result-table-10-4)
+
+```powershell
+$linq = 'src/recipes/Chapter10/LinqBenchmarks'
+dotnet restore $linq --locked-mode
+dotnet build $linq -c Release --no-restore
+dotnet run --project $linq -c Release --no-build -- --enumeration
+dotnet run --project $linq -c Release --no-build -- --filter '*EnumerationBenchmarks*' `
+    --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+    --artifacts ./replay/ch10-enumeration
+```
+
+The observer prints first value 16 after two source reads, then a list containing 16 and 20 after five cumulative reads. Two passes over the list give a total of 72 and leave the source-read count at five.
+
+## Chapter 18. Load related rows with EF Core
+
+Prepare the private `HPNetChapter18` LocalDB instance by following the [Chapter 18 setup](README.md#chapter-18-measure-data-access-where-it-executes). Use SDK 11.0.100 and runtime 11.0.0 on Windows x64. The comparison uses the pinned EF Core SQL Server provider and captured data from LocalDB 17.0.4025.3. [Recorded results](evidence/index/chapter-18.md#benchmark-result-table-18-10)
+
+```powershell
+$loading = 'src/recipes/Chapter18/DataAccessBenchmarks'
+dotnet restore $loading --locked-mode
+dotnet build $loading -c Release --no-restore
+dotnet run --project $loading -c Release --no-build -- --loading
+dotnet run --project $loading -c Release --no-build -- --filter '*RelatedLoadingBenchmarks*' `
+    --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+    --artifacts ./replay/ch18-loading
+```
+
+The command-count run validates all 32 ordered summaries and records 33, 1, 2, 33 and 1 reader commands for `LazyNavigation`, `EagerSingle`, `EagerSplit`, `ExplicitPerOrder` and `ProjectedTotals` respectively. It includes a separate interceptor and stays outside the timed job. Neither command changes the seeded rows.
