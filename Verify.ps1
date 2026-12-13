@@ -191,6 +191,7 @@ try {
     Invoke-Recipe '09-collections' 09 CollectionBenchmarks @('--verify')
     Invoke-Recipe '09-concurrent-collections' 09 CollectionBenchmarks @('--verify-concurrent')
     Invoke-Recipe '10-linq' 10 LinqBenchmarks @('--verify')
+    Invoke-Recipe '10-enumeration' 10 LinqBenchmarks @('--enumeration') 'Two list passes total=72; cumulative source reads=5'
     Invoke-Recipe '11-layout-and-simd' 11 CpuMemoryBenchmarks @('--verify')
     Invoke-Recipe '12-default-async' 12 AsyncBenchmarks.Net11 @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
     Invoke-Recipe '12-runtime-async' 12 RuntimeAsyncBenchmarks @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
@@ -212,6 +213,7 @@ try {
         'Start and seed the dedicated SQL Server LocalDB instance using the Chapter 18 setup.'
     }
     Invoke-Recipe '18-localdb' 18 DataAccessBenchmarks @('--verify') 'COMMIT-CHECK' $dbSkip
+    Invoke-Recipe '18-related-loading' 18 DataAccessBenchmarks @('--loading') 'LazyNavigation: orders=32; reader commands=33; sync=32; async=1' $dbSkip
     Invoke-Recipe '18-comparison' 18 DataAccessComparison @('--verify') 'WRITE EF Core committed-rows=128 rolled-back-rows=0' $dbSkip
     Invoke-Recipe '19-http' 19 BoundaryBenchmarks @('--verify-http')
     $brokerSkip = if (!(Has-FixtureBroker)) { 'Start the Chapter 19 RabbitMQ fixture on 127.0.0.1:5679.' }

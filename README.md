@@ -288,9 +288,12 @@ Use the `retained` field's value as the snapshot address. To inspect storage, ru
 ```powershell
 $bench = 'src/recipes/Chapter10/LinqBenchmarks'
 dotnet run --project $bench -c Release -- --verify
-dotnet run --project $bench -c Release -- --filter "*" `
+dotnet run --project $bench -c Release -- `
+  --filter "*MembershipBenchmarks*" "*MaterializationBenchmarks*" "*ParallelBenchmarks*" `
   --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100
 ```
+
+The [enumeration and materialization lab](REPRODUCE.md#chapter-10-replay-or-materialize-a-projection) compares one and four passes, and verifies when the underlying iterator is read.
 
 For the separate heap exercise, start `dotnet run --project $bench -c Release -- --hold deferred`. Collect a heap dump from the PID printed by the waiting process with `dotnet-dump collect -p PID --type Heap -o deferred.dmp`. Repeat using `--hold materialized` and write to `materialized.dmp`. Press Enter in each sample after capture. Open each dump with `dotnet-dump analyze FILE`. [Microsoft’s dotnet-dump guide](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump)
 
@@ -464,6 +467,8 @@ For the heap experiment, run `--hold 8` and `--hold 2` separately. In a second t
 ## Chapter 18. Measure Data Access Where It Executes
 
 The [EF Core, Dapper, and ADO.NET comparison](src/recipes/Chapter18/DataAccessComparison/README.md) includes the fixture check and four .NET 11 benchmark suites for a single lookup, grouped reads, buffered and streamed reads, and transactional inserts.
+
+The [EF Core related-data lab](REPRODUCE.md#chapter-18-load-related-rows-with-ef-core) checks the SQL command counts and compares lazy, eager single-query, eager split-query, explicit, and projected results on the same seeded orders.
 
 Use Windows x64 with SQL Server 2025 Express LocalDB, `SqlLocalDB`, `sqlcmd`, SDK 11.0.100, and runtime 11.0.0. Run from the root of a checkout whose full path contains no commas. The project pins EF Core SQL Server 11.0.0 and Microsoft.Data.SqlClient 7.1.1. Its private LocalDB instance and database are both named `HPNetChapter18`. Create the instance once for the fixture. The setup script creates and seeds only the chapter database. [Microsoft’s LocalDB guide](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb?view=sql-server-ver17)
 
