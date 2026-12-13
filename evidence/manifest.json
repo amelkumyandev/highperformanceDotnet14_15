@@ -3425,6 +3425,67 @@
         "evidence/artifacts/02a/audit-dotnet-dump-version.txt"
       ],
       "interpretation": "Compare Dynamic PGO jobs within each receiver mix. The exact method table and GC build were verified before and after clearing the root."
+    },
+    {
+      "id": "benchmark-10-4",
+      "label": "Benchmark Result Table 10-4",
+      "title": "Replay the query or materialize once for one and four passes",
+      "recipeRevision": "52f2983daf6bbadf4abb345541698cec5b014b57",
+      "record": "evidence/tables/benchmark-10-4.csv",
+      "inputs": [
+        "evidence/artifacts/10/loading/report.csv",
+        "evidence/artifacts/10/loading/report.html",
+        "evidence/artifacts/10/loading/launches.txt",
+        "evidence/artifacts/10/loading/verification.txt"
+      ],
+      "interpretation": "Match each method and parameter tuple to the native CSV. The displayed mean, error, standard deviation and managed allocation are per complete operation. The separate verification transcript is outside timing."
+    },
+    {
+      "id": "figure-10-6",
+      "label": "Figure 10-6",
+      "title": "Actual BenchmarkDotNet report for the deferred, list, and array cases",
+      "recipeRevision": "52f2983daf6bbadf4abb345541698cec5b014b57",
+      "record": "evidence/artifacts/figures/figure-10-6.png",
+      "inputs": [
+        "evidence/artifacts/10/loading/report.html"
+      ],
+      "interpretation": "Browser screenshot of the original BenchmarkDotNet HTML export, cropped to the report."
+    },
+    {
+      "id": "benchmark-18-10",
+      "label": "Benchmark Result Table 18-10",
+      "title": "Load and summarize 32 orders on .NET 11",
+      "recipeRevision": "52f2983daf6bbadf4abb345541698cec5b014b57",
+      "record": "evidence/tables/benchmark-18-10.csv",
+      "inputs": [
+        "evidence/artifacts/18/loading/report.csv",
+        "evidence/artifacts/18/loading/report.html",
+        "evidence/artifacts/18/loading/launches.txt",
+        "evidence/artifacts/18/loading/verification.txt"
+      ],
+      "interpretation": "Match each method and parameter tuple to the native CSV. The displayed mean, error, standard deviation and managed allocation are per complete operation. The separate verification transcript is outside timing."
+    },
+    {
+      "id": "figure-18-12",
+      "label": "Figure 18-12",
+      "title": "Actual BenchmarkDotNet report for five ways to obtain the summaries",
+      "recipeRevision": "52f2983daf6bbadf4abb345541698cec5b014b57",
+      "record": "evidence/artifacts/figures/figure-18-12.png",
+      "inputs": [
+        "evidence/artifacts/18/loading/report.html"
+      ],
+      "interpretation": "Browser screenshot of the original BenchmarkDotNet HTML export, cropped to the report."
+    },
+    {
+      "id": "diagnostic-18-2",
+      "label": "SQL Diagnostic Table 18-2",
+      "title": "Executed reader commands for the five loading strategies",
+      "recipeRevision": "52f2983daf6bbadf4abb345541698cec5b014b57",
+      "record": "evidence/tables/diagnostic-18-2.csv",
+      "inputs": [
+        "evidence/artifacts/18/loading/verification.txt"
+      ],
+      "interpretation": "Read the executed reader counts from the separate command-interceptor pass. These counts cover the root and relationship reads for one verified operation."
     }
   ],
   "artifacts": {
@@ -6018,6 +6079,45 @@
     },
     "evidence/tables/benchmark-8-10.csv": {
       "sha256": "fb0fd99294f0f1e908ded503a91dda979da474a66f5ff027e62e41eac6a57cc8"
+    },
+    "evidence/tables/benchmark-10-4.csv": {
+      "sha256": "a71ca63706a71da2323b9e6b4de2e05772596d4a2232e6a5807e5dcf85df7e7b"
+    },
+    "evidence/artifacts/10/loading/report.csv": {
+      "sha256": "fc78e9f6345fd752ec5c3e013fc8b7e686761198aff865014c85ec51269b7712"
+    },
+    "evidence/artifacts/10/loading/report.html": {
+      "sha256": "e1a9e75469fee64812a4aa1ac775f4e2d5010632a40eaf8d8ba8e22adc222bb1"
+    },
+    "evidence/artifacts/10/loading/launches.txt": {
+      "sha256": "bbdb37f7a84df6b9c2e7c5ba7adbc77810e44b06ee666d994f9a2f1a60ded337"
+    },
+    "evidence/artifacts/10/loading/verification.txt": {
+      "sha256": "b2eaedd6addf6d85fbbce9e7347afcf90c5ea37abc274b5b5318e7c18bedefe7"
+    },
+    "evidence/artifacts/figures/figure-10-6.png": {
+      "sha256": "824bce5f7d006dcd103352663a6688facfeab2aaf82dea68a33e4d3b272d1bec"
+    },
+    "evidence/tables/benchmark-18-10.csv": {
+      "sha256": "022dd52404f662c1640dc2489cc1d33d5bf6da21d4c0c7ed32db1e7f62e9c556"
+    },
+    "evidence/artifacts/18/loading/report.csv": {
+      "sha256": "d10edbccb9dd8c9e306056b43bb2121bdaa8eea78ed137fefbf98755e5dac001"
+    },
+    "evidence/artifacts/18/loading/report.html": {
+      "sha256": "f1f6cdc2bddd86a11098679b534354d45ca822293d35712f587e4ddb489b5828"
+    },
+    "evidence/artifacts/18/loading/launches.txt": {
+      "sha256": "983eb8fc11e9ef68c2ea0ea2b112704434c1651acfe5d3a57b49915332231a8a"
+    },
+    "evidence/artifacts/18/loading/verification.txt": {
+      "sha256": "d80cd5e8fe14ed574eb0e396d3f18366c751b42346e45cea18cdf1cbbb9a519c"
+    },
+    "evidence/artifacts/figures/figure-18-12.png": {
+      "sha256": "763dd864ec56fa0c8f7670f75dea08d4e057b8875668ed0a353716195fbcecaa"
+    },
+    "evidence/tables/diagnostic-18-2.csv": {
+      "sha256": "d4546501737586174065476c0d645321ddb5d8fc1d37e03c061bc322c49b4d91"
     }
   }
 }

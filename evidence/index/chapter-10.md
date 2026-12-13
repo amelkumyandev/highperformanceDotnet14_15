@@ -140,3 +140,11 @@ Archived output for this exhibit. See the corresponding chapter for the capture 
 Archived inputs
 
 - [parallel.csv](../artifacts/10/parallel.csv)
+
+## Benchmark Result Table 10-4
+
+The two pass counts use the same 4,096 source readings and 1,024 projected values. The deferred method repeats the projection for each pass. Each materialized method buffers once per measured operation. The independent iterator check verifies early termination and two passes over the saved list. Three launches, four warm-up iterations and ten measured iterations per launch, with a 100 ms iteration target. SDK 11.0.100, .NET 11.0.0 build 11.0.26.53018, C# 15, Windows x64. [Displayed values](../tables/benchmark-10-4.csv) · [Raw CSV](../artifacts/10/loading/report.csv) · [Native report](../artifacts/10/loading/report.html) · [Launch and iteration log](../artifacts/10/loading/launches.txt) · [Verifier output](../artifacts/10/loading/verification.txt) · [Commands](../../REPRODUCE.md#chapter-10-replay-or-materialize-a-projection) · [Measured recipe](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/52f2983daf6bbadf4abb345541698cec5b014b57/src/recipes/Chapter10)
+
+## Figure 10-6
+
+Actual BenchmarkDotNet report for the deferred, list, and array cases. [Screenshot](../artifacts/figures/figure-10-6.png)

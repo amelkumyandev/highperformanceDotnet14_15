@@ -400,3 +400,15 @@ docker logs -f hpnet-ch18-guest-tap | Set-Content ./replay/ch18-guest-handoff/gu
 docker rm hpnet-ch18-guest-tap
 logman stop HPNetChapter18GuestTcp -ets
 ```
+
+## Benchmark Result Table 18-10
+
+The five cases check the same 32 ordered summaries using SQL Server Express LocalDB 17.0.4025.3. Each operation opens a fresh context over the existing database. The command-count run separately records EF Core reader executions and SQL shapes with an interceptor. Three launches, four warm-up iterations and ten measured iterations per launch, with a 100 ms iteration target. SDK 11.0.100, .NET 11.0.0 build 11.0.26.53018, C# 15, Windows x64. [Displayed values](../tables/benchmark-18-10.csv) · [Raw CSV](../artifacts/18/loading/report.csv) · [Native report](../artifacts/18/loading/report.html) · [Launch and iteration log](../artifacts/18/loading/launches.txt) · [Verifier output](../artifacts/18/loading/verification.txt) · [Commands](../../REPRODUCE.md#chapter-18-load-related-rows-with-ef-core) · [Measured recipe](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/52f2983daf6bbadf4abb345541698cec5b014b57/src/recipes/Chapter18)
+
+## Figure 18-12
+
+Actual BenchmarkDotNet report for five ways to obtain the summaries. [Screenshot](../artifacts/figures/figure-18-12.png)
+
+## SQL Diagnostic Table 18-2
+
+The verifier counts synchronous and asynchronous reader executions for each fresh context and prints the executed SQL shapes. It checks all 32 summaries before printing each row. [Recorded counts](../tables/diagnostic-18-2.csv) · [SQL transcript](../artifacts/18/loading/verification.txt)
