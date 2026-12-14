@@ -221,3 +221,15 @@ For each offered rate, take the maximum of the nine window-level p95s for pacer 
 ## Figure 14-10
 
 [Measured report capture](../artifacts/figures/figure-14-10.png) · [HTML used for capture](../artifacts/14/isolated-pacer/report.html)
+
+## Header handoff
+
+[Exercise](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/aab3e26a82896566df963efdb3e60935895d43bc/src/recipes/Chapter14/ConcurrencyBenchmarks/PooledHandoff.cs) · [Run command](../../REPRODUCE.md#chapter-14-who-returns-the-header) · [Check output](../artifacts/14/handoff.txt)
+
+Chapter 5 copies a header and clears the original before returning the buffer. Chapter 14 verifies the release paths on rejection, cancellation, eviction and shutdown. This is an untimed .NET 11 ownership check.
+
+## Arrival windows
+
+[Reader](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/aab3e26a82896566df963efdb3e60935895d43bc/scripts/Read-ArrivalWindows.ps1) · [Commands](../../REPRODUCE.md#chapter-14-compare-individual-arrival-windows) · [Original arrivals](../artifacts/14/isolated-pacer/arrivals.csv) · [Computed windows](../tables/arrival-14-windows.csv)
+
+At 40 batches per second, the second window gives Fused8 a lower successful-item p95 than Staged8Io8Cpu. The order reverses when pooling all eligible items across the three windows. With a 200 ms deadline for all 96 items, the two paths completed 145 and 203 batches on time out of 480 offered each. These are calculations from the existing Table 14-10 capture.

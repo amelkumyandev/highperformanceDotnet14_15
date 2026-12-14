@@ -3486,6 +3486,51 @@
         "evidence/artifacts/18/loading/verification.txt"
       ],
       "interpretation": "Read the executed reader counts from the separate command-interceptor pass. These counts cover the root and relationship reads for one verified operation."
+    },
+    {
+      "id": "benchmark-18-11",
+      "label": "Benchmark Result Table 18-11",
+      "title": "Expand selected orders in a 32-row result",
+      "recipeRevision": "aab3e26a82896566df963efdb3e60935895d43bc",
+      "record": "evidence/tables/benchmark-18-11.csv",
+      "inputs": [
+        "evidence/artifacts/18/sparse/report.csv",
+        "evidence/artifacts/18/sparse/report.html",
+        "evidence/artifacts/18/sparse/launches.txt",
+        "evidence/artifacts/18/sparse/verification.txt"
+      ],
+      "interpretation": "Each row measures one complete 32-row operation. Compare with ExplicitPerOrder at the same Expanded count. Reader counts were verified separately."
+    },
+    {
+      "id": "figure-18-13",
+      "label": "Figure 18-13",
+      "title": "BenchmarkDotNet report for sparse detail access",
+      "recipeRevision": "aab3e26a82896566df963efdb3e60935895d43bc",
+      "record": "evidence/artifacts/figures/figure-18-13.png",
+      "inputs": [
+        "evidence/artifacts/18/sparse/report.html"
+      ],
+      "interpretation": "Browser screenshot of the original HTML report."
+    },
+    {
+      "id": "arrival-14-windows",
+      "label": "Arrival windows",
+      "title": "Successful item p95 and deadline counts at 40 batches per second",
+      "recipeRevision": "aab3e26a82896566df963efdb3e60935895d43bc",
+      "record": "evidence/tables/arrival-14-windows.csv",
+      "inputs": [
+        "evidence/artifacts/14/isolated-pacer/arrivals.csv"
+      ],
+      "interpretation": "The All rows pool individual successful item times. OnTime counts complete batches meeting the example deadline."
+    },
+    {
+      "id": "verification-14-handoff",
+      "label": "Header handoff",
+      "title": "Verify ownership of copied and transferred buffers",
+      "recipeRevision": "aab3e26a82896566df963efdb3e60935895d43bc",
+      "record": "evidence/artifacts/14/handoff.txt",
+      "inputs": [],
+      "interpretation": "Untimed functional check using real pooled buffers and bounded channels."
     }
   ],
   "artifacts": {
@@ -6118,6 +6163,30 @@
     },
     "evidence/tables/diagnostic-18-2.csv": {
       "sha256": "d4546501737586174065476c0d645321ddb5d8fc1d37e03c061bc322c49b4d91"
+    },
+    "evidence/tables/benchmark-18-11.csv": {
+      "sha256": "0819d184a4714d5f0f5e2acda95d62826bf744e6af89115aabc57b5a63a61b34"
+    },
+    "evidence/artifacts/18/sparse/report.csv": {
+      "sha256": "0b57004d98c43a9f328e16b6809a6e33a47531ac83ebbc0cf49028664db8120a"
+    },
+    "evidence/artifacts/18/sparse/report.html": {
+      "sha256": "f2845a4fc7af840aae65e8b6599bb329ccb0077a299498a4361b7e03656e9950"
+    },
+    "evidence/artifacts/18/sparse/launches.txt": {
+      "sha256": "ae3fa39dbb41bcf3b4c4b21b2a4bc6e4aff5cb79161c27c0f2e942098cf54f9e"
+    },
+    "evidence/artifacts/18/sparse/verification.txt": {
+      "sha256": "d6b627bb670c9d46deb340f7a792ab0ab3a7e2fba3996f29ff472d7f1e4c3e15"
+    },
+    "evidence/artifacts/figures/figure-18-13.png": {
+      "sha256": "a8ff2f3bf451a4f01845b4b75949953b78154d94dd20b9677451d064cbf727bd"
+    },
+    "evidence/tables/arrival-14-windows.csv": {
+      "sha256": "dbbd602061ccabd06db426c75185ae08cac05b8f984a8c4660c274e6e50fe339"
+    },
+    "evidence/artifacts/14/handoff.txt": {
+      "sha256": "318e4be28218762d64ed09b995cbb882142439028390ccd50765c45fbc2a3247"
     }
   }
 }

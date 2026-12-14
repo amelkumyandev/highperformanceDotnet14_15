@@ -412,3 +412,13 @@ Actual BenchmarkDotNet report for five ways to obtain the summaries. [Screenshot
 ## SQL Diagnostic Table 18-2
 
 The verifier counts synchronous and asynchronous reader executions for each fresh context and prints the executed SQL shapes. It checks all 32 summaries before printing each row. [Recorded counts](../tables/diagnostic-18-2.csv) · [SQL transcript](../artifacts/18/loading/verification.txt)
+
+## Benchmark Result Table 18-11
+
+[Measured source](https://github.com/amelkumyandev/highperformanceDotnet14_15/blob/aab3e26a82896566df963efdb3e60935895d43bc/src/recipes/Chapter18/DataAccessBenchmarks/SparseLoadingBenchmarks.cs) · [Commands](../../REPRODUCE.md#chapter-18-sparse-order-details) · [Displayed values](../tables/benchmark-18-11.csv) · [Raw CSV](../artifacts/18/sparse/report.csv) · [HTML](../artifacts/18/sparse/report.html) · [Launches and warnings](../artifacts/18/sparse/launches.txt) · [SQL and command counts](../artifacts/18/sparse/verification.txt)
+
+SDK 11.0.100, C# 15, net11.0 Release, .NET 11.0.0 build 11.0.26.53018, Windows x64, EF Core 11.0.0, SQL Server Express LocalDB 17.0.4025.3 over a named pipe, compatibility 170. Three launches per case, four warm-up iterations and ten measured iterations per launch, 100 ms target. Each operation returns 32 ordered rows. Compare within Expanded against ExplicitPerOrder. The high dispersion, short iterations, multiple modes and excluded outliers limit timing conclusions. No stable switch point follows from these means.
+
+## Figure 18-13
+
+[Browser capture](../artifacts/figures/figure-18-13.png) of the [original BenchmarkDotNet report](../artifacts/18/sparse/report.html).
