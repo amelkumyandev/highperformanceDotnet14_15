@@ -3531,6 +3531,40 @@
       "record": "evidence/artifacts/14/handoff.txt",
       "inputs": [],
       "interpretation": "Untimed functional check using real pooled buffers and bounded channels."
+    },
+    {
+      "id": "benchmark-10-5",
+      "label": "Benchmark Result Table 10-5",
+      "title": "Stop after the requested matches",
+      "recipeRevision": "a7ef10b70f6928936a47da03151876b626e74b68",
+      "record": "evidence/tables/benchmark-10-5.csv",
+      "inputs": [
+        "evidence/artifacts/10/prefix/report.csv",
+        "evidence/artifacts/10/prefix/report.html",
+        "evidence/artifacts/10/prefix/launches.txt",
+        "evidence/artifacts/10/prefix/verification.txt"
+      ],
+      "interpretation": "Compare with StreamPrefix at fixed Needed. Predicate counts come from a separate observer."
+    },
+    {
+      "id": "figure-10-7",
+      "label": "Figure 10-7",
+      "title": "BenchmarkDotNet report for prefix demand",
+      "recipeRevision": "a7ef10b70f6928936a47da03151876b626e74b68",
+      "record": "evidence/artifacts/figures/figure-10-7.png",
+      "inputs": [
+        "evidence/artifacts/10/prefix/report.html"
+      ],
+      "interpretation": "Browser screenshot of the original HTML report."
+    },
+    {
+      "id": "verification-12-join",
+      "label": "Join verification",
+      "title": "Observer cancellation and join outcomes",
+      "recipeRevision": "a7ef10b70f6928936a47da03151876b626e74b68",
+      "record": "evidence/artifacts/12/join.txt",
+      "inputs": [],
+      "interpretation": "Untimed Task.WhenAll and WaitAsync checks with and without runtime async."
     }
   ],
   "artifacts": {
@@ -6187,6 +6221,27 @@
     },
     "evidence/artifacts/14/handoff.txt": {
       "sha256": "318e4be28218762d64ed09b995cbb882142439028390ccd50765c45fbc2a3247"
+    },
+    "evidence/tables/benchmark-10-5.csv": {
+      "sha256": "f0abbb95e90e94990d4717f1253ec31a13d6a05178f4237c744a779186c1ebcc"
+    },
+    "evidence/artifacts/10/prefix/report.csv": {
+      "sha256": "7243b9e62f307e4c9ef50d7249c5d2ec5455953d07d1d0536d7f6c4c27735e24"
+    },
+    "evidence/artifacts/10/prefix/report.html": {
+      "sha256": "7621cbaf1b1006caad707ce955a9a50f9d0d3879c6e6917fad29308127dca593"
+    },
+    "evidence/artifacts/10/prefix/launches.txt": {
+      "sha256": "971d60c24083e158107ca0c4b1cfd09e600480fa6f7126579d04cfe7df536cf3"
+    },
+    "evidence/artifacts/10/prefix/verification.txt": {
+      "sha256": "9017a49420e75d4d907ee456e7b5fdfe5eb62303c112d5f6c3085e3f693c8701"
+    },
+    "evidence/artifacts/figures/figure-10-7.png": {
+      "sha256": "f01e95ced96af7bf0c517e172822b0a359bd20981ea766007e79bb10af8168b5"
+    },
+    "evidence/artifacts/12/join.txt": {
+      "sha256": "cf9905f54e12806576c1ff4a1ad77ddddfb5f7aa684ad29fcb6187a0b80df341"
     }
   }
 }

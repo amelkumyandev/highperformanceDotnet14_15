@@ -1,0 +1,10 @@
+Method,Needed,Mean,Error,StdDev,Allocated
+StreamPrefix,1,45.55 ns,6.791 ns,9.740 ns,160 B
+BufferAll,1,"1,941.15 ns",197.670 ns,263.884 ns,4272 B
+BufferPrefix,1,50.27 ns,12.868 ns,19.260 ns,192 B
+StreamPrefix,16,83.69 ns,1.749 ns,2.274 ns,160 B
+BufferAll,16,"2,066.72 ns",254.862 ns,381.466 ns,4272 B
+BufferPrefix,16,121.88 ns,8.388 ns,11.482 ns,248 B
+StreamPrefix,1024,"4,978.54 ns","1,155.574 ns","1,619.954 ns",160 B
+BufferAll,1024,"5,496.39 ns",336.122 ns,492.683 ns,4272 B
+BufferPrefix,1024,"12,591.57 ns",932.383 ns,"1,395.547 ns",4280 B

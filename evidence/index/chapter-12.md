@@ -139,3 +139,9 @@ Archived output for this exhibit. See the corresponding chapter for the capture 
 Archived inputs
 
 - [TaskSchedulingBenchmarks-report.csv](../artifacts/12/TaskSchedulingBenchmarks-report.csv)
+
+## Join verification
+
+Both builds use a pending final input to hold the join open. This checks exception identity without depending on which exception await propagates. [Output](../artifacts/12/join.txt) · [Commands](../../REPRODUCE.md#chapter-12-cancel-the-wait-and-observe-the-join)
+
+SDK 11.0.100, net11.0, C# 15, .NET 11.0.0 build 11.0.26.53018, Windows x64. [Source](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/a7ef10b70f6928936a47da03151876b626e74b68/src/recipes/Chapter12)

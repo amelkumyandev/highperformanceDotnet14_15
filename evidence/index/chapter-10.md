@@ -148,3 +148,15 @@ The two pass counts use the same 4,096 source readings and 1,024 projected value
 ## Figure 10-6
 
 Actual BenchmarkDotNet report for the deferred, list, and array cases. [Screenshot](../artifacts/figures/figure-10-6.png)
+
+## Benchmark Result Table 10-5
+
+Use StreamPrefix as the baseline at each requested size. One operation sums the requested matches from 4,096 readings. Three launches each used four warmups and ten measured iterations with a 100 ms target. Keep the short iterations, multiple modes and outlier handling in mind when comparing means. The observer counts predicate calls outside timing.
+
+[Displayed values](../tables/benchmark-10-5.csv) · [Raw CSV](../artifacts/10/prefix/report.csv) · [Native report](../artifacts/10/prefix/report.html) · [Launches](../artifacts/10/prefix/launches.txt) · [Verification](../artifacts/10/prefix/verification.txt) · [Commands](../../REPRODUCE.md#chapter-10-stop-after-the-requested-matches)
+
+## Figure 10-7
+
+[Screenshot](../artifacts/figures/figure-10-7.png) of the native report above.
+
+SDK 11.0.100, net11.0, C# 15, .NET 11.0.0 build 11.0.26.53018, Windows x64. [Source](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/a7ef10b70f6928936a47da03151876b626e74b68/src/recipes/Chapter10)

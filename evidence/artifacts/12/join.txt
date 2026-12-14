@@ -1,0 +1,8 @@
+AsyncBenchmarks.Net11
+Observer canceled. Join pending. Last input pending.
+Join faulted. Both original exceptions verified.
+Control canceled. No faults.
+RuntimeAsyncBenchmarks
+Observer canceled. Join pending. Last input pending.
+Join faulted. Both original exceptions verified.
+Control canceled. No faults.
