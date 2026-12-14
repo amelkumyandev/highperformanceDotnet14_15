@@ -1,0 +1,9 @@
+Projected=ArrayWhereSelectIterator`2 Limited=IEnumerableSkipTakeIterator`1
+BufferAll operations=32768 sum=206326202368 bytes=139984896 B/op=4272
+BufferAll lost=0 ticks=1365
+IListSkipTakeIterator`1[System.Int32] size=48 samples=1365
+Projected=ArrayWhereSelectIterator`2 Limited=IEnumerableSkipTakeIterator`1
+BufferPrefix operations=32768 sum=206326202368 bytes=140247040 B/op=4280
+BufferPrefix lost=0 ticks=1365
+ArrayWhereIterator`1[Chapter10Reading] size=48 samples=1240
+System.Int32[] size=4120 samples=125

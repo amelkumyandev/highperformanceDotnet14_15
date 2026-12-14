@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>PrefixCostBenchmarks-20261214-224901</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.16.0-preview.1, Windows 11 (10.0.26300.10251)
+Intel Core Ultra 7 255H 2.00GHz, 1 CPU, 16 logical and 16 physical cores
+Memory: 30.92 GB Total, 9.22 GB Available
+.NET SDK 11.0.100
+  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  Job-JCMCVE : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>IterationCount=10  IterationTime=100ms  LaunchCount=3  
+WarmupCount=4  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Categories</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>BuildAll</td><td>Build</td><td>1,665.6 ns</td><td>77.04 ns</td><td>112.9 ns</td><td>1,648.4 ns</td><td>1.00</td><td>0.00</td><td>0.3320</td><td>4224 B</td><td>1.00</td>
+</tr><tr><td>BuildPrefix</td><td>Build</td><td>3,995.5 ns</td><td>204.95 ns</td><td>300.4 ns</td><td>3,994.1 ns</td><td>2.41</td><td>0.24</td><td>0.3060</td><td>4280 B</td><td>1.01</td>
+</tr><tr><td>ReadTake</td><td>Read</td><td>1,651.2 ns</td><td>328.53 ns</td><td>491.7 ns</td><td>1,461.9 ns</td><td>1.00</td><td>0.00</td><td>-</td><td>48 B</td><td>1.00</td>
+</tr><tr><td>ReadArray</td><td>Read</td><td>641.2 ns</td><td>73.90 ns</td><td>103.6 ns</td><td>710.5 ns</td><td>0.42</td><td>0.13</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>BufferAll</td><td>Whole</td><td>10,447.6 ns</td><td>1,185.06 ns</td><td>1,699.6 ns</td><td>9,931.3 ns</td><td>1.00</td><td>0.00</td><td>0.2790</td><td>4272 B</td><td>1.00</td>
+</tr><tr><td>BufferPrefix</td><td>Whole</td><td>11,532.9 ns</td><td>1,777.31 ns</td><td>2,549.0 ns</td><td>11,008.6 ns</td><td>1.13</td><td>0.31</td><td>0.3084</td><td>4280 B</td><td>1.00</td>
+</tr></tbody></table>
+</body>
+</html>

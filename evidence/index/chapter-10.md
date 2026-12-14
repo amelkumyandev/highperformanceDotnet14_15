@@ -160,3 +160,34 @@ Use StreamPrefix as the baseline at each requested size. One operation sums the 
 [Screenshot](../artifacts/figures/figure-10-7.png) of the native report above.
 
 SDK 11.0.100, net11.0, C# 15, .NET 11.0.0 build 11.0.26.53018, Windows x64. [Source](https://github.com/amelkumyandev/highperformanceDotnet14_15/tree/a7ef10b70f6928936a47da03151876b626e74b68/src/recipes/Chapter10)
+
+## Benchmark Result Table 10-6
+
+[Displayed results](../tables/benchmark-10-6.csv) and [exact commands](../../REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix) for the [six cases](../../src/recipes/Chapter10/LinqBenchmarks/PrefixCostBenchmarks.cs). Each job used SDK 11.0.100, net11.0, C# 15, .NET 11.0.0 build 11.0.26.53018 on Windows x64 and BenchmarkDotNet 0.16.0-preview.1. Per case there were three launches, four warmups and ten measured iterations per launch with a 100 ms target. All timing runs used default tiering without trace or disassembly switches.
+
+| Run | Native output | Interpretation |
+| --- | --- | --- |
+| 1 | [CSV](../artifacts/10/cost/report-1.csv), [HTML](../artifacts/10/cost/report-1.html), [log](../artifacts/10/cost/launches-1.txt) | Times in microseconds. |
+| 2 | [CSV](../artifacts/10/cost/report-2.csv), [HTML](../artifacts/10/cost/report-2.html), [log](../artifacts/10/cost/launches-2.txt) | Times in nanoseconds. The whole-operation error intervals overlap. |
+
+BuildPrefix took about 2.37 and 2.40 times the respective BuildAll means. The direct array read was cheaper than constructing and reading a Take wrapper. Each arm ran in its own processes. Do not sum the separate means to predict whole-operation time. The final source includes the subsequent diagnostic entry points. The measured methods were unchanged between runs.
+
+## Figure 10-8
+
+[First browser capture](../artifacts/figures/figure-10-8.png) of the native report from run 1.
+
+## Figure 10-9
+
+[Repeat browser capture](../artifacts/figures/figure-10-9.png) of the native report from run 2.
+
+## Benchmark Result Table 10-7
+
+[Summary](../tables/benchmark-10-7.csv) of the [alternating calls](../../src/recipes/Chapter10/LinqBenchmarks/PrefixPairs.cs). [Process 1](../artifacts/10/cost/pairs-1.csv), [process 2](../artifacts/10/cost/pairs-2.csv) and [process 3](../artifacts/10/cost/pairs-3.csv) used the same build and runtime settings as Table 10-6. Each pair compares two batches of 8,192 calls. Each process contains both orders six times. Subtract BufferAll from BufferPrefix within each pair before taking the median. The change of sign in process 2 precludes a universal ranking.
+
+## Prefix diagnostics
+
+Use the [capture commands](../../REPRODUCE.md#capture-and-check-allocation-ticks) and [probe and event reader](../../src/recipes/Chapter10/LinqBenchmarks/PrefixProbe.cs) on the same pinned build. The capture host exposed the runtime directory as V: to keep local account paths out of trace metadata. Use the regular pinned SDK path when reproducing.
+
+- [Counter and sampled types](../artifacts/10/cost/allocations.txt) from [BufferAll](../artifacts/10/cost/BufferAll.nettrace) and [BufferPrefix](../artifacts/10/cost/BufferPrefix.nettrace). Both files have 1,365 ticks in the marked interval with zero reported loss. All ticks in the first named a 48 B iterator even though the operation builds an array. A sampling threshold cannot provide an object census.
+- [Direct array builder](../artifacts/10/cost/BufferAll-tier1.txt#L78-L88) and [limited builder](../artifacts/10/cost/BufferPrefix-tier1.txt#L135-L176). These are the optimized parameterless ToArray bodies with blank lines removed. Inspect [full output A](../artifacts/10/cost/BufferAll.asm) and [full output B](../artifacts/10/cost/BufferPrefix.asm) for the other versions. Both show segmented storage and copying. The limited loop also maintains iterator state and checks its remaining count.
+- Three additional processes had disassembly enabled. Compare the final Tier1 Consume bodies across [code 1](../artifacts/10/cost/shared-1.asm), [code 2](../artifacts/10/cost/shared-2.asm) and [code 3](../artifacts/10/cost/shared-3.asm). Sizes were 520, 202 and 202 bytes. Keep [record 1](../artifacts/10/cost/shared-1.csv), [record 2](../artifacts/10/cost/shared-2.csv) and [record 3](../artifacts/10/cost/shared-3.csv) separate from the runs without diagnostic switches. These captures cannot identify the code active in a previous process.

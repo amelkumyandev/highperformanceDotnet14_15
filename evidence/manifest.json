@@ -3565,6 +3565,79 @@
       "record": "evidence/artifacts/12/join.txt",
       "inputs": [],
       "interpretation": "Untimed Task.WhenAll and WaitAsync checks with and without runtime async."
+    },
+    {
+      "id": "figure-10-8",
+      "label": "Figure 10-8",
+      "title": "Full prefix component report, run 1",
+      "recipeRevision": "0903bb0d8b4f121882c131119271480402d8f5ef",
+      "record": "evidence/artifacts/figures/figure-10-8.png",
+      "inputs": [
+        "evidence/artifacts/10/cost/report-1.html"
+      ],
+      "interpretation": "Browser capture of the native BenchmarkDotNet report."
+    },
+    {
+      "id": "figure-10-9",
+      "label": "Figure 10-9",
+      "title": "Full prefix component report, run 2",
+      "recipeRevision": "0903bb0d8b4f121882c131119271480402d8f5ef",
+      "record": "evidence/artifacts/figures/figure-10-9.png",
+      "inputs": [
+        "evidence/artifacts/10/cost/report-2.html"
+      ],
+      "interpretation": "Browser capture of the native BenchmarkDotNet report."
+    },
+    {
+      "id": "benchmark-10-6",
+      "label": "Benchmark Result Table 10-6",
+      "title": "Build, read and complete a full prefix",
+      "recipeRevision": "0903bb0d8b4f121882c131119271480402d8f5ef",
+      "record": "evidence/tables/benchmark-10-6.csv",
+      "inputs": [
+        "evidence/artifacts/10/cost/launches-1.txt",
+        "evidence/artifacts/10/cost/report-1.csv",
+        "evidence/artifacts/10/cost/report-1.html",
+        "evidence/artifacts/10/cost/launches-2.txt",
+        "evidence/artifacts/10/cost/report-2.csv",
+        "evidence/artifacts/10/cost/report-2.html"
+      ],
+      "interpretation": "Compare methods within a category and run. Each run uses the native display units. Allocations agree in both runs."
+    },
+    {
+      "id": "benchmark-10-7",
+      "label": "Benchmark Result Table 10-7",
+      "title": "Alternate whole operations within a process",
+      "recipeRevision": "0903bb0d8b4f121882c131119271480402d8f5ef",
+      "record": "evidence/tables/benchmark-10-7.csv",
+      "inputs": [
+        "evidence/artifacts/10/cost/pairs-1.csv",
+        "evidence/artifacts/10/cost/pairs-2.csv",
+        "evidence/artifacts/10/cost/pairs-3.csv"
+      ],
+      "interpretation": "The paired difference is the median of twelve within-pair differences in ns per sum. Positive means BufferPrefix took longer."
+    },
+    {
+      "id": "diagnostic-10-prefix",
+      "label": "Prefix diagnostics",
+      "title": "Allocation ticks and optimized code",
+      "recipeRevision": "0903bb0d8b4f121882c131119271480402d8f5ef",
+      "record": "evidence/artifacts/10/cost/allocations.txt",
+      "inputs": [
+        "evidence/artifacts/10/cost/BufferAll-tier1.txt",
+        "evidence/artifacts/10/cost/BufferAll.asm",
+        "evidence/artifacts/10/cost/BufferAll.nettrace",
+        "evidence/artifacts/10/cost/BufferPrefix-tier1.txt",
+        "evidence/artifacts/10/cost/BufferPrefix.asm",
+        "evidence/artifacts/10/cost/BufferPrefix.nettrace",
+        "evidence/artifacts/10/cost/shared-1.asm",
+        "evidence/artifacts/10/cost/shared-1.csv",
+        "evidence/artifacts/10/cost/shared-2.asm",
+        "evidence/artifacts/10/cost/shared-2.csv",
+        "evidence/artifacts/10/cost/shared-3.asm",
+        "evidence/artifacts/10/cost/shared-3.csv"
+      ],
+      "interpretation": "One trace per complete case. Ticks are samples. Tier1 excerpts omit blank lines. Additional shared-consumer diagnostic timings are separate from Table 10-7."
     }
   ],
   "artifacts": {
@@ -6242,6 +6315,84 @@
     },
     "evidence/artifacts/12/join.txt": {
       "sha256": "cf9905f54e12806576c1ff4a1ad77ddddfb5f7aa684ad29fcb6187a0b80df341"
+    },
+    "evidence/artifacts/figures/figure-10-8.png": {
+      "sha256": "56c6110c6bb7ab773fc365c030430358617e4507e6b4f9b16c1a98d77adf81f2"
+    },
+    "evidence/artifacts/10/cost/report-1.html": {
+      "sha256": "91b0d9954fa21e4790ecf6cdf0f22cc7efc9ffff1bf05c3d9087a1350feed583"
+    },
+    "evidence/artifacts/figures/figure-10-9.png": {
+      "sha256": "4cbf7f10f2eef3b076213f885b2bd070404d7b4a5f8b32e8827244e5337c7a9f"
+    },
+    "evidence/artifacts/10/cost/report-2.html": {
+      "sha256": "518cff3d68870c227271862188c4ef759abe1e7bf0f44fdb63a83de3ea4cd033"
+    },
+    "evidence/tables/benchmark-10-6.csv": {
+      "sha256": "8d72952bd5d509a339e0bf92bb388d70d0b74e7aabebe77cd9fba5c94f0d0363"
+    },
+    "evidence/artifacts/10/cost/launches-1.txt": {
+      "sha256": "9b7abba9366007a3aa7c31c99731537f8f17e4866575baba9accf49ecbfcf12b"
+    },
+    "evidence/artifacts/10/cost/report-1.csv": {
+      "sha256": "a266bca71e08d3af249c78f5877bd5d5bc93c707812e75cd7db519e0eee199c0"
+    },
+    "evidence/artifacts/10/cost/launches-2.txt": {
+      "sha256": "6a326636592c2d69abfd98c490826d6602caf2b39881dece466ad1e7684168ed"
+    },
+    "evidence/artifacts/10/cost/report-2.csv": {
+      "sha256": "f3b605f0f9e9d2b4f62f9ddd42ac0141f88f196482d70cca576cfc5814ed29b2"
+    },
+    "evidence/tables/benchmark-10-7.csv": {
+      "sha256": "e8f5d3081c6b25899627477f23489b752ca5c6048e37f0d43d8265f7afdd3bde"
+    },
+    "evidence/artifacts/10/cost/pairs-1.csv": {
+      "sha256": "3688651e682140f772ae8732040b683b6af33a12c33554aae958cf504f621850"
+    },
+    "evidence/artifacts/10/cost/pairs-2.csv": {
+      "sha256": "776d3f34b02be52cff5eb6a398ea06013d127f616a01593e921c71cf0e625955"
+    },
+    "evidence/artifacts/10/cost/pairs-3.csv": {
+      "sha256": "ce7d902c15202573efdf9476e648bafc973aa56e8b0c5fc5a821ed62262db0c6"
+    },
+    "evidence/artifacts/10/cost/allocations.txt": {
+      "sha256": "952fbff6ddaf986edeaa8b8a201c4ada23154f07308d5d8569a533b089d639b5"
+    },
+    "evidence/artifacts/10/cost/BufferAll-tier1.txt": {
+      "sha256": "8eb451ccca7b0cb41be61c94544df280e29f37accaf333a7494f3da27e5df3e1"
+    },
+    "evidence/artifacts/10/cost/BufferAll.asm": {
+      "sha256": "79c074d9e4154a6143e182b7f28d7997f569fb0264a5f07023458a8fcd16755e"
+    },
+    "evidence/artifacts/10/cost/BufferAll.nettrace": {
+      "sha256": "488b9874926c4357c516faf2ba35a2a471c250783a3336580fb54501c9637a67"
+    },
+    "evidence/artifacts/10/cost/BufferPrefix-tier1.txt": {
+      "sha256": "f02d7e39cd317b9d76dd76d5b94ef687ad3846d5446b19bdbf2bf7b6a1412c79"
+    },
+    "evidence/artifacts/10/cost/BufferPrefix.asm": {
+      "sha256": "bae50b6838099aafc97c04665b310947cb081319a70bf7872ae6a373921b1756"
+    },
+    "evidence/artifacts/10/cost/BufferPrefix.nettrace": {
+      "sha256": "e22ee85156a1e1a67700b10c567f2d59f4212ad0c5680d0a864c6a1d5b54154d"
+    },
+    "evidence/artifacts/10/cost/shared-1.asm": {
+      "sha256": "0e733fbb34728d39eb9e025128e63bb29a34f3fd3bd012a36f24d266164af56d"
+    },
+    "evidence/artifacts/10/cost/shared-1.csv": {
+      "sha256": "5baefdceab42feb80db94dd9ca6f094dbae0f3bf2ce6a51f070b88bc38a498ad"
+    },
+    "evidence/artifacts/10/cost/shared-2.asm": {
+      "sha256": "21171826f00ba1b13122ef14bcb159eaf8be18c32d1ba568516e4a57ae495848"
+    },
+    "evidence/artifacts/10/cost/shared-2.csv": {
+      "sha256": "e987d49fba796d8183da641358d9441409f44e5a00571a322d05b51959b41f61"
+    },
+    "evidence/artifacts/10/cost/shared-3.asm": {
+      "sha256": "40865004923cceffce163ea6ce03790c6673ce3225f260dc6dd998396a16bcd9"
+    },
+    "evidence/artifacts/10/cost/shared-3.csv": {
+      "sha256": "bd0244d23f2797bf69191d21f1a04d5e5ba3d3e2c2af0a438c6bcb35a5d1be6e"
     }
   }
 }
