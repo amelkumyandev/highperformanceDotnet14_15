@@ -590,3 +590,34 @@ dotnet run --project $loading -c Release --no-build -- --filter '*SparseLoadingB
 ```
 
 Compare [the three methods](src/recipes/Chapter18/DataAccessBenchmarks/SparseLoadingBenchmarks.cs) within each Expanded value. ExplicitPerOrder is the baseline. It uses 1 + N asynchronous readers. LazyNavigation uses one asynchronous root reader and N synchronous detail readers. EagerSingle reads all lines in one asynchronous query. These are complete application paths. They vary query shape, data volume and sync versus async work. See [Table 18-11](evidence/index/chapter-18.md#benchmark-result-table-18-11) and [Microsoft's guidance on related data](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying#beware-of-lazy-loading).
+
+## Chapter 10. Stop after the requested matches
+
+Use the edition checkout at a path without commas, SDK 11.0.100, net11.0, C# 15 and runtime 11.0.0. Run from the repository root in PowerShell.
+
+```powershell
+$linq = 'src/recipes/Chapter10/LinqBenchmarks'
+dotnet restore $linq --locked-mode
+dotnet build $linq -c Release --no-restore
+dotnet run --project $linq -c Release --no-build -- --prefix
+dotnet run --project $linq -c Release --no-build -- --filter '*PrefixBenchmarks*' `
+    --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+    --artifacts ./replay/ch10-prefix
+```
+
+Compare [StreamPrefix, BufferAll and BufferPrefix](src/recipes/Chapter10/LinqBenchmarks/PrefixBenchmarks.cs) at the same Needed value. Setup checks the ordered answers and sums. The independent predicate counter runs only under --prefix. [Table 10-5 and original report](evidence/index/chapter-10.md#benchmark-result-table-10-5)
+
+## Chapter 12. Cancel the wait and observe the join
+
+Use the same toolchain. Run this untimed [join check](src/recipes/Chapter12/AsyncBenchmarks/JoinProbe.cs) from the repository root.
+
+```powershell
+foreach ($name in 'AsyncBenchmarks.Net11', 'RuntimeAsyncBenchmarks') {
+    $p = "src/recipes/Chapter12/$name"
+    dotnet restore $p --locked-mode
+    dotnet build $p -c Release --no-restore
+    dotnet run --project $p -c Release --no-build -- --verify-join
+}
+```
+
+Both builds must observe the canceled wait, the two original exceptions on the completed join and a canceled control. [Recorded output](evidence/index/chapter-12.md#join-verification)

@@ -19,6 +19,9 @@ try {
         }
     }
     $special = @{
+        'benchmark-10-5' = 'REPRODUCE.md#chapter-10-stop-after-the-requested-matches'
+        'figure-10-7' = 'REPRODUCE.md#chapter-10-stop-after-the-requested-matches'
+        'verification-12-join' = 'REPRODUCE.md#chapter-12-cancel-the-wait-and-observe-the-join'
         'figure-4-3' = 'REPRODUCE.md#chapter-4-heap-root'
         'benchmark-8-6' = 'REPRODUCE.md#chapter-8-server-gen-2'
         'figure-8-7' = 'REPRODUCE.md#chapter-8-server-gen-2'

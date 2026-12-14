@@ -191,11 +191,13 @@ try {
     Invoke-Recipe '09-collections' 09 CollectionBenchmarks @('--verify')
     Invoke-Recipe '09-concurrent-collections' 09 CollectionBenchmarks @('--verify-concurrent')
     Invoke-Recipe '10-linq' 10 LinqBenchmarks @('--verify')
+    Invoke-Recipe '10-prefix' 10 LinqBenchmarks @('--prefix') 'BufferPrefix needed=1024 matches=1024 predicates=4093'
     Invoke-Recipe '10-enumeration' 10 LinqBenchmarks @('--enumeration') 'Two list passes total=72; cumulative source reads=5'
     Invoke-Recipe '11-layout-and-simd' 11 CpuMemoryBenchmarks @('--verify')
     Invoke-Recipe '12-default-async' 12 AsyncBenchmarks.Net11 @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
     Invoke-Recipe '12-runtime-async' 12 RuntimeAsyncBenchmarks @('--verify') 'AsyncLocal flow verified across suspension with ConfigureAwait\(false\)\.'
     Invoke-Recipe '12-schedulers' 12 AsyncBenchmarks.Net11 @('--verify-schedulers')
+    Invoke-Recipe '12-join' 12 AsyncBenchmarks.Net11 @('--verify-join') 'Control canceled\. No faults\.'
     Invoke-Recipe '13-parallel' 13 ParallelBenchmarks @('--verify')
     Invoke-Recipe '14-channels-and-locks' 14 ConcurrencyBenchmarks @('--verify')
     Invoke-Recipe '14-owned-handoff' 14 ConcurrencyBenchmarks @('--verify-handoff') 'Verified copied header'

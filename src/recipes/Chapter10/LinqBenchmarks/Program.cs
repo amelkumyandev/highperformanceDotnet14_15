@@ -6,6 +6,9 @@ switch (args)
     case ["--verify"]:
         VerifyExamples();
         return 0;
+    case ["--prefix"]:
+        PrefixBenchmarks.Verify();
+        return 0;
     case ["--enumeration"]:
         EnumerationBenchmarks.Observe();
         return 0;

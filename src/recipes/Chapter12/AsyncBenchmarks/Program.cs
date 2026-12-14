@@ -2,6 +2,9 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--verify-join"]:
+        await JoinProbe.VerifyAsync();
+        return 0;
     case ["--verify-schedulers"]:
         var scheduling = new TaskSchedulingBenchmarks();
         try { await scheduling.VerifyAsync(); }
