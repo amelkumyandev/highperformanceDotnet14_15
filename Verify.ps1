@@ -191,6 +191,8 @@ try {
     Invoke-Recipe '09-collections' 09 CollectionBenchmarks @('--verify')
     Invoke-Recipe '09-concurrent-collections' 09 CollectionBenchmarks @('--verify-concurrent')
     Invoke-Recipe '10-linq' 10 LinqBenchmarks @('--verify')
+    Invoke-Recipe '10-prefix-all' 10 LinqBenchmarks @('--prefix-probe','BufferAll') 'BufferAll operations=32768 sum=206326202368'
+    Invoke-Recipe '10-prefix-limit' 10 LinqBenchmarks @('--prefix-probe','BufferPrefix') 'BufferPrefix operations=32768 sum=206326202368'
     Invoke-Recipe '10-prefix' 10 LinqBenchmarks @('--prefix') 'BufferPrefix needed=1024 matches=1024 predicates=4093'
     Invoke-Recipe '10-enumeration' 10 LinqBenchmarks @('--enumeration') 'Two list passes total=72; cumulative source reads=5'
     Invoke-Recipe '11-layout-and-simd' 11 CpuMemoryBenchmarks @('--verify')

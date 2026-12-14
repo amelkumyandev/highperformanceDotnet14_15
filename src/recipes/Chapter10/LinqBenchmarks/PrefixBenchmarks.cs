@@ -33,7 +33,7 @@ public class PrefixBenchmarks
     [Benchmark]
     public long BufferPrefix() => Consume(Prefix());
 
-    private static long Consume(IEnumerable<int> values)
+    internal static long Consume(IEnumerable<int> values)
     {
         long sum = 0;
         foreach (int value in values)

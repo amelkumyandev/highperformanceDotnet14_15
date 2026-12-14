@@ -621,3 +621,84 @@ foreach ($name in 'AsyncBenchmarks.Net11', 'RuntimeAsyncBenchmarks') {
 ```
 
 Both builds must observe the canceled wait, the two original exceptions on the completed join and a canceled control. [Recorded output](evidence/index/chapter-12.md#join-verification)
+
+## Chapter 10. Investigate the cost of a full prefix
+
+Use a fresh, comma-free Windows x64 path, SDK 11.0.100, net11.0, C# 15, Release and .NET 11.0.0 build 11.0.26.53018. Use PowerShell 7 at the root with the pinned SDK on PATH, DOTNET_ROOT pointing to that installation, roll-forward disabled and no JIT overrides. Keep diagnostic runs separate. [Results and captures](evidence/index/chapter-10.md#benchmark-result-table-10-6)
+
+### Time the three pairs
+
+```powershell
+$linq = 'src/recipes/Chapter10/LinqBenchmarks'
+dotnet restore $linq --locked-mode
+dotnet build $linq -c Release --no-restore
+dotnet run --project $linq -c Release --no-build -- --prefix
+dotnet run --project $linq -c Release --no-build -- --filter '*PrefixCostBenchmarks*' `
+    --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+    --artifacts ./replay/ch10-cost
+```
+
+Run the last command again with an empty output directory for a repeat. Move the original results aside before reusing the same path. Each of the [six cases](src/recipes/Chapter10/LinqBenchmarks/PrefixCostBenchmarks.cs) uses exactly 1,024 matches from 4,096 readings or the saved equivalent. BuildAll, ReadTake and BufferAll are the baselines within Build, Read and Whole. The read baseline includes making the Take wrapper. Setup checks ordered results and sums.
+
+### Alternate the complete methods within a process
+
+```powershell
+$dll = "$linq/bin/Release/net11.0/LinqBenchmarks.dll"
+$out = './replay/prefix-probe'
+New-Item -Type Directory -Force $out | Out-Null
+foreach ($run in 1..3) {
+    dotnet $dll --prefix-pairs > "$out/pairs-$run.csv"
+    if ($LASTEXITCODE) { throw "Pairs failed in process $run" }
+}
+```
+
+[PrefixPairs](src/recipes/Chapter10/LinqBenchmarks/PrefixPairs.cs) warms each side four times and alternates which side goes first. Each interval contains 8,192 calls. For each process, sort the twelve differences BufferPrefix_ns minus BufferAll_ns and average the two middle differences. Keep the processes separate. This test shares the consumer in one process, unlike the isolated benchmark cases.
+
+### Capture and check allocation ticks
+
+```powershell
+dotnet tool restore
+$dll = "$linq/bin/Release/net11.0/LinqBenchmarks.dll"
+$out = './replay/prefix-probe'
+New-Item -Type Directory -Force $out | Out-Null
+foreach ($case in 'BufferAll','BufferPrefix') {
+    $trace = "$out/$case.nettrace"
+    dotnet tool run dotnet-trace -- collect --rundown false --show-child-io --output $trace `
+        --providers 'Microsoft-Windows-DotNETRuntime:0x1:5,Chapter10-Prefix:0xFFFFFFFF:5' `
+        -- dotnet $dll --prefix-probe $case
+    if ($LASTEXITCODE) { throw "Collection failed for $case" }
+    dotnet $dll --prefix-trace $case $trace
+    if ($LASTEXITCODE) { throw "Trace check failed for $case" }
+}
+```
+
+[PrefixProbe](src/recipes/Chapter10/LinqBenchmarks/PrefixProbe.cs) validates the checksum. Its reader requires both case markers on the same thread, allocation samples and no lost events. Each case warms 32,768 calls and measures another 32,768. The current-thread byte count excludes the marker writes. GCAllocationTick identifies the object that crossed a sampling threshold. Sample counts vary and do not enumerate the allocations. With rundown disabled these captures serve the event reader, not a symbolized stack analysis. Check a trace for local paths before sharing it.
+
+### Inspect the optimized loops
+
+Use new output names or a fresh directory for each capture. The first command block invokes the same two workloads separately. The second records three further diagnostic processes with the shared consumer. Keep those timings separate from the uninstrumented pairs.
+
+```powershell
+$env:DOTNET_JitDisasm = '*:ToArray'
+try {
+    foreach ($case in 'BufferAll','BufferPrefix') {
+        $env:DOTNET_JitStdOutFile = "$out/$case.asm"
+        dotnet $dll --prefix-probe $case
+        if ($LASTEXITCODE) { throw "Probe failed for $case" }
+    }
+} finally {
+    Remove-Item Env:DOTNET_JitDisasm,Env:DOTNET_JitStdOutFile
+}
+$env:DOTNET_JitDisasm = '*:ToArray *:Consume'
+try {
+    foreach ($run in 1..3) {
+        $env:DOTNET_JitStdOutFile = "$out/shared-$run.asm"
+        dotnet $dll --prefix-pairs > "$out/shared-$run.csv"
+        if ($LASTEXITCODE) { throw "Disassembly failed for process $run" }
+    }
+} finally {
+    Remove-Item Env:DOTNET_JitDisasm,Env:DOTNET_JitStdOutFile
+}
+```
+
+Look for the Tier1 parameterless ToArray bodies on ArrayWhereSelectIterator and IEnumerableSkipTakeIterator. Setup exercises both paths, so finding a method name alone cannot identify a measured interval. Check the receiver, code version and loop. Tiering and code layout can vary. See [Microsoft on allocation events](https://learn.microsoft.com/en-us/dotnet/fundamentals/diagnostics/runtime-garbage-collection-events) and [the allocation counter](https://learn.microsoft.com/en-us/dotnet/api/system.gc.getallocatedbytesforcurrentthread?view=net-11.0).

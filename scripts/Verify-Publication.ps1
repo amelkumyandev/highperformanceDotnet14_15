@@ -19,6 +19,11 @@ try {
         }
     }
     $special = @{
+        'benchmark-10-6' = 'REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix'
+        'benchmark-10-7' = 'REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix'
+        'figure-10-8' = 'REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix'
+        'figure-10-9' = 'REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix'
+        'diagnostic-10-prefix' = 'REPRODUCE.md#chapter-10-investigate-the-cost-of-a-full-prefix'
         'benchmark-10-5' = 'REPRODUCE.md#chapter-10-stop-after-the-requested-matches'
         'figure-10-7' = 'REPRODUCE.md#chapter-10-stop-after-the-requested-matches'
         'verification-12-join' = 'REPRODUCE.md#chapter-12-cancel-the-wait-and-observe-the-join'

@@ -3,6 +3,15 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--prefix-pairs"]:
+        PrefixPairs.Run();
+        return 0;
+    case ["--prefix-probe", var name]:
+        PrefixProbe.Run(name);
+        return 0;
+    case ["--prefix-trace", var label, var path]:
+        PrefixProbe.Read(label, path);
+        return 0;
     case ["--verify"]:
         VerifyExamples();
         return 0;

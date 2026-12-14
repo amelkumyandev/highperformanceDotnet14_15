@@ -9,3 +9,4 @@ evidence/artifacts/18/loading/* whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 src/recipes/Chapter18/DataAccessComparison/diagnostics/capture-guest-vsock.sh text eol=lf
 evidence/artifacts/18/sparse/* whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 evidence/artifacts/10/prefix/* whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+evidence/artifacts/10/cost/* whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
