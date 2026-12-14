@@ -1,4 +1,0 @@
-.NET 11.0.0; build 11,0,26,53018 @Commit: 297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f; X64
-PID 20404; owners 512; payload bytes 2097152
-Press Enter to clear the root and collect.
-Root cleared and Gen 2 collected. Press Enter to exit.

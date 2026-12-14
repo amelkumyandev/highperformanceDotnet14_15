@@ -1,9 +1,0 @@
-DATABASE version=17.0.4025.3 edition=Express Edition (64-bit) compatibility=170 recovery=SIMPLE delayed-durability=DISABLED rcsi=False transport=Named pipe parts=16384 orders=2048 lines=12288
-RUNTIME 11.0.0 EF.AssemblyVersion 11.0.0.0 SqlClient.AssemblyVersion 7.0.0.0 SqlClient.InformationalVersion 7.1.1+29ce2d856cb5a9450f79ea62c0afc744fd337fde
-MEMBERSHIP list=8 verified three ordered projections.
-MEMBERSHIP list=40 verified three ordered projections.
-PROJECTION verified 256 ordered summaries.
-WRITE chunk=1 rows=128 insert-commands=128 before-commit-log-bytes=17552 failed-batch-rows=0
-WRITE chunk=16 rows=128 insert-commands=8 before-commit-log-bytes=18784 failed-batch-rows=0
-WRITE chunk=64 rows=128 insert-commands=2 before-commit-log-bytes=17552 failed-batch-rows=0
-COMMIT-CHECK primary=IOException rollback=InvalidOperationException reconciled-rows=128

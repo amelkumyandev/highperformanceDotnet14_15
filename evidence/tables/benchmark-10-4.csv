@@ -1,7 +1,0 @@
-Method,Passes,Mean,Error,StdDev,Allocated
-DeferredEachPass,1,3.696 µs,0.1518 µs,0.2272 µs,104 B
-ListOnce,1,3.234 µs,0.2211 µs,0.3309 µs,4296 B
-ArrayOnce,1,3.479 µs,0.3490 µs,0.5223 µs,4256 B
-DeferredEachPass,4,18.123 µs,2.3942 µs,3.5835 µs,272 B
-ListOnce,4,9.238 µs,1.7877 µs,2.6757 µs,4416 B
-ArrayOnce,4,6.868 µs,0.2272 µs,0.3400 µs,4352 B

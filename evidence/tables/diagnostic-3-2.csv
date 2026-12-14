@@ -1,4 +1,0 @@
-Loop,Separate helper call,Native bytes
-NoInlineLoop,Present,38
-DefaultLoop,Absent,43
-AggressiveLoop,Absent,43

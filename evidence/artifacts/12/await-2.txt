@@ -1,2 +1,0 @@
-READY PID 360 mode await; probe completed before release: True; workers: 4; queued: 0.
-Probe queue delay: 1.647 ms; workers verified: 4.

@@ -1,6 +1,0 @@
-Case,Orders,Reader commands,Sync,Async
-LazyNavigation,32,33,32,1
-EagerSingle,32,1,0,1
-EagerSplit,32,2,0,2
-ExplicitPerOrder,32,33,0,33
-ProjectedTotals,32,1,0,1

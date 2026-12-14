@@ -1,3 +1,0 @@
-First=16; source reads=2
-ToList=[16, 20]; cumulative source reads=5
-Two list passes total=72; cumulative source reads=5

@@ -1,6 +1,0 @@
-Method,Mean,Error,StdDev,Allocated
-LazyNavigation,"5,966.0 µs",845.09 µs,"1,212.01 µs",887.71 KB
-EagerSingle,"2,219.7 µs",189.21 µs,265.25 µs,823.88 KB
-EagerSplit,"1,638.9 µs",87.32 µs,125.23 µs,587 KB
-ExplicitPerOrder,"8,842.3 µs","2,181.96 µs","3,198.28 µs",991.24 KB
-ProjectedTotals,286.9 µs,43.98 µs,64.46 µs,58.99 KB

@@ -3,6 +3,22 @@ using BenchmarkDotNet.Running;
 
 switch (args)
 {
+    case ["--prefix-reversal", "AB" or "BA" or "Array" or "Take", var cpu]
+        when OperatingSystem.IsWindows():
+        int index = int.Parse(cpu);
+        if ((uint)index >= IntPtr.Size * 8)
+            throw new ArgumentOutOfRangeException(nameof(cpu));
+        using (var process = System.Diagnostics.Process.GetCurrentProcess())
+        {
+            nint mask = (nint)1 << index;
+            process.ProcessorAffinity = mask;
+            if (process.ProcessorAffinity != mask) throw new InvalidOperationException("Affinity mismatch.");
+        }
+        PrefixReversal.Run(args[1]);
+        return 0;
+    case ["--prefix-reversal", "AB" or "BA" or "Array" or "Take"]:
+        PrefixReversal.Run(args[1]);
+        return 0;
     case ["--prefix-pairs"]:
         PrefixPairs.Run();
         return 0;
