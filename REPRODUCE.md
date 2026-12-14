@@ -552,3 +552,41 @@ dotnet run --project $loading -c Release --no-build -- --filter '*RelatedLoading
 ```
 
 The command-count run validates all 32 ordered summaries and records 33, 1, 2, 33 and 1 reader commands for `LazyNavigation`, `EagerSingle`, `EagerSplit`, `ExplicitPerOrder` and `ProjectedTotals` respectively. It includes a separate interceptor and stays outside the timed job. Neither command changes the seeded rows.
+
+## Chapter 14. Who returns the header
+
+From the edition checkout on SDK 11.0.100, run the [ownership exercise](src/recipes/Chapter14/ConcurrencyBenchmarks/PooledHandoff.cs). It also tests the copied header from Chapter 5. This is a correctness check.
+
+```powershell
+$channels = 'src/recipes/Chapter14/ConcurrencyBenchmarks'
+dotnet restore $channels --locked-mode
+dotnet run --project $channels -c Release --no-restore -- --verify-handoff
+```
+
+The producer clears its own source after copying, then checks the copy before disposal. With an owned item, rejection or a canceled pending write leaves cleanup with the producer. The drop callback releases the evicted item. The consumer disposes the item it took even when canceled. The coordinator drains the remainder after the producer and consumer stop. See [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return?view=net-11.0), [buffer ownership](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines) and [channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels).
+
+## Chapter 14. Compare individual arrival windows
+
+Run this PowerShell 7 command from the repository root. It reads the preserved Chapter 14 arrivals. Use `-Path ./replay/ch14/arrivals.csv` to analyze a fresh sweep with the same settings.
+
+```powershell
+./scripts/Read-ArrivalWindows.ps1 -DeadlineMs 200 | Format-Table -AutoSize
+```
+
+The [reader](scripts/Read-ArrivalWindows.ps1) pools the 96 item times from each completed batch within a window and takes the value at rank ceil(0.95 × item count), counting from one. The All row recomputes that rank over all three windows. OnTime counts batches whose last item finished within the illustrative deadline from scheduled release. Divide by Offered to keep rejected and failed batches in the denominator. [Recorded windows](evidence/index/chapter-14.md#arrival-windows)
+
+## Chapter 18. Sparse order details
+
+Use the [LocalDB setup](README.md#chapter-18-measure-data-access-where-it-executes) and a short, comma-free path on Windows x64. The pinned .NET 11 job reads the existing seeded database. It uses the same 32 tracked orders with six lines each. Each operation creates and disposes its own context. Only the first N rows get a total. Every other row must return null for Units. Setup checks all 32 ordered values against the seed formula. The separate verifier also counts synchronous and asynchronous reader executions and prints each distinct SQL shape.
+
+```powershell
+$loading = 'src/recipes/Chapter18/DataAccessBenchmarks'
+dotnet restore $loading --locked-mode
+dotnet build $loading -c Release --no-restore
+dotnet run --project $loading -c Release --no-build -- --sparse
+dotnet run --project $loading -c Release --no-build -- --filter '*SparseLoadingBenchmarks*' `
+    --launchCount 3 --warmupCount 4 --iterationCount 10 --iterationTime 100 `
+    --artifacts ./replay/ch18-sparse
+```
+
+Compare [the three methods](src/recipes/Chapter18/DataAccessBenchmarks/SparseLoadingBenchmarks.cs) within each Expanded value. ExplicitPerOrder is the baseline. It uses 1 + N asynchronous readers. LazyNavigation uses one asynchronous root reader and N synchronous detail readers. EagerSingle reads all lines in one asynchronous query. These are complete application paths. They vary query shape, data volume and sync versus async work. See [Table 18-11](evidence/index/chapter-18.md#benchmark-result-table-18-11) and [Microsoft's guidance on related data](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying#beware-of-lazy-loading).

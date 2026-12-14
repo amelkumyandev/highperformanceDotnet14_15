@@ -107,7 +107,7 @@ public class RelatedLoadingBenchmarks
         }
     }
 
-    private sealed class ReaderCommands : DbCommandInterceptor
+    internal sealed class ReaderCommands : DbCommandInterceptor
     {
         internal List<string> Statements { get; } = [];
         internal int Sync { get; private set; }

@@ -198,6 +198,7 @@ try {
     Invoke-Recipe '12-schedulers' 12 AsyncBenchmarks.Net11 @('--verify-schedulers')
     Invoke-Recipe '13-parallel' 13 ParallelBenchmarks @('--verify')
     Invoke-Recipe '14-channels-and-locks' 14 ConcurrencyBenchmarks @('--verify')
+    Invoke-Recipe '14-owned-handoff' 14 ConcurrencyBenchmarks @('--verify-handoff') 'Verified copied header'
     Invoke-Recipe '14-synchronization' 14 ConcurrencyBenchmarks @('--verify-primitives')
     Invoke-Recipe '14-workload-comparison' 14 WorkloadComparison @('--verify') 'VERIFIED Staged8Io4Cpu items=96'
     Invoke-Recipe '15-interop' 15 InteropBenchmarks @('--verify') '' $nativeSkip
@@ -213,6 +214,7 @@ try {
         'Start and seed the dedicated SQL Server LocalDB instance using the Chapter 18 setup.'
     }
     Invoke-Recipe '18-localdb' 18 DataAccessBenchmarks @('--verify') 'COMMIT-CHECK' $dbSkip
+    Invoke-Recipe '18-sparse-loading' 18 DataAccessBenchmarks @('--sparse') 'EagerSingle: expanded=32; orders=32; sync=0; async=1' $dbSkip
     Invoke-Recipe '18-related-loading' 18 DataAccessBenchmarks @('--loading') 'LazyNavigation: orders=32; reader commands=33; sync=32; async=1' $dbSkip
     Invoke-Recipe '18-comparison' 18 DataAccessComparison @('--verify') 'WRITE EF Core committed-rows=128 rolled-back-rows=0' $dbSkip
     Invoke-Recipe '19-http' 19 BoundaryBenchmarks @('--verify-http')

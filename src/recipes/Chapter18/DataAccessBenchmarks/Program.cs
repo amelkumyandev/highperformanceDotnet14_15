@@ -16,6 +16,9 @@ switch (args)
     case ["--plans", string directory]:
         await SqlPlanProbe.RunAsync(directory);
         return 0;
+    case ["--sparse"]:
+        await SparseLoadingBenchmarks.ObserveAsync();
+        return 0;
     case ["--loading"]:
         await RelatedLoadingBenchmarks.ObserveAsync();
         return 0;
