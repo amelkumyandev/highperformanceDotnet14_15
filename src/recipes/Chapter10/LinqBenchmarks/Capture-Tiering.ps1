@@ -1,5 +1,5 @@
 #requires -Version 7.3
-param([int] $Cpu = 2, [string] $Output = 'replay/tiering')
+param([int] $Cpu = 2, [string] $Output = 'replay/tiering', [switch] $ProfiledOnly)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 if (!$IsWindows -or ![Environment]::Is64BitProcess) { throw 'Use Windows x64.' }
@@ -9,6 +9,7 @@ $settings = @{
     F = @('0','0') # no tiering, no dynamic PGO
 }
 $orders = 'PTF','TFP','FPT','FTP','TPF','PFT'
+if ($ProfiledOnly) { $orders = @('PPP') * 6 }
 $names = 'TieredCompilation','TieredPGO','ReadyToRun','JitDisasm','JitStdOutFile'
 $old = @{}
 foreach ($name in $names) { $old[$name] = [Environment]::GetEnvironmentVariable("DOTNET_$name") }

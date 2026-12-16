@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="Chapter 10 companion">
+  <Profiles>
+    <SystemCollector Id="Kernel" Name="HPNetPrefixCounters">
+      <BufferSize Value="256" />
+      <Buffers Value="256" />
+    </SystemCollector>
+    <SystemProvider Id="Events">
+      <Keywords>
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="CSwitch" />
+        <Keyword Value="ReadyThread" />
+        <Keyword Value="PmcProfile" />
+      </Keywords>
+    </SystemProvider>
+    <HardwareCounter Id="Counters" Strict="true">
+      <SampledCounters>
+        <SampledCounter Value="InstructionRetired" Interval="1000003" />
+        <SampledCounter Value="UnhaltedCoreCycles" Interval="1000003" />
+        <SampledCounter Value="BranchMispredictsRetired" Interval="4099" />
+        <SampledCounter Value="LLCMisses" Interval="4099" />
+      </SampledCounters>
+    </HardwareCounter>
+    <Profile Id="PrefixCounters.Verbose.File" Name="PrefixCounters"
+             Description="Chapter 10 prefix hardware samples" DetailLevel="Verbose" LoggingMode="File">
+      <Collectors>
+        <SystemCollectorId Value="Kernel">
+          <SystemProviderId Value="Events" />
+          <HardwareCounterId Value="Counters" />
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

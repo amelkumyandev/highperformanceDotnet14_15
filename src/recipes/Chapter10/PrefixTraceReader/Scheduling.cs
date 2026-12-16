@@ -2,6 +2,7 @@ using Microsoft.Diagnostics.Tracing;
 
 sealed record Capture(int Pid, int Tid, Window[] Windows)
 {
+    public required List<NativeBody> Regions { get; init; }
     public long? Enter, Leave;
     public bool Created;
     public int Cpu = -1;

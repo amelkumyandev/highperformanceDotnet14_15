@@ -3,6 +3,11 @@ using System.Text.RegularExpressions;
 using Microsoft.Diagnostics.Tracing;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args is ["--counters", var directory, var recording])
+{
+    Hardware.Report(directory, recording, Read);
+    return;
+}
 if (args is ["--tiering", _, ..] && args.Length <= 3)
 {
     Tiering.Report(args[1], args.Length == 3 ? args[2] : null, Read);
@@ -15,7 +20,7 @@ if (args is ["--schedule", var folder, var etl])
     return;
 }
 if (args.Length != 1)
-    throw new ArgumentException("Supply the CSV/nettrace/asm stem, --schedule <folder> <etl> or --tiering <folder> [etl].");
+    throw new ArgumentException("Supply a stem, --schedule <folder> <etl>, --tiering <folder> [etl] or --counters <folder> <etl>.");
 Read(args[0]);
 
 static Capture Read(string stem, char setting = '-')
@@ -34,9 +39,21 @@ static Capture Read(string stem, char setting = '-')
     int pos = 0, thread = 0, pid = 0;
     bool active = false;
     var loads = new List<(long Time, ulong Start, int Size, string Tier)>();
+    var regions = new List<NativeBody>();
     using var trace = new EventPipeEventSource(stem + ".nettrace");
     trace.Clr.MethodLoadVerbose += e =>
     {
+        if (e.OptimizationTier.ToString() == "OptimizedTier1")
+        {
+            string? name = e.MethodName switch
+            {
+                "Consume" when e.MethodNamespace == "PrefixBenchmarks" => "Consume",
+                "ToArray" when e.MethodNamespace.Contains("IEnumerableSkipTakeIterator") => "Limit",
+                "ToArray" when e.MethodNamespace.Contains("ArrayWhereSelectIterator") => "Full",
+                _ => null
+            };
+            if (name != null) regions.Add(new(name, Counter(e), e.MethodStartAddress, e.MethodSize));
+        }
         if (e.MethodName == "ToArray" && (e.MethodNamespace.Contains("IEnumerableSkipTakeIterator")
             || e.MethodNamespace.Contains("ArrayWhereSelectIterator")))
             Console.WriteLine($"{e.MethodNamespace} {e.OptimizationTier} bytes={e.MethodSize} QPC={Counter(e)} before={Counter(e) <= rows[0].Start}");
@@ -110,7 +127,7 @@ static Capture Read(string stem, char setting = '-')
     Compare(13, "B", "A");
     Compare(13, "A", "C");
     Compare(13, "B", "C");
-    return new Capture(pid, thread, rows);
+    return new Capture(pid, thread, rows) { Regions = regions };
 
     void Compare(int first, string x, string y)
     {
