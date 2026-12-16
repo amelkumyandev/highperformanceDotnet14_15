@@ -3,14 +3,19 @@ using System.Text.RegularExpressions;
 using Microsoft.Diagnostics.Tracing;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args is ["--callers", var path])
+{
+    Read(path, 'P', true);
+    return;
+}
 if (args is ["--counters", var directory, var recording])
 {
-    Hardware.Report(directory, recording, Read);
+    Hardware.Report(directory, recording, (stem, key) => Read(stem, key));
     return;
 }
 if (args is ["--tiering", _, ..] && args.Length <= 3)
 {
-    Tiering.Report(args[1], args.Length == 3 ? args[2] : null, Read);
+    Tiering.Report(args[1], args.Length == 3 ? args[2] : null, (stem, key) => Read(stem, key));
     return;
 }
 if (args is ["--schedule", var folder, var etl])
@@ -20,10 +25,10 @@ if (args is ["--schedule", var folder, var etl])
     return;
 }
 if (args.Length != 1)
-    throw new ArgumentException("Supply a stem, --schedule <folder> <etl>, --tiering <folder> [etl] or --counters <folder> <etl>.");
+    throw new ArgumentException("Supply a stem, --callers <P stem>, --schedule <folder> <etl>, --tiering <folder> [etl] or --counters <folder> <etl>.");
 Read(args[0]);
 
-static Capture Read(string stem, char setting = '-')
+static Capture Read(string stem, char setting = '-', bool callers = false)
 {
     Console.WriteLine(Path.GetFileName(stem));
     var rows = File.ReadLines(stem + ".csv").Skip(1).Select(line => new Window(line)).ToArray();
@@ -40,11 +45,21 @@ static Capture Read(string stem, char setting = '-')
     bool active = false;
     var loads = new List<(long Time, ulong Start, int Size, string Tier)>();
     var regions = new List<NativeBody>();
+    var paths = new Dictionary<string, long>();
     using var trace = new EventPipeEventSource(stem + ".nettrace");
     trace.Clr.MethodLoadVerbose += e =>
     {
         if (e.OptimizationTier.ToString() == "OptimizedTier1")
         {
+            if (callers && ((e.MethodNamespace == "PrefixBenchmarks" &&
+                    e.MethodName is "BufferAll" or "BufferPrefix" or "Full" or "Prefix")
+                || (e.MethodNamespace == "PrefixReversal" && e.MethodName == "Measure")
+                || (e.MethodNamespace == "PrefixCostBenchmarks" && e.MethodName == "BuildAll")))
+            {
+                string method = $"{e.MethodNamespace}.{e.MethodName}";
+                paths[method] = Counter(e);
+                Console.WriteLine($"{method} Tier1 bytes={e.MethodSize} QPC={Counter(e)} before={Counter(e) <= rows[0].Start}");
+            }
             string? name = e.MethodName switch
             {
                 "Consume" when e.MethodNamespace == "PrefixBenchmarks" => "Consume",
@@ -127,6 +142,18 @@ static Capture Read(string stem, char setting = '-')
     Compare(13, "B", "A");
     Compare(13, "A", "C");
     Compare(13, "B", "C");
+    if (callers)
+    {
+        if (paths.Count != 6 || paths.Values.Max() >= rows.First(w => w.Block == 19).Start)
+            throw new InvalidDataException("Missing or late Tier 1 loads. Inspect the final rotation separately.");
+        foreach (var (x, y) in new[] { ("B","A"), ("B","C"), ("A","C") })
+        {
+            var differences = Enumerable.Range(19, 6)
+                .Select(i => (byKey[(i,x)].Cycles!.Value - byKey[(i,y)].Cycles!.Value) / 8192.0)
+                .Order().ToArray();
+            Console.WriteLine($"19-24 {x}-{y} median cycles={(differences[2]+differences[3])/2:F2}");
+        }
+    }
     return new Capture(pid, thread, rows) { Regions = regions };
 
     void Compare(int first, string x, string y)
