@@ -9,6 +9,8 @@ sealed record Capture(int Pid, int Tid, Window[] Windows)
     public readonly List<long> Ready = new();
     public long Start => Windows[0].Start;
     public long Stop => Windows[^1].Stop;
+    public long OffTicks(Window w) =>
+        Gaps.Sum(g => Math.Max(0, Math.Min(g.Stop, w.Stop) - Math.Max(g.Start, w.Start)));
 }
 
 static class Scheduling
@@ -76,7 +78,7 @@ static class Scheduling
             foreach (var w in r.Windows)
             {
                 var gaps = r.Gaps.Where(g => g.Start < w.Stop && g.Stop > w.Start).ToArray();
-                long off = gaps.Sum(g => Math.Min(g.Stop, w.Stop) - Math.Max(g.Start, w.Start));
+                long off = r.OffTicks(w);
                 int ready = r.Ready.Count(t => w.Start <= t && t < w.Stop);
                 times.Add((w.Block, w.Arm), (w.Ns, off * 1e9 / w.Frequency / 8192));
                 output.Add($"{i+1},{r.Pid},{r.Tid},{r.Cpu},{w.Block},{w.Arm},{w.Stop-w.Start},{off},{gaps.Length},{ready},{w.Frequency}");

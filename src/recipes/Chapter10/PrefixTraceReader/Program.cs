@@ -3,6 +3,11 @@ using System.Text.RegularExpressions;
 using Microsoft.Diagnostics.Tracing;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args is ["--tiering", _, ..] && args.Length <= 3)
+{
+    Tiering.Report(args[1], args.Length == 3 ? args[2] : null, Read);
+    return;
+}
 if (args is ["--schedule", var folder, var etl])
 {
     var runs = Enumerable.Range(1, 12).Select(i => Read(Path.Combine(folder, $"cycles-{i}"))).ToArray();
@@ -10,10 +15,10 @@ if (args is ["--schedule", var folder, var etl])
     return;
 }
 if (args.Length != 1)
-    throw new ArgumentException("Supply the CSV/nettrace/asm stem or --schedule <campaign folder> <scheduler.etl>.");
+    throw new ArgumentException("Supply the CSV/nettrace/asm stem, --schedule <folder> <etl> or --tiering <folder> [etl].");
 Read(args[0]);
 
-static Capture Read(string stem)
+static Capture Read(string stem, char setting = '-')
 {
     Console.WriteLine(Path.GetFileName(stem));
     var rows = File.ReadLines(stem + ".csv").Skip(1).Select(line => new Window(line)).ToArray();
@@ -75,13 +80,30 @@ static Capture Read(string stem)
     #pragma warning restore CS0618
 
     string asm = File.ReadAllText(stem + ".asm");
+    string kind = setting == 'F' ? "(FullOpts)" : "(Tier1)";
+    if (setting != '-') Tiering.Fingerprint(asm, kind);
     var bodies = asm.Split("; Assembly listing for method ")
-        .Where(b => b.StartsWith("PrefixBenchmarks:Consume(") && b.Split('\n')[0].TrimEnd().EndsWith("(Tier1)"))
-        .Select(b => int.Parse(Regex.Match(b, @"Total bytes of code (\d+)").Groups[1].Value)).ToArray();
+        .Where(b => b.StartsWith("PrefixBenchmarks:Consume(") && b.Split('\n')[0].TrimEnd().EndsWith(kind))
+        .ToArray();
     foreach (var load in loads)
         Console.WriteLine($"Consume {load.Tier} 0x{load.Start:X} bytes={load.Size} QPC={load.Time} before={load.Time <= rows[0].Start}");
-    if (bodies.Length == 0 || bodies.Any(size => !loads.Any(m => m.Size == size)))
-        throw new InvalidDataException("No matching Tier 1 code size. Keep these files for manual inspection.");
+    if (bodies.Length == 0)
+        throw new InvalidDataException($"No {kind} consumer. Inspect the disassembly.");
+    foreach (string body in bodies)
+    {
+        int bytes = int.Parse(Regex.Match(body, @"Total bytes of code (\d+)").Groups[1].Value);
+        if (!loads.Any(m => m.Size == bytes))
+            throw new InvalidDataException("No matching code size in the method loads.");
+        if (setting != '-')
+        {
+            var last = loads.LastOrDefault(m => m.Time <= rows[0].Start);
+            string expectedTier = setting == 'F' ? "Optimized" : "OptimizedTier1";
+            bool stable = last.Size == bytes && last.Tier == expectedTier &&
+                !loads.Any(m => m.Time > rows[0].Start && m.Time <= rows[^1].Stop);
+            Console.WriteLine($"Setting {setting} Consume {kind} bytes={bytes} loadedBeforeAndUnchanged={stable}");
+            if (!stable) throw new InvalidDataException("Separate transitions from steady measurements.");
+        }
+    }
     Console.WriteLine($"Validated {pos} windows, lost={trace.EventsLost}, first QPC={rows[0].Start}");
     var byKey = rows.ToDictionary(w => (w.Block, w.Arm));
     Compare(1, "B", "A");
